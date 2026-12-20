@@ -1,0 +1,538 @@
+<title>Semana de entreno</title>
+<meta name="claude:search" content="Planificador semanal de entrenamiento para futsal y gimnasio. Eliges si hay partido y qué entrenos de equipo tienes esa semana, y muestra qué sesión toca cada día con sus ejercicios, series, un botón con la explicación de cada ejercicio con dibujos de la posición inicial y final, alternativas para elegir y un check para marcar lo hecho. Parecido a una app de rutinas de gimnasio o a un calendario de entrenamiento.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5fa,#0a1124);--card:light-dark(#fff,#121b36);--ink:light-dark(#0d1530,#eef2ff);
+--mute:light-dark(#566079,#9ba7c7);--line:light-dark(#dce2ef,#24305a);--soft:light-dark(#eef2fb,#18234a);
+--court:#1b3ea6;--courtD:#14307f;--ball:#ff6a2b;
+--pierna:#ff6a2b;--supA:#2f6bff;--supB:#0f9e8c;--pista:#d79c00;--futsal:#e0383e;--partido:light-dark(#0d1530,#f2f4ff);--suave:light-dark(#8a94ae,#6d7aa1);--far:light-dark(#a7b1cc,#55628c);--eq:light-dark(#cbd3e6,#34416b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--court);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)!important;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border:3px solid rgba(255,255,255,.18);border-radius:50%;pointer-events:none}
+header::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--courtD);pointer-events:none}
+header .wrap{position:relative;z-index:1}
+h1{font-size:clamp(36px,7vw,52px)}
+.sub{color:#c9d5ff;margin:.3rem 0 1.2rem;font-size:15px}
+.ctl{display:grid;gap:.8rem;margin-bottom:1.3rem}
+.ctl label{display:block;font-size:13px;color:#c9d5ff;margin-bottom:.35rem}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--court);border-color:#fff;font-weight:600}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{all:unset;cursor:pointer;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 4px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;border:2px solid transparent}
+.day b{font:700 20px "Barlow Condensed",sans-serif}
+.day small{font-size:12px;color:#c9d5ff}
+.day .tag{font-size:12px;font-weight:600;line-height:1.15;color:#fff}
+.day .dot{width:70%;height:6px;border-radius:3px}
+.day.today{border-color:var(--ball)}
+.day.sel{background:#fff}
+.day.sel b,.day.sel .tag{color:var(--court)}.day.sel small{color:var(--mute)}
+.legend{margin-top:.7rem;font-size:13px;color:#c9d5ff}
+main .wrap{display:grid;gap:1.2rem}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.6rem}
+.head h2{font-size:clamp(30px,5vw,42px)}
+.when{color:var(--mute);font-size:15px}
+.prog{font-weight:600;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px;width:160px}
+.bar i{display:block;height:100%;background:var(--ball);width:0}
+.ses{background:var(--card);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.ses>.top{padding:16px 18px;border-left:8px solid var(--c);display:grid;gap:4px}
+.ses h3{font-size:28px}
+.ses .meta{color:var(--mute);font-size:14px}
+.ses .focus{font-size:15px}
+.blk{padding:4px 18px 10px}
+.blk h4{margin:14px 0 4px;font:600 13px Inter,sans-serif;color:var(--c)}
+.blk .bn{font-size:14px;color:var(--mute);margin:0 0 6px}
+.ex{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.ex input{width:24px;height:24px;margin:10px;accent-color:var(--ball);cursor:pointer}
+.ex .n{font-weight:600;padding-top:9px}
+.ex .d{font:700 17px "Barlow Condensed",sans-serif;padding-top:9px;text-align:right;white-space:nowrap}
+.ex .no{grid-column:2/4;font-size:14px;color:var(--mute);margin-top:-2px}
+.tools{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tb{font:600 13px Inter,sans-serif;min-height:40px;padding:0 11px;border-radius:20px;border:1.5px solid var(--line);background:transparent;color:var(--c);cursor:pointer}
+.tb[aria-expanded=true]{background:var(--c);border-color:var(--c);color:#fff}
+.pane{grid-column:1/4;background:var(--soft);border-radius:12px;padding:12px;margin-top:4px;display:grid;gap:8px}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.frames.one{grid-template-columns:minmax(0,1fr);max-width:320px}
+.frames figure{margin:0;background:var(--card);border-radius:10px;padding:6px 6px 4px}
+.frames svg{display:block;width:100%;height:auto}
+.frames figcaption{text-align:center;font-size:13px;color:var(--mute)}
+.steps{margin:0;padding-left:1.3em;font-size:15px;display:grid;gap:4px}
+.key{margin:0;font-size:15px}
+.hint{margin:0;font-size:14px;color:var(--mute)}
+.opts{display:grid;gap:6px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);font-size:15px}
+.opt>span{flex:1;min-width:0}.opt>small{flex:none;color:var(--mute);font-size:13px;white-space:nowrap}.opt span small{color:var(--mute);font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--c);box-shadow:inset 4px 0 0 var(--c);font-weight:600}
+.opt:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.no.sw{color:var(--c);font-weight:500}
+.ex.done .n,.ex.done .d{opacity:.45;text-decoration:line-through}
+.info{padding:16px 18px;display:grid;gap:6px;font-size:15px}
+.info ul{margin:0;padding-left:1.2em}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.rule h3{font-size:24px;margin-bottom:6px}
+.rule ul{margin:0;padding-left:1.2em;font-size:15px;display:grid;gap:5px}
+.sec h2{font-size:clamp(28px,5vw,38px);margin-bottom:.8rem}
+.ctlrow{display:flex;justify-content:flex-end}
+.ghost{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
+</style>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Semana de entreno</h1>
+  <p class="sub">Elige cómo viene la semana y toca un día para ver su sesión. En cada ejercicio tienes «Cómo se hace» y sus alternativas.</p>
+  <div class="ctl">
+   <div><label>Partido</label><div class="seg" id="m"></div></div>
+   <div><label>Entrenos de futsal</label><div class="seg" id="f"></div></div>
+  </div>
+  <div class="week" id="week"></div>
+  <p class="legend" id="note"></p>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="when" id="when"></p><h2 id="dtitle"></h2></div>
+   <div id="pg"></div>
+  </div>
+  <div id="detail" style="display:grid;gap:1rem"></div>
+  <div class="ctlrow"><button class="ghost" id="reset">Desmarcar este día</button></div>
+ </div>
+</main>
+
+<section class="band sec">
+ <div class="wrap">
+  <h2>Reglas que no cambian</h2>
+  <div class="rules" id="rules"></div>
+ </div>
+</section>
+
+<script>
+{
+// Dibujos de ejercicios: figura de palos en vista lateral (o frontal con fv)
+// Pose: [px,py,T,A1,A2,L1,L2,a1,a2,l1,l2]  ángulos: 0 abajo, 90 delante (derecha), 180 arriba, -90 atrás
+const dv=a=>{const r=a*Math.PI/180;return[Math.sin(r),Math.cos(r)]};
+const mv=(p,a,l)=>{const d=dv(a);return[p[0]+d[0]*l,p[1]+d[1]*l]};
+function fig(q,o){
+ const[px,py,T,A1,A2,L1,L2]=q,a1=q[7]??A1,a2=q[8]??A2,l1=q[9]??L1,l2=q[10]??L2;
+ const P=[px,py],S=mv(P,T,44),H=mv(S,o.h??T,12);
+ let Sr=S,Sl=S,Pr=P,Pl=P;
+ if(o.fv){const d=dv(T),pp=[-d[1],d[0]],so=o.so??10,po=o.po??7;Sr=[S[0]+pp[0]*so,S[1]+pp[1]*so];Sl=[S[0]-pp[0]*so,S[1]-pp[1]*so];Pr=[P[0]+pp[0]*po,P[1]+pp[1]*po];Pl=[P[0]-pp[0]*po,P[1]-pp[1]*po]}
+ const e=mv(Sr,A1,25),w=mv(e,A2,23),e2=mv(Sl,a1,25),w2=mv(e2,a2,23);
+ const k=mv(Pr,L1,33),a=mv(k,L2,31),k2=mv(Pl,l1,33),b=mv(k2,l2,31);
+ const g={P,S,H,Sr,Sl,Pr,Pl,e,w,e2,w2,k,a,k2,a2:b,s:S,p:P,h:H};
+ g.t=mv(a,o.F??(o.fv?90:L2+90),o.fv?5:9);g.t2=mv(b,o.G??(o.fv?-90:l2+90),o.fv?5:9);
+ if(o.j)for(const n in o.j)g[n]=o.j[n];
+ return g}
+const f1=n=>n.toFixed(1);
+const pl=(pts,c,w)=>`<polyline points="${pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const HELD=new Set(['bar','db','kb','bl','wh','lm','rp']);
+function prop(p,R){const[t,...v]=p,eq='var(--eq)',c='var(--c)';
+ const pt=x=>typeof x==='string'?R(x):x;
+ switch(t){
+ case'bn':{const[x,y,w]=v;return`<rect x="${x}" y="${y}" width="${w}" height="5" rx="2" fill="${eq}"/><path d="M${x+5} ${y+5}V130M${x+w-5} ${y+5}V130" stroke="${eq}" stroke-width="3"/>`}
+ case'ib':{const[x1,y1,x2,y2]=v;return`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${eq}" stroke-width="7" stroke-linecap="round"/><path d="M${(x1+x2)/2} ${(y1+y2)/2}V130" stroke="${eq}" stroke-width="3"/>`}
+ case'bx':{const[x,y,w]=v;return`<rect x="${x}" y="${y}" width="${w}" height="${130-y}" rx="2" fill="${eq}"/>`}
+ case'rc':{const[x,y,w,h]=v;return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${eq}"/>`}
+ case'ln':{const[x1,y1,x2,y2]=v;return`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>`}
+ case'wall':return`<path d="M${v[0]} -60V130" stroke="${eq}" stroke-width="5"/>`;
+ case'bar':{const q=pt(v[0]);return`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="10" fill="none" stroke="${c}" stroke-width="4"/><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2.5" fill="${c}"/>`}
+ case'db':{const q=pt(v[0]);return`<rect x="${f1(q[0]-9)}" y="${f1(q[1]-4)}" width="18" height="8" rx="3.5" fill="${c}"/>`}
+ case'kb':{const q=pt(v[0]);return`<circle cx="${f1(q[0])}" cy="${f1(q[1]+8)}" r="7" fill="${c}"/><circle cx="${f1(q[0])}" cy="${f1(q[1]+1)}" r="4" fill="none" stroke="${c}" stroke-width="2.5"/>`}
+ case'bl':{const q=typeof v[0]==='string'?R(v[0]):[v[0],v[1]],r=typeof v[0]==='string'?v[1]:v[2];return`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}" fill="${c}" opacity=".85"/>`}
+ case'cb':{const[x,y,to]=v,q=pt(to);return`<path d="M${x} ${y}L${f1(q[0])} ${f1(q[1])}" stroke="var(--mute)" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="4.5" fill="${eq}"/>`}
+ case'pb':{const[x,y]=v;return`<path d="M${x-30} ${y}H${x+30}" stroke="${eq}" stroke-width="4.5" stroke-linecap="round"/>`}
+ case'lm':{const[x,y,to]=v,q=pt(to),dx=q[0]-x,dy=q[1]-y,l=Math.hypot(dx,dy),ex=q[0]+dx/l*12,ey=q[1]+dy/l*12;return`<path d="M${x} ${y}L${f1(ex)} ${f1(ey)}" stroke="var(--mute)" stroke-width="3"/><circle cx="${f1(ex)}" cy="${f1(ey)}" r="8" fill="none" stroke="${c}" stroke-width="4"/>`}
+ case'rl':{const[x,y]=v;return`<circle cx="${x}" cy="${y}" r="5" fill="${eq}"/>`}
+ case'rp':{const q=pt(v[0]);return`<circle cx="${f1(q[0]+v[1])}" cy="${f1(q[1]+v[2])}" r="5.5" fill="${eq}"/>`}
+ case'pl':{const q=pt(v[0]),d=dv(v[1]),h=v[2]/2;return`<path d="M${f1(q[0]-d[0]*h)} ${f1(q[1]-d[1]*h)}L${f1(q[0]+d[0]*h)} ${f1(q[1]+d[1]*h)}" stroke="${eq}" stroke-width="5" stroke-linecap="round"/>`}
+ case'wh':{const q=pt(v[0]);return`<circle cx="${f1(q[0])}" cy="121" r="9" fill="none" stroke="${c}" stroke-width="4"/>`}
+ case'cone':return`<path d="M${v[0]-7} 130L${v[0]} 112L${v[0]+7} 130Z" fill="var(--ball)"/>`;
+ case'dot':return`<circle cx="${v[0]}" cy="${v[1]}" r="7" fill="var(--ball)" opacity=".55"/>`;
+ case'ar':{const[x1,y1,x2,y2]=v,a=Math.atan2(y2-y1,x2-x1),hx=x2-7*Math.cos(a),hy=y2-7*Math.sin(a),nx=-Math.sin(a)*4,ny=Math.cos(a)*4;return`<path d="M${x1} ${y1}L${f1(hx)} ${f1(hy)}" stroke="var(--ball)" stroke-width="2.5" stroke-linecap="round"/><path d="M${x2} ${y2}L${f1(hx+nx)} ${f1(hy+ny)}L${f1(hx-nx)} ${f1(hy-ny)}Z" fill="var(--ball)"/>`}
+ }return''}
+function frameSVG(fr,dd){
+ const[q,props=[],o={}]=fr,g=fig(q,o),R=n=>g[n],t=dd.t??-20,b=dd.b??140;
+ const ink='var(--ink)',far=o.fv?ink:'var(--far)';
+ let s=`<svg viewBox="0 ${t} 160 ${b-t}" role="img" aria-hidden="true">`;
+ if(!dd.nf)s+=`<path d="M0 130.5H160" stroke="var(--line)" stroke-width="3"/>`;
+ s+=props.filter(p=>!HELD.has(p[0])).map(p=>prop(p,R)).join('');
+ s+=pl([g.Pl,g.k2,g.a2,g.t2],far,6.5)+pl([g.Sl,g.e2,g.w2],far,6);
+ if(o.fv)s+=`<polygon points="${[g.Sl,g.Sr,g.Pr,g.Pl].map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="${ink}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
+ else s+=pl([g.S,g.P],ink,11);
+ s+=`<circle cx="${f1(g.H[0])}" cy="${f1(g.H[1])}" r="8.5" fill="${ink}"/>`;
+ s+=pl([g.Pr,g.k,g.a,g.t],ink,6.5)+pl([g.Sr,g.e,g.w],ink,6);
+ s+=props.filter(p=>HELD.has(p[0])).map(p=>prop(p,R)).join('');
+ return s+'</svg>'}
+
+const KN={F:-90},KG={F:-90,G:-90};
+const D={
+cinta:{f:[[[80,64,174,-30,-15,25,0,30,80,-15,-8],[['rc',18,124,124,6],['ln',138,124,146,56],['ln',146,56,124,58]]],[[80,64,174,30,80,-15,-8,-30,-15,25,0],[['rc',18,124,124,6],['ln',138,124,146,56],['ln',146,56,124,58]]]]},
+marcha:{f:[[[80,64,180,-30,-15,0,0,30,70,0,0]],[[80,64,180,30,70,90,0,-30,-15,0,0]]]},
+correr:{f:[[[80,60,168,-50,40,60,-20,45,150,-30,-90]],[[80,60,168,45,150,-30,-90,-50,40,60,-20]]]},
+preact:{cap:['Relajado','Aprieta'],f:[[[50,121,178,10,60,90,90,10,60,135,30]],[[50,121,178,10,60,87,87,10,60,135,30],[['dot',72,117]]]]},
+abd:{f:[[[80,64,180,8,0,0,0,-60,-80,0,0],[['ln',24,6,24,130],['cb',36,124,'a']],{fv:1}],[[80,64,180,8,0,32,32,-60,-80,0,0],[['ln',24,6,24,130],['cb',36,124,'a']],{fv:1}]]},
+aduc:{f:[[[80,64,180,8,0,30,30,-10,-5,0,0],[['cb',150,124,'a']],{fv:1}],[[80,64,180,8,0,-12,-12,-10,-5,0,0],[['cb',150,124,'a']],{fv:1}]]},
+abdT:{f:[[[80,116,270,110,90,90,90,225,135,90,90],[],{fv:1,so:6,po:5}],[[80,116,270,110,90,106,106,225,135,90,90],[],{fv:1,so:6,po:5}]]},
+hex:{t:-40,f:[[[70,88,135,0,0,75,-20],[['bar','w']]],[[80,44,180,170,178,0,8],[['ar',80,124,80,104]],{F:20,G:20}]]},
+isoMP:{t:-40,cap:['Empuja 5″','Salta'],f:[[[70,88,135,0,0,75,-20],[['rc',128,-14,5,144],['ln',101,107,130,107],['bar','w']]],[[80,44,180,170,178,0,8],[['ar',80,124,80,104]],{F:20,G:20}]]},
+swing:{f:[[[70,69,120,-20,-20,30,-5],[['kb','w']]],[[80,64,180,90,90,0,0],[['kb','w']]]]},
+slam:{t:-40,f:[[[80,64,180,175,180,0,0],[['bl','w',9]]],[[70,82,140,30,20,60,-12],[['bl',118,121,9]]]]},
+saltoH:{f:[[[48,88,140,-40,-30,70,-20]],[[112,86,150,100,95,65,-15],[['ar',40,30,90,30]]]]},
+hipT:{f:[[[85,113,222,40,40,120,10],[['bn',12,82,48],['bar','p']]],[[92,88,260,85,95,100,0],[['bn',12,82,48],['bar','p']],{h:225}]]},
+puente:{f:[[[80,120,270,90,90,130,15]],[[85,100,298,90,90,105,0],[],{h:270}]]},
+puenteB:{f:[[[80,120,270,90,90,130,15],[['bar','p']]],[[85,100,298,90,90,105,0],[['bar','p']],{h:270}]]},
+dom:{nf:1,f:[[[80,96,180,180,180,30,-75],[['pb',80,4]]],[[83,45,190,10,170,30,-75],[['pb',84,4]]]]},
+jalon:{f:[[[70,100,175,170,180,90,0],[['bn',45,104,42],['rc',96,88,16,6],['cb',78,-16,'w']]],[[70,100,170,-5,170,90,0],[['bn',45,104,42],['rc',96,88,16,6],['cb',78,-16,'w']]]]},
+pullover:{t:-40,f:[[[70,64,160,150,155,0,0],[['cb',150,-36,'w']]],[[70,64,160,20,10,0,0],[['cb',150,-36,'w']]]]},
+sentB:{f:[[[85,64,180,-20,160,0,0],[['bx',38,101,30],['bar','s']]],[[57,97,150,-30,150,90,-10],[['bx',38,101,30],['bar','s']]]]},
+sentLM:{f:[[[85,64,180,15,165,0,0],[['lm',156,128,'w']]],[[62,97,155,25,160,90,-10],[['lm',156,128,'w']]]]},
+prensa:{f:[[[60,100,240,60,100,150,60],[['ib',8,72,60,104],['pl','a',150,34]],{F:150}],[[60,100,240,60,100,93,93],[['ib',8,72,60,104],['pl','a',150,34]],{F:150}]]},
+banca:{f:[[[110,94,270,20,165,85,-5],[['bn',30,98,92],['bar','w']]],[[110,94,270,170,175,85,-5],[['bn',30,98,92],['bar','w']]]]},
+bancaDB:{f:[[[110,94,270,20,165,85,-5],[['bn',30,98,92],['db','w']]],[[110,94,270,170,175,85,-5],[['bn',30,98,92],['db','w']]]]},
+inclDB:{t:-30,f:[[[85,96,215,10,150,85,-5],[['ib',88,103,54,56],['bn',80,100,36],['db','w']]],[[85,96,215,165,172,85,-5],[['ib',88,103,54,56],['bn',80,100,36],['db','w']]]]},
+pressLM:{f:[[[70,95,178,10,160,0,-90],[['lm',156,128,'w']],KG],[[70,95,175,130,135,0,-90],[['lm',156,128,'w']],KG]]},
+pressKB:{f:[[[70,95,180,20,170,0,-90],[['kb','w']],KG],[[70,95,180,176,178,0,-90],[['kb','w']],KG]]},
+militar:{f:[[[60,96,180,20,170,90,0],[['bn',40,100,42],['ln',48,100,48,50],['db','w']]],[[60,96,180,172,178,90,0],[['bn',40,100,42],['ln',48,100,48,50],['db','w']]]]},
+bulg:{f:[[[75,68,150,0,0,10,-5,0,0,-25,-80],[['bn',8,101,34],['db','w']],{G:-80}],[[52,92,145,0,0,75,-10,0,0,-10,-135],[['bn',8,101,34],['db','w']],{G:-80}]]},
+stepUp:{t:-40,f:[[[78,62,170,10,0,80,-5,10,0,-5,-10],[['bx',95,100,42],['db','w']]],[[105,36,180,0,0,5,0,0,0,25,-30],[['bx',95,100,42],['db','w']]]]},
+zanc:{f:[[[80,64,180,90,90,0,0]],[[51,92,175,90,90,75,-5,90,90,-15,-85],[],{G:-80}]]},
+sentLat:{f:[[[80,66,180,20,210,20,20,-20,150,-20,-20],[['db',[80,30]]],{fv:1}],[[88,82,170,20,210,55,-15,-20,150,-45,-45],[['db',[86,46]]],{fv:1}]]},
+nord:{f:[[[70,95,180,10,150,0,-90],[['rl',39,121]],KG],[[95.3,106.8,130,60,80,-50,-90],[['rl',39,121]],KG]]},
+curlFit:{f:[[[72,108,291,80,90,100,100],[['bl',137,116,14]],{h:270}],[[75,96,302,80,90,130,30],[['bl',118,116,14]],{h:270}]]},
+curlTumb:{f:[[[70,95,270,30,90,90,90],[['bn',10,100,112],['rp','a',0,-6]],{F:180}],[[70,95,270,30,90,90,200],[['bn',10,100,112],['rp','a',5,-3]],{F:100}]]},
+curlSent:{f:[[[60,96,185,25,80,90,90],[['bn',35,100,42],['rc',72,86,24,5],['rp','a',0,6]],{F:180}],[[60,96,185,25,80,90,-10],[['bn',35,100,42],['rc',72,86,24,5],['rp','a',-6,0]]]]},
+extCuad:{f:[[[60,96,185,25,80,90,0],[['bn',35,100,42],['rp','a',6,-4]]],[[60,96,185,25,80,90,80],[['bn',35,100,42],['rp','a',2,-6]],{F:170}]]},
+stepDown:{f:[[[75,44,180,85,90,0,0,85,90,15,10],[['bx',40,108,42]]],[[68,62,165,85,90,45,-36,85,90,30,10],[['bx',40,108,42]]]]},
+soleo:{f:[[[55,96,180,40,60,90,0],[['bn',30,100,40],['db',[86,89]]]],[[55,96,180,40,60,80,0],[['bn',30,100,40],['db',[85,83]]],{F:50}]]},
+gemelo:{cap:['Talón abajo','Arriba'],f:[[[84,50,180,80,95,0,0],[['bx',86,111,40],['ln',134,-10,134,130]],{F:110,G:110}],[[84,40,180,80,95,0,0],[['bx',86,111,40],['ln',134,-10,134,130]],{F:60,G:60}]]},
+equil:{f:[[[78,64,178,100,95,0,0,100,95,60,-10],[['wall',154],['bl','w',7]]],[[78,64,178,115,110,0,0,115,110,60,-10],[['wall',154],['bl',145,4,7]]]]},
+n9090:{cap:['Lado 1','Lado 2'],f:[[[80,116,180,25,10,0,0,-25,-10,0,0],[],{fv:1,j:{k:[104,124],a:[56,126],t:[50,123],k2:[36,123],a2:[30,111],t2:[25,107]}}],[[80,116,180,25,10,0,0,-25,-10,0,0],[],{fv:1,j:{k:[124,123],a:[130,111],t:[135,107],k2:[56,124],a2:[104,126],t2:[110,123]}}]]},
+halo:{f:[[[80,64,180,15,200,0,0,-15,160,0,0],[['kb','w']],{fv:1}],[[80,64,180,160,240,0,0,200,120,0,0],[['kb','w']],{fv:1}]]},
+facepull:{f:[[[80,64,180,95,90,12,0,95,90,-12,-5],[['cb',152,18,'w']]],[[80,64,180,230,70,12,0,230,70,-12,-5],[['cb',152,18,'w']]]]},
+lanz:{f:[[[80,64,180,10,-10,10,10,30,40,-10,-10],[['wall',6],['bl','w',8]],{fv:1}],[[80,64,180,-50,-80,10,10,-70,-80,-10,-10],[['wall',6],['bl',16,26,8]],{fv:1}]]},
+rotLM:{f:[[[80,64,180,30,30,10,10,50,40,-10,-10],[['lm',80,128,'w']],{fv:1}],[[80,64,180,-50,-40,10,10,-30,-30,-10,-10],[['lm',80,128,'w2']],{fv:1}]]},
+remoDB:{f:[[[62,63,110,5,0,-5,0,0,0,0,-90],[['bn',22,96,100],['db','w']],{G:-90}],[[62,63,110,-70,10,-5,0,0,0,0,-90],[['bn',22,96,100],['db','w']],{G:-90}]]},
+remoPolea:{f:[[[45,100,180,88,90,82,95],[['bn',25,104,40],['rc',112,82,4,26],['cb',152,58,'w']],{F:175}],[[45,100,176,-25,80,82,95],[['bn',25,104,40],['rc',112,82,4,26],['cb',152,58,'w']],{F:175}]]},
+remoLM:{f:[[[60,67,125,0,0,20,-10],[['lm',4,128,'w']]],[[60,67,125,-40,30,20,-10],[['lm',4,128,'w']]]]},
+remoPecho:{f:[[[55,74,130,0,0,-25,-25],[['ib',64,86,100,54],['ln',82,70,82,130],['db','w']],{F:20}],[[55,74,130,-80,10,-25,-25],[['ib',64,86,100,54],['ln',82,70,82,130],['db','w']],{F:20}]]},
+lateral:{f:[[[80,64,180,8,5,0,0,-10,-5,0,0],[['cb',28,124,'w']],{fv:1}],[[80,64,180,86,90,0,0,-10,-5,0,0],[['cb',28,124,'w']],{fv:1}]]},
+lateralDB:{f:[[[80,64,180,8,5,0,0,-8,-5,0,0],[['db','w'],['db','w2']],{fv:1}],[[80,64,180,86,88,0,0,-86,-88,0,0],[['db','w'],['db','w2']],{fv:1}]]},
+aper:{f:[[[80,64,180,115,100,0,0,-115,-100,0,0],[['cb',156,-14,'w'],['cb',4,-14,'w2']],{fv:1}],[[80,64,180,25,-30,0,0,-25,30,0,0],[['cb',156,-14,'w'],['cb',4,-14,'w2']],{fv:1}]]},
+flex:{f:[[[72.5,99.3,116,0,0,-64,-64],[],{F:60}],[[67.6,117.3,99.6,-60,75,-80.4,-80.4],[],{F:60}]]},
+triOH:{t:-40,f:[[[70,64,160,165,-20,15,0,165,-20,-15,-5],[['cb',14,-32,'w']]],[[70,64,160,150,150,15,0,150,150,-15,-5],[['cb',14,-32,'w']]]]},
+triDB:{t:-40,f:[[[60,96,180,165,-20,90,0],[['bn',40,100,42],['db','w']]],[[60,96,180,172,178,90,0],[['bn',40,100,42],['db','w']]]]},
+pushdown:{f:[[[80,64,180,5,150,0,0],[['cb',126,-14,'w']]],[[80,64,180,5,10,0,0],[['cb',126,-14,'w']]]]},
+rueda:{f:[[[30,95,135,10,0,0,-90],[['wh','w']],KG],[[53.3,104.7,100,105,110,-45,-90],[['wh','w']],KG]]},
+deadbug:{f:[[[90,120,270,180,180,180,90]],[[90,120,270,270,270,180,90,180,180,95,95]]]},
+plancha:{f:[[[67.2,113.1,103.2,0,90,-76.8,-76.8],[],{F:60}]]},
+pallof:{f:[[[70,95,178,10,150,0,-90],[['ln',20,10,20,130],['cb',20,50,'w']],KG],[[70,95,178,90,90,0,-90],[['ln',20,10,20,130],['cb',20,50,'w']],KG]]},
+pallofPie:{f:[[[80,64,180,10,150,0,0],[['ln',20,-10,20,130],['cb',20,25,'w']]],[[80,64,180,90,90,0,0],[['ln',20,-10,20,130],['cb',20,25,'w']]]]},
+crunchP:{f:[[[60,95,175,150,-15,0,-90],[['cb',128,-14,'w']],KG],[[56,95,105,95,-80,0,-90],[['cb',128,-14,'w']],{F:-90,G:-90,h:80}]]},
+colgado:{nf:1,b:165,f:[[[80,96,180,180,180,0,0],[['pb',80,4]]],[[80,96,180,180,180,95,92],[['pb',80,4]]]]},
+copen:{f:[[[82,110,262,120,60,97,97,-40,90,85,85],[['bn',130,108,26]],{fv:1,so:6,po:5}],[[80,103,260,120,60,99,99,0,90,82,82],[['bn',130,108,26]],{fv:1,so:6,po:5}]]},
+plLat:{f:[[[80,100,256,120,60,80,80,0,90,80,80],[],{fv:1,so:6,po:5}],[[80,100,256,120,60,105,105,0,90,80,80],[],{fv:1,so:6,po:5}]]},
+curl:{f:[[[80,64,180,0,0,0,0],[['db','w']]],[[80,64,180,5,165,0,0],[['db','w']]]]},
+curlPolea:{f:[[[80,64,180,0,8,0,0],[['cb',140,124,'w']]],[[80,64,180,5,165,0,0],[['cb',140,124,'w']]]]},
+curlInc:{f:[[[85,96,215,0,0,85,-5],[['ib',88,103,54,56],['bn',80,100,36],['db','w']]],[[85,96,215,0,170,85,-5],[['ib',88,103,54,56],['bn',80,100,36],['db','w']]]]},
+bayes:{f:[[[80,64,180,-25,-25,15,0,0,0,-15,-5],[['cb',12,118,'w']]],[[80,64,180,-25,150,15,0,0,0,-15,-5],[['cb',12,118,'w']]]]},
+carry:{f:[[[80,64,180,0,0,22,0,20,40,-18,-8],[['db','w']]],[[80,64,180,0,0,-18,-8,-20,-10,22,0],[['db','w']]]]},
+extLum:{f:[[[70,70,20,45,200,-45,-45],[['ib',64,80,80,64],['ln',22,120,60,82]],{F:45}],[[70,70,135,45,200,-45,-45],[['ib',64,80,80,64],['ln',22,120,60,82]],{F:45}]]},
+birddog:{f:[[[60,95,110,0,0,0,-90],[],KG],[[60,95,110,100,100,0,-90,0,0,-85,-85],[],{F:-90}]]},
+rdl:{f:[[[80,64,180,0,0,0,0],[['bar','w']]],[[70,66,115,0,0,10,0],[['bar','w']]]]},
+plio:{t:-40,f:[[[45,40,180,10,40,0,0],[['bx',18,104,46]]],[[115,44,180,165,170,5,10],[['bx',18,104,46],['ar',70,60,100,30]],{F:20,G:20}]]},
+acel:{f:[[[70,80,145,-60,-20,60,-20,60,150,-30,-50]],[[80,60,160,45,150,-30,-90,-50,40,60,-20]]]},
+cod:{f:[[[86,68,200,60,30,35,10,-40,-20,-15,-10],[['cone',18],['cone',146]],{fv:1}],[[66,70,160,40,20,15,5,-60,-30,-35,-10],[['cone',18],['cone',146],['ar',60,8,22,8]],{fv:1}]]},
+tobillo:{f:[[[55,92,180,40,80,81,0,0,0,5,-90],[['wall',112]],{G:-90}],[[66,92,175,40,80,77.6,-20,0,0,10,-90],[['wall',112]],{G:-90}]]}
+};
+// variantes que cambian el material
+const sw=(id,from,to)=>({...D[id],f:D[id].f.map(([q,p=[],o])=>[q,p.map(x=>x[0]===from?[to,...x.slice(1)]:x),o])});
+D.inclBar=sw('inclDB','db','bar');D.curlBar=sw('curl','db','bar');
+D.plancha1=D.plancha;D.plLat0={f:[D.plLat.f[0]]};
+
+const S={
+pierna:{t:'Pierna',s:'Pierna',c:'--pierna',min:'~70′',f:'Potencia, fuerza de pierna y prevención de isquio, más dos básicos de tren superior.',b:[
+ {t:'Activación · 8′',it:[
+  ['Cinta inclinada o elíptica','5′','',[['Marcha + sentadillas al aire + puentes','5′']]],
+  ['Preactivación del cuádriceps','3 × 5″','Sentado, pierna estirada, aprieta a tope con la mano sobre el vasto interno',[]],
+  ['Abducción en polea, ligera','2 × 10','',[['Elevación lateral de pierna tumbado','2 × 12']]]]},
+ {t:'Potencia · siempre en fresco',n:'2′ de descanso entre rondas. Aterrizaje silencioso, cadera atrás, rodilla alineada con los dedos.',it:[
+  ['3 repes pesadas en hexagonal + 3 saltos verticales','3 rondas','Saltos uno a uno, sin rebote, congelando 2″ al caer',[['Isométrico en multipower + 3 saltos','3 rondas'],['Kettlebell swing','3 × 8'],['Balón medicinal contra el suelo','3 × 5'],['Salto horizontal con dos pies','3 × 3']]]]},
+ {t:'Fuerza',it:[
+  ['Hip thrust con barra','3 × 5-6','RIR 2. Marca: 120 kg',['Hip thrust escalonado','Puente de glúteo con barra en el suelo']],
+  ['Dominadas','3 × 5-6','Lastre si pasas de 8 repes',['Jalón con agarre neutro','Dominadas asistidas']],
+  ['Sentadilla a banco','3 × 5','Banco a 90°. Semana siguiente: RDL en hexagonal',['Sentadilla en landmine','Prensa de 0 a 90°']],
+  ['Press banca','3 × 6','Semana siguiente: militar sentado',['Press con mancuernas','Press landmine de rodillas']]]},
+ {t:'Unilateral y prevención',it:[
+  ['Búlgara con torso inclinado','3 × 6-8 por pierna','Si el glúteo izquierdo molesta: prensa 0-90°',['Step-up frontal o lateral','Zancada cruzada (curtsy)','Sentadilla lateral con mancuerna']],
+  ['Nórdico de isquio','3 × 4-5','Talones bajo el rodillo del jalón',['Curl de isquio en fitball','Curl femoral «dos arriba, uno abajo»','Curl femoral sentado']],
+  ['Step-down desde escalón alto','2 × 6 por pierna','Bajada de 4″: el excéntrico de los descensos',['Prensa «dos arriba, uno abajo»','Extensión de cuádriceps «dos arriba, uno abajo»']],
+  ['Sóleo sentado','3 × 15','Bajada lenta',['Gemelo en step con pausa abajo','Elevación de talón a una pierna']]]},
+ {t:'Extra si no hay partido',x:'no',it:[
+  ['Curl femoral sentado','3 × 10','Bajada de 4″: isquio en rango largo',['Curl de isquio en fitball']]]},
+ {t:'Cierre · 5′',it:[
+  ['Equilibrio a una pierna lanzando pelota a la pared','2 × 30″ por pierna','',['Equilibrio con ojos cerrados','Equilibrio con giros de cabeza']],
+  ['90/90 de cadera','2 × 45″ por lado','',[]]]}]},
+supA:{t:'Superior A · empuje',s:'Sup A',c:'--supA',min:'~60′',f:'Pecho, hombro y tríceps, con core de antiextensión y flexión, y prevención de bajo cansancio.',b:[
+ {t:'Activación · 5′',n:'El codo, siempre caliente antes de cargar.',it:[
+  ['Halo con kettlebell','2 × 8 por sentido','',[]],
+  ['Face pull ligero','2 × 15','',[]],
+  ['Serie ligera del primer press','1 × 12','',[]]]},
+ {t:'Potencia',it:[
+  ['Rotación en landmine','3 × 5 por lado','Poco peso, máxima velocidad',['Leñador en polea de rodillas',['Lanzamiento lateral de balón medicinal contra la pared','3 × 5 por lado']]]]},
+ {t:'Hipertrofia',it:[
+  ['Press inclinado con mancuernas','4 × 8-10','Pausa abajo',['Press inclinado en máquina','Press inclinado con barra']],
+  ['Press landmine de rodillas, a una mano','3 × 8 por lado','',['Press de rodillas con kettlebell','Press militar sentado con mancuernas']],
+  ['Elevaciones laterales en polea','3 × 12-15','En superserie con el tríceps',['Elevaciones laterales con mancuernas','Elevación lateral tumbado de lado en banco inclinado']],
+  ['Aperturas en polea','3 × 12','',['Aperturas con mancuernas','Flexiones con pausa abajo']],
+  ['Extensión de tríceps por encima de la cabeza en polea','3 × 12','Vuelta controlada, sin soltar de golpe',['Extensión de tríceps con mancuerna a dos manos','Extensión en polea con cuerda']]]},
+ {t:'Core',it:[
+  ['Rueda abdominal','3 × 8','',['Dead bug','Plank pull-through']],
+  ['Pallof press de rodillas','3 × 10 por lado','',['Press landmine de rodillas','Pallof press de pie']]]},
+ {t:'Prevención',it:[
+  ['Copenhagen','2 × 20″ por lado','',['Copenhagen con la rodilla apoyada','Aducción en polea']],
+  ['Abducción en polea de pie','2 × 12','Si el glúteo izquierdo molesta: elevación lateral tumbado',['Elevación lateral de pierna tumbado','Plancha lateral con elevación de pierna']]]}]},
+supB:{t:'Superior B · tirón',s:'Sup B',c:'--supB',min:'~60′',f:'Espalda, deltoides posterior y bíceps, con core de antiflexión lateral y lumbares.',b:[
+ {t:'Activación · 5′',n:'El codo, siempre caliente antes de cargar.',it:[
+  ['Halo con kettlebell','2 × 8 por sentido','',[]],
+  ['Face pull ligero','2 × 15','',[]],
+  ['Una serie ligera de curl','1 × 12','',[]]]},
+ {t:'Hipertrofia',it:[
+  ['Dominadas','4 × 6-8','',['Jalón con agarre neutro','Jalón al pecho','Dominadas asistidas o lastradas']],
+  ['Remo con pecho apoyado','3 × 10','Cero carga lumbar',['Remo en máquina','Remo en landmine']],
+  ['Face pull','3 × 15','Codos altos y rotación al final',['Pájaros con mancuerna','Face pull de rodillas']],
+  ['Elevaciones laterales en polea','3 × 15','',['Elevaciones laterales con mancuernas']],
+  ['Curl en banco inclinado','3 × 10','Bíceps en estiramiento',['Curl bayesian en polea','Curl en polea baja']],
+  ['Curl bayesian en polea','3 × 12','',['Curl martillo','Curl invertido']]]},
+ {t:'Core',it:[
+  ['Elevación de piernas colgado','3 × 10','',['Crunch en polea','Dead bug']],
+  ['Suitcase carry','3 × 20 m por lado','Si el glúteo izquierdo molesta: plancha lateral',[['Plancha lateral','3 × 30″ por lado'],['Extensión lumbar a 45°','3 × 12']]]]}]},
+pista:{t:'C · Pista',s:'Pista',c:'--pista',min:'~40′',f:'Sustituye al entreno de futsal que falta: mantiene el impacto y los cambios de dirección. En pista, campo o, en último caso, cinta.',b:[
+ {t:'Sesión',it:[
+  ['Calentamiento: trote, skipping, rodillas al pecho, movilidad','10′','',[]],
+  ['Pliometría: pogos 2 × 10, saltos laterales 3 × 6, drop + salto 3 × 4','40-60 contactos','',['Saltos en el sitio y laterales sobre una línea']],
+  ['Aceleraciones','6 × 15-20 m','Vuelta andando',[]],
+  ['Cambios de dirección entre conos','6 ×','Primero previsibles, luego a una señal o app',[]],
+  ['Intervalos','6-8 × 30″ / 30″','',['Airbike solo de brazos','Cinta inclinada']]]}]},
+pistaC:{t:'C corta',s:'+ C',c:'--pista',min:'15′',f:'Al final de la sesión de superior. Poco impacto: es antes del partido.',b:[
+ {t:'Sesión',it:[
+  ['Aceleraciones','6 × 15 m','',[]],
+  ['Cambios de dirección','4 ×','',[]]]}]},
+futsal:{t:'Futsal',s:'Futsal',c:'--futsal',f:'Entreno con el equipo.',info:['Si el equipo no hace calentamiento de prevención: puente a una pierna 2 × 8, sentadilla a una pierna a banco 2 × 5 y 3 aceleraciones progresivas.','Después: proteína e hidratos en la primera hora.']},
+partido:{t:'Partido',s:'Partido',c:'--partido',f:'Día de competición.',info:['Comida principal 3-4 h antes, un plátano 1 h antes.','Después: proteína e hidratos en la primera hora.']},
+act:{t:'Activación',s:'Activ.',c:'--suave',min:'15′ en casa',f:'El día antes del partido: despertar sin cansar.',b:[
+ {t:'Sesión',it:[
+  ['90/90 de cadera','2 × 45″ por lado','',[]],
+  ['Movilidad de tobillo','10 por lado','',[]],
+  ['Puente de glúteo','2 × 12','',[]],
+  ['Plancha','2 × 30″','',[]],
+  ['Isométrico de cuádriceps','3 × 10″','',[]]]}]},
+descanso:{t:'Descanso',s:'Desc.',c:'--suave',f:'Recuperar también es entrenar.',info:['Paseo de 30-45′.','Foam roller en glúteo medio y en la parte alta del lateral del muslo.','Movilidad de cadera.']}
+};
+S.piernaPot={...S.pierna,t:'Pierna · potencia',s:'Pierna',f:'Como la de pierna, con la potencia alternando kettlebell swing y saltos, y el extra de isquio. Es la segunda pierna de la semana: si solo puedes 4 sesiones, quita la del lunes.'};
+
+const W={
+sab:{ambos:['pierna','futsal','supA','futsal','act','partido','supB'],martes:['pierna','futsal','supA','supB+pistaC','act','partido','descanso'],jueves:['pierna','pista','supA','futsal','act','partido','supB'],ninguno:['pierna','supA','pista','supB','act','partido','descanso']},
+dom:{ambos:['supA','futsal','pierna','futsal','supB','act','partido'],martes:['supA','futsal','pierna','pista','supB','act','partido'],jueves:['supA','pista','pierna','futsal','supB','act','partido'],ninguno:['supA','pierna','supB','pista','descanso','act','partido']},
+no:{ambos:['supA','futsal','supB','futsal','descanso','pierna','descanso'],martes:['supA','futsal','supB','pista','descanso','pierna','descanso'],jueves:['supA','pista','supB','futsal','descanso','pierna','descanso'],ninguno:['pierna','supA','pista','supB','descanso','piernaPot','descanso']}};
+const NOTE={sab:'La pierna va el lunes, a 48 h del partido anterior y lejos del siguiente.',dom:'Supone partido en domingo también la semana anterior: el lunes, tren superior; la pierna pasa a martes o miércoles. Con futsal el jueves, ese miércoles búlgara y nórdico con una serie menos.',no:'Sin partido, la pierna va el sábado, con el viernes de descanso después del futsal del jueves.'};
+
+// Cómo se hace: [dibujo, pasos, clave]
+const H={
+'Cinta inclinada o elíptica':['cinta',['Cinta al 8-10 % de inclinación y paso rápido, o elíptica a ritmo suave.','Agárrate lo justo y deja que los brazos se muevan.','Sube el ritmo los dos últimos minutos.'],'Acabar caliente, no cansado.'],
+'Marcha + sentadillas al aire + puentes':['marcha',['1′ de marcha en el sitio subiendo rodillas.','10 sentadillas al aire hasta 90°, sin bajar más.','10 puentes de glúteo con pausa arriba. Repite dos veces.'],'Solo sirve para subir pulsaciones y temperatura.'],
+'Preactivación del cuádriceps':['preact',['Sentado con la pierna estirada.','Aprieta el muslo para hundir la parte de atrás de la rodilla contra el suelo, como si quisieras despegar el talón.','Aguanta 5″ con la mano sobre la parte interna del muslo, justo encima de la rodilla.'],'Con la mano tienes que notar cómo se endurece el vasto interno.'],
+'Abducción en polea, ligera':['abd',['Tobillera en la polea baja, en la pierna de fuera.','De pie, de lado a la polea y agarrado a la máquina, con el cuerpo recto.','Lleva la pierna hacia fuera unos 30-40° y vuelve despacio.'],'El movimiento sale de la cadera, sin inclinar el tronco.'],
+'Abducción en polea de pie':['abd',['Tobillera en la polea baja, en la pierna de fuera.','Lleva la pierna hacia fuera unos 30-40°.','Vuelve en 2″.'],'Sin inclinar el tronco hacia el otro lado.'],
+'Elevación lateral de pierna tumbado':['abdT',['Tumbado de lado con las piernas estiradas y alineadas con el cuerpo.','Sube la pierna de arriba con la punta del pie mirando al frente o un poco hacia abajo.','Para un segundo arriba y baja en 2″.'],'Si la pierna se va hacia delante, trabaja el flexor y no el glúteo medio.'],
+'3 repes pesadas en hexagonal + 3 saltos verticales':['hex',['Peso muerto con hexagonal: cadera atrás, espalda neutra y empuja el suelo. 3 repeticiones pesadas, RIR 2.','Suelta la barra y, en menos de 30″, haz 3 saltos verticales a tope.','Cada salto, uno a uno: cae en silencio, cadera atrás, rodillas sobre los pies, y congela 2″.'],'Calidad antes que cantidad: si el salto baja, termina la ronda.'],
+'Isométrico en multipower + 3 saltos':['isoMP',['Barra del multipower a media altura del muslo, con los ganchos puestos para que no pueda subir.','Postura de peso muerto y empuja hacia arriba a tope 5″.','Suelta y haz 3 saltos verticales con aterrizaje congelado.'],'Como la barra no se mueve, puedes ir al 100 % sin cargar la rodilla en flexión.'],
+'Kettlebell swing':['swing',['Kettlebell un palmo delante de los pies; agárrala y llévala hacia atrás entre las piernas.','Extiende la cadera de golpe para que suba hasta la altura del pecho; los brazos solo guían.','Déjala caer y vuelve a llevar la cadera atrás.'],'Es una bisagra de cadera, no una sentadilla: las rodillas apenas se doblan.'],
+'Balón medicinal contra el suelo':['slam',['De pie, balón por encima de la cabeza con los brazos estirados.','Lánzalo contra el suelo con todo el cuerpo, llevando la cadera atrás.','Recógelo y repite, cada lanzamiento a máxima intención.'],'Usa un balón que no rebote.'],
+'Balón contra el suelo':['slam',['Balón por encima de la cabeza.','Lánzalo contra el suelo con todo el cuerpo.','Recógelo y repite a máxima intención.'],'Usa un balón que no rebote.'],
+'Salto horizontal con dos pies':['saltoH',['Pies a la anchura de la cadera, brazos y cadera atrás.','Salta lo más lejos que puedas lanzando los brazos hacia delante.','Cae con las dos piernas a la vez y congela 2″ antes de volver andando.'],'Mide la distancia de vez en cuando: sirve de test.'],
+'Hip thrust con barra':['hipT',['Escápulas apoyadas en el borde del banco y la barra, con almohadilla, sobre la cadera.','Pies a la anchura de la cadera: arriba, las tibias tienen que quedar verticales.','Sube hasta alinear rodillas, cadera y hombros, aprieta 1″ y baja controlado.'],'Barbilla recogida y costillas abajo: no arquees la lumbar para subir más.'],
+'Hip thrust escalonado':['hipT',['Como el hip thrust, pero con un pie un palmo más adelantado que el otro.','La pierna retrasada hace casi todo el trabajo.','Cambia la posición de los pies en cada serie.'],'Es el paso previo al hip thrust a una pierna.'],
+'Puente de glúteo con barra en el suelo':['puenteB',['Tumbado en el suelo con la barra, con almohadilla, sobre la cadera.','Talones cerca del glúteo; empuja hasta alinear rodillas, cadera y hombros.','Pausa de 1″ arriba y baja.'],'Menos recorrido que el hip thrust: aguanta más peso o más repeticiones.'],
+'Dominadas':['dom',['Agarre prono algo más ancho que los hombros, colgado con los hombros activos.','Lleva los codos hacia los bolsillos hasta pasar la barbilla por encima de la barra.','Baja en 2″ hasta estirar los brazos.'],'Si el codo operado molesta abajo, no te dejes caer: frena los últimos centímetros.'],
+'Dominadas asistidas':['dom',['Máquina de asistencia o goma bajo las rodillas.','Mismo gesto que la dominada.','Quita ayuda cuando completes todas las series.'],'La técnica, igual que sin ayuda: nada de balanceo.'],
+'Dominadas asistidas o lastradas':['dom',['Si no llegas a 6: asistencia con máquina o goma.','Si pasas de 10: lastre con cinturón o mancuerna entre los pies.','Mismo gesto: barbilla por encima y bajada en 2″.'],'Ajusta la ayuda o el lastre para caer en el rango de repeticiones.'],
+'Jalón con agarre neutro':['jalon',['Sentado con los muslos bajo el rodillo y agarre en paralelo (palmas enfrentadas).','Saca el pecho y lleva el agarre a la parte alta del pecho.','Sube controlando hasta estirar los dorsales.'],'No tires echando el cuerpo atrás: el tronco apenas se mueve.'],
+'Jalón al pecho':['jalon',['Agarre prono algo más ancho que los hombros.','Lleva la barra a la parte alta del pecho juntando las escápulas.','Sube despacio hasta estirar.'],'Lleva los codos hacia abajo, no hacia atrás.'],
+'Jalón a una mano':['jalon',['Maneral simple en la polea alta, sentado o de rodillas.','Tira del codo hacia la cadera del mismo lado.','Vuelve estirando bien el dorsal.'],'Ideal para notar el dorsal en estiramiento.'],
+'Pullover en polea':['pullover',['De pie frente a la polea alta, cuerda o barra con los brazos casi estirados.','Con la cadera un poco atrás, lleva las manos hasta los muslos sin doblar los codos.','Vuelve despacio hasta notar el estiramiento del dorsal.'],'Los codos no se doblan: el movimiento es del hombro.'],
+'Sentadilla a banco':['sentB',['Banco o cajón detrás, a la altura que deja la rodilla a 90°.','Barra en la espalda alta; lleva la cadera atrás y baja hasta rozar el banco sin dejarte caer.','Sube empujando el suelo con todo el pie.'],'El banco marca el límite: nunca más abajo de 90°.'],
+'Sentadilla en landmine':['sentLM',['Extremo de la barra del landmine a la altura del pecho, con las dos manos.','Baja con el tronco algo inclinado hasta 90°.','Sube empujando con todo el pie.'],'La barra en diagonal te deja sentarte atrás con menos estrés en la rodilla.'],
+'Prensa de 0 a 90°':['prensa',['Pies en el centro de la plataforma, a la anchura de la cadera.','Baja hasta que la rodilla forme 90°, no más.','Empuja sin bloquear la rodilla arriba.'],'Los muslos no se acercan al pecho.'],
+'Prensa «dos arriba, uno abajo»':['prensa',['Prensa con poco peso y recorrido de 0 a 90°.','Empuja con las dos piernas.','Baja con una sola en 3-4″; alterna.'],'Reproduce el freno de las bajadas sin impacto.'],
+'Press banca':['banca',['Tumbado con los ojos bajo la barra, escápulas juntas y pies firmes.','Baja la barra a la parte baja del pecho con los codos a unos 45°.','Empuja hasta estirar los brazos sin perder las escápulas.'],'Bajada controlada, sin rebotar en el pecho.'],
+'Press con mancuernas':['bancaDB',['Tumbado en banco plano con una mancuerna en cada mano a la altura del pecho.','Empuja hacia arriba juntándolas un poco.','Baja hasta notar el estiramiento del pecho.'],'Más recorrido y menos estrés en el hombro que con barra.'],
+'Press plano con mancuernas':['bancaDB',['Tumbado en banco plano con una mancuerna en cada mano.','Empuja hacia arriba y baja hasta notar el estiramiento del pecho.','Pausa de 1″ abajo.'],'Codos a 45°, no abiertos en cruz.'],
+'Press landmine de rodillas':['pressLM',['De rodillas, con el extremo de la barra a la altura del hombro.','Empuja hacia arriba y adelante siguiendo el arco de la barra.','Glúteos apretados y costillas abajo todo el rato.'],'El cuerpo no gira ni se arquea: también trabaja el core.'],
+'Press landmine de rodillas, a una mano':['pressLM',['De rodillas, el extremo de la barra a la altura del hombro, con una mano.','Empuja hacia arriba y adelante sin girar el tronco.','Baja controlado hasta el hombro.'],'Aprieta el glúteo del lado contrario para no arquear la espalda.'],
+'Press de rodillas con kettlebell':['pressKB',['De rodillas, kettlebell apoyada junto al hombro.','Empuja en vertical hasta estirar el brazo, con el bíceps junto a la oreja.','Baja despacio.'],'Si la lumbar se arquea, baja el peso.'],
+'Press militar sentado con mancuernas':['militar',['Sentado con el respaldo vertical, mancuernas a la altura de las orejas.','Empuja hacia arriba hasta casi juntarlas.','Baja hasta la altura de la barbilla.'],'Espalda pegada al respaldo.'],
+'Búlgara con torso inclinado':['bulg',['Empeine del pie de atrás sobre el banco y el de delante a una zancada larga.','Inclina el tronco unos 30° y baja hasta que la rodilla de delante quede a 90°.','Sube empujando con el talón de la pierna de delante.'],'Tronco inclinado y paso largo: más glúteo y menos compresión en la rodilla.'],
+'Step-up frontal o lateral':['stepUp',['Cajón o banco a la altura de la rodilla o algo más bajo.','Pie entero arriba y sube empujando con esa pierna, sin impulsarte con la de abajo.','Baja controlado en 2-3″.'],'En la versión lateral, de lado al cajón, trabaja más el glúteo medio.'],
+'Zancada cruzada (curtsy)':['zanc',['De pie, lleva una pierna atrás cruzándola por detrás de la otra.','Baja hasta que la rodilla de delante quede a 90°.','Vuelve empujando con la pierna de delante.'],'La rodilla de delante, alineada con el pie, sin irse hacia dentro.'],
+'Sentadilla lateral con mancuerna':['sentLat',['Piernas muy abiertas y mancuerna al pecho.','Lleva la cadera atrás y hacia un lado doblando esa rodilla; la otra pierna queda estirada.','Vuelve al centro y alterna.'],'Empieza sin peso: lo lateral y rotacional, siempre de forma progresiva.'],
+'Nórdico de isquio':['nord',['De rodillas sobre una esterilla, talones bajo el rodillo del jalón o sujetos por un compañero.','Déjate caer hacia delante con el cuerpo recto, frenando con los isquios todo lo que puedas.','Cuando no puedas frenar más, apoya las manos y vuelve empujando.'],'Cadera estirada todo el recorrido: si la doblas, el isquio deja de trabajar.'],
+'Curl de isquio en fitball':['curlFit',['Tumbado boca arriba con los talones sobre el fitball.','Sube la cadera y, sin bajarla, acerca el balón doblando las rodillas.','Estira despacio manteniendo la cadera arriba.'],'Si la cadera cae, se pierde la mitad del ejercicio.'],
+'Curl femoral «dos arriba, uno abajo»':['curlTumb',['Máquina de curl femoral tumbado o sentado.','Sube con las dos piernas.','Suelta una y baja con la otra en 3-4″; alterna.'],'Es la versión de gimnasio del excéntrico.'],
+'Curl femoral sentado':['curlSent',['Rodillo junto a los tobillos y muslos fijados por la almohadilla.','Lleva los talones hacia abajo y atrás.','Vuelve en 4″ hasta estirar las piernas.'],'Sentado, el isquio trabaja en estiramiento: mejor estímulo.'],
+'Step-down desde escalón alto':['stepDown',['De pie con una pierna sobre un escalón alto y la otra en el aire.','Baja en 4″ doblando la pierna de apoyo hasta rozar el suelo con el talón de la otra.','Sube y repite sin apoyarte.'],'Rodilla alineada con el segundo dedo del pie y pelvis nivelada.'],
+'Extensión de cuádriceps «dos arriba, uno abajo»':['extCuad',['Máquina de extensión con el rodillo sobre el tobillo.','Sube con las dos piernas.','Baja con una sola en 3-4″, solo en el tramo de 0 a 60°.'],'Si molesta delante de la rodilla, acorta el recorrido.'],
+'Sóleo sentado':['soleo',['Sentado con las rodillas a 90° y peso sobre los muslos; las puntas sobre un disco o escalón.','Sube los talones todo lo que puedas.','Baja en 2-3″ hasta estirar.'],'Con la rodilla doblada trabaja el sóleo, clave para frenar al correr.'],
+'Gemelo en step con pausa abajo':['gemelo',['Puntas en el borde de un escalón, talones fuera.','Baja hasta estirar y aguanta 2″.','Sube del todo y baja despacio.'],'La pausa abajo quita el rebote del tendón.'],
+'Elevación de talón a una pierna':['gemelo',['Una sola pierna en el borde del escalón, agarrado a la pared.','Sube del todo y baja en 3″.','Mismas repeticiones con cada pierna.'],'Compara las dos: también sirve de test.'],
+'Equilibrio a una pierna lanzando pelota a la pared':['equil',['Sobre una pierna, con la rodilla un poco flexionada, a dos metros de la pared.','Lanza y recoge la pelota sin apoyar el otro pie.','Cambia altura y ritmo de los lanzamientos.'],'La rodilla no se va hacia dentro al recoger.'],
+'Equilibrio con ojos cerrados':['equil',['Sobre una pierna con la rodilla un poco flexionada.','Cierra los ojos y aguanta 30″.','Si es fácil, mueve los brazos despacio.'],'Sin la vista, la rodilla tiene que trabajar con la propiocepción.'],
+'Equilibrio con giros de cabeza':['equil',['Sobre una pierna.','Gira la cabeza a izquierda y derecha, y arriba y abajo, durante 30″.','El tronco quieto.'],'Simula mirar el juego mientras estás apoyado.'],
+'90/90 de cadera':['n9090',['Sentado en el suelo con las dos rodillas a 90°: una pierna delante y la otra al lado y hacia atrás.','Con el tronco recto, inclínate sobre la pierna de delante.','Aguanta 45″ y cambia de lado.'],'Estiramiento en el glúteo, nunca dolor en la rodilla.'],
+'Halo con kettlebell':['halo',['Kettlebell agarrada por los cuernos, boca abajo, delante del pecho.','Rodéate la cabeza con ella pasando cerca de la nuca.','Cambia el sentido en cada repetición o en cada serie.'],'Calienta hombro y codo antes de cargar.'],
+'Face pull ligero':['facepull',['Cuerda en la polea a la altura de la cara.','Tira hacia la frente separando las manos, con los codos altos.','Vuelve despacio.'],'Ligero: es activación.'],
+'Face pull':['facepull',['Cuerda a la altura de la cara; da un paso atrás.','Tira hacia la frente separando las manos, con los codos altos.','Al final, gira los antebrazos hacia arriba y vuelve despacio.'],'Trabajan el hombro posterior y los rotadores: no tires con la espalda baja.'],
+'Face pull de rodillas':['facepull',['Como el face pull, pero de rodillas y con la polea algo más alta.','Tira hacia la frente con los codos altos.','Vuelve en 2″.'],'De rodillas no te puedes ayudar con las piernas.'],
+'Pájaros con mancuerna':[null,['Inclínate hacia delante con la espalda recta y las mancuernas colgando.','Abre los brazos hacia los lados hasta la altura de los hombros.','Baja despacio.'],'Codos un poco doblados y peso ligero.'],
+'Serie ligera del primer press':['inclDB',['Antes del press inclinado, una serie con la mitad del peso.','12 repeticiones fluidas.','Sirve para calentar codo y hombro.'],'No cuenta como serie de trabajo.'],
+'Una serie ligera de curl':['curl',['Antes de las series de trabajo, una serie de curl con poco peso.','12 repeticiones lentas.','Calienta el codo operado.'],'No cuenta como serie de trabajo.'],
+'Lanzamiento lateral de balón medicinal contra la pared':['lanz',['De lado a la pared, a metro y medio, con el balón junto a la cadera de fuera.','Gira desde la cadera y lanza el balón contra la pared con fuerza.','Recógelo y vuelve a cargar. Todas las de un lado y cambia.'],'El giro sale de la cadera y el pie de atrás pivota.'],
+'Rotación en landmine':['rotLM',['Extremo de la barra con las dos manos y los brazos estirados delante.','Llévala de una cadera a la otra girando desde la cadera.','Controla el frenado en cada lado.'],'Brazos estirados: el giro es del tronco y la cadera.'],
+'Press inclinado con mancuernas':['inclDB',['Banco a 30° y mancuernas a la altura de la parte alta del pecho.','Empuja hacia arriba juntándolas un poco.','Baja en 2″ y para 1″ abajo con el pecho estirado.'],'La pausa abajo da más estímulo con menos peso.'],
+'Press inclinado en máquina':['inclDB',['Asiento a la altura que deja las asas a la altura de la parte alta del pecho.','Empuja sin bloquear los codos.','Vuelve despacio hasta notar el estiramiento.'],'Útil si el codo molesta con mancuernas.'],
+'Press inclinado con barra':['inclBar',['Banco a 30°, agarre a la anchura de siempre.','Baja la barra a la parte alta del pecho.','Empuja hasta estirar los brazos.'],'Escápulas juntas todo el recorrido.'],
+'Remo con mancuerna':['remoDB',['Mano y rodilla del mismo lado sobre el banco, espalda recta.','Tira de la mancuerna hacia la cadera.','Baja estirando bien el dorsal.'],'Lleva el codo hacia el bolsillo, no hacia arriba.'],
+'Remo en polea sentado':['remoPolea',['Sentado con las rodillas un poco flexionadas y el pecho alto.','Lleva el agarre al abdomen juntando las escápulas.','Vuelve estirando los brazos sin echar el tronco adelante.'],'El tronco casi no se mueve.'],
+'Remo en máquina':['remoPolea',['Pecho apoyado en la almohadilla si la tiene.','Tira de los codos hacia atrás.','Vuelve despacio hasta estirar.'],'Sin carga en la zona lumbar.'],
+'Remo en landmine':['remoLM',['Sobre el landmine, cadera atrás y espalda recta.','Tira del extremo de la barra hacia el pecho.','Baja controlado.'],'Pies a la anchura de la cadera y rodillas suaves.'],
+'Remo con pecho apoyado':['remoPecho',['Pecho apoyado en un banco inclinado, mancuernas colgando.','Tira de los codos hacia atrás juntando las escápulas.','Baja estirando.'],'Cero carga lumbar.'],
+'Elevaciones laterales en polea':['lateral',['De lado a la polea baja, con el maneral en la mano de fuera.','Sube el brazo hacia el lado hasta la altura del hombro.','Baja en 2″.'],'La polea mantiene la tensión abajo, donde la mancuerna no tira.'],
+'Elevaciones laterales con mancuernas':['lateralDB',['Mancuernas a los lados y codos un poco doblados.','Sube hacia los lados hasta la altura de los hombros.','Baja despacio.'],'Manda el codo, no la mano.'],
+'Elevación lateral tumbado de lado en banco inclinado':[null,['Tumbado de lado sobre un banco a unos 45°.','Sube la mancuerna desde delante del cuerpo hasta la vertical.','Baja despacio.'],'Más tensión en el inicio del movimiento.'],
+'Aperturas en polea':['aper',['Poleas a la altura de los hombros y un paso adelante.','Con los codos un poco doblados, junta las manos delante del pecho.','Abre despacio hasta notar el estiramiento.'],'Es un abrazo: los codos no se doblan más durante el movimiento.'],
+'Aperturas con mancuernas':['bancaDB',['Tumbado en banco plano con las mancuernas arriba y los codos un poco doblados.','Abre los brazos hasta notar el estiramiento del pecho.','Vuelve a juntarlas arriba.'],'No bajes más allá de la línea de los hombros.'],
+'Flexiones con pausa abajo':['flex',['Manos algo más abiertas que los hombros, cuerpo recto de la cabeza a los talones.','Baja hasta casi tocar el suelo con el pecho y para 1″.','Empuja hasta estirar los brazos.'],'Si haces más de 15, pon lastre o eleva los pies.'],
+'Flexiones con lastre':['flex',['Disco sobre la espalda alta o chaleco.','Misma técnica que las flexiones.','Pausa de 1″ abajo.'],'Cuerpo recto: no dejes caer la cadera.'],
+'Extensión de tríceps por encima de la cabeza en polea':['triOH',['De espaldas a la polea, cuerda por detrás de la cabeza y un pie adelantado.','Estira los brazos hacia delante y arriba.','Vuelve controlando hasta notar el estiramiento del tríceps.'],'Vuelta controlada, sin soltar de golpe: es lo que más cuida el codo.'],
+'Extensión de tríceps con mancuerna a dos manos':['triDB',['Sentado, mancuerna a dos manos por encima de la cabeza.','Bájala por detrás de la cabeza doblando los codos.','Sube hasta estirar.'],'Si el codo molesta, vuelve a la polea.'],
+'Extensión en polea con cuerda':['pushdown',['De cara a la polea alta, codos pegados al cuerpo.','Estira los brazos hacia abajo y separa la cuerda al final.','Sube controlando.'],'Los codos no se mueven.'],
+'Rueda abdominal':['rueda',['De rodillas, con la rueda debajo de los hombros.','Rueda hacia delante hasta donde llegues sin arquear la lumbar.','Vuelve tirando con el abdomen.'],'Costillas abajo y glúteos apretados todo el rato.'],
+'Dead bug':['deadbug',['Boca arriba con los brazos hacia el techo y las piernas a 90°.','Estira un brazo atrás y la pierna contraria adelante sin despegar la lumbar.','Vuelve y alterna.'],'La espalda baja, pegada al suelo todo el rato.'],
+'Plank pull-through':['plancha',['Plancha sobre las manos con una mancuerna o disco a un lado.','Pásala al otro lado por debajo del cuerpo con la mano contraria.','Sin que la cadera gire. Alterna.'],'Pies algo abiertos para tener más estabilidad.'],
+'Pallof press de rodillas':['pallof',['De rodillas, de lado a la polea, con el maneral a la altura del pecho.','Estira los brazos hacia delante sin que el tronco gire.','Aguanta 2″ y vuelve al pecho.'],'Es antirrotación: la polea tira de ti hacia un lado y tú no te dejas.'],
+'Pallof press de pie':['pallofPie',['De pie, de lado a la polea, con los pies a la anchura de la cadera.','Estira los brazos al frente sin girar.','Aguanta 2″ y vuelve.'],'Solo si el glúteo izquierdo no molesta.'],
+'Crunch en polea':['crunchP',['De rodillas, de cara a la polea alta, con la cuerda junto a la cabeza.','Enrolla el tronco llevando los codos hacia los muslos.','Vuelve despacio; la cadera no se mueve.'],'El movimiento es de la columna, no de la cadera.'],
+'Elevación de piernas colgado':['colgado',['Colgado de la barra con los hombros activos.','Sube las piernas, rectas o con las rodillas dobladas, enrollando la pelvis.','Baja despacio, sin balancearte.'],'Lo que cuenta es enrollar la pelvis, no la altura de los pies.'],
+'Leñador en polea de rodillas':['crunchP',['De rodillas, de lado a la polea alta, cuerda con las dos manos.','Llévala en diagonal hasta la cadera contraria girando el tronco.','Vuelve controlando; haz todas las de un lado y cambia.'],'Rápido al bajar y lento al volver.'],
+'Crunch en fitball con disco':[null,['Espalda apoyada en el fitball y pies en el suelo.','Disco en el pecho; enrolla el tronco hacia arriba.','Baja hasta estirar el abdomen sobre el balón.'],'El balón deja trabajar el abdomen en estiramiento.'],
+'Copenhagen':['copen',['Tumbado de lado, con el pie de arriba sobre un banco.','Sube la cadera hasta alinear el cuerpo, apoyado en el antebrazo.','Aguanta 20″.'],'Previene lesiones de aductor, muy frecuentes en futsal.'],
+'Copenhagen con la rodilla apoyada':['copen',['Igual, pero con la rodilla de arriba sobre el banco en lugar del pie.','Sube la cadera y aguanta.','Cuando aguantes 30″ con facilidad, pasa al pie.'],'Palanca más corta: más fácil.'],
+'Aducción en polea':['aduc',['Tobillera en la polea baja, en la pierna más cercana a ella.','Lleva la pierna hacia dentro, por delante de la otra.','Vuelve despacio.'],'El tronco, quieto y recto.'],
+'Plancha lateral con elevación de pierna':['plLat',['Plancha lateral sobre el antebrazo.','Sube y baja la pierna de arriba.','Cadera alta todo el rato.'],'Trabaja el glúteo medio de las dos piernas.'],
+'Plancha lateral':['plLat0',['Apoyado en el antebrazo, con el codo bajo el hombro.','Cuerpo recto de la cabeza a los pies y cadera alta.','Aguanta el tiempo marcado.'],'Que la cadera no caiga.'],
+'Curl en banco inclinado':['curlInc',['Sentado en un banco a 45-60°, brazos colgando por detrás del cuerpo.','Sube la mancuerna sin adelantar el codo.','Baja hasta estirar el brazo del todo.'],'El bíceps trabaja estirado: mejor estímulo.'],
+'Curl bayesian en polea':['bayes',['De espaldas a la polea baja, maneral en una mano y el brazo por detrás del cuerpo.','Sube el antebrazo sin adelantar el codo.','Baja despacio hasta estirar.'],'Si molesta el codo, reduce el estiramiento.'],
+'Curl en polea baja':['curlPolea',['De cara a la polea baja, con barra o cuerda.','Sube sin balancear el tronco.','Baja controlado.'],'La polea mantiene la tensión en todo el recorrido.'],
+'Curl martillo':['curl',['Mancuernas con las palmas enfrentadas.','Sube sin mover el codo.','Baja despacio.'],'Trabaja el braquial, el músculo que se abrió en la operación del húmero.'],
+'Curl invertido':['curlBar',['Barra con agarre prono (palmas hacia abajo).','Sube sin mover los codos.','Baja despacio.'],'Trabaja el braquiorradial y el antebrazo.'],
+'Suitcase carry':['carry',['Una mancuerna o kettlebell pesada en una mano.','Camina 20 m sin inclinarte hacia el peso.','Cambia de mano.'],'Hombros nivelados: el core lateral es el que evita que te inclines.'],
+'Extensión lumbar a 45°':['extLum',['En el banco de hiperextensiones, con la almohadilla bajo la cadera.','Baja el tronco y sube hasta alinearlo con las piernas.','No pases de la línea recta.'],'Trabaja lumbar y glúteo: nada de hiperextender.'],
+'Bird dog con pausa':['birddog',['A cuatro patas.','Estira un brazo y la pierna contraria y aguanta 3″.','Vuelve y cambia de lado.'],'La espalda no se mueve: imagina un vaso de agua sobre la lumbar.'],
+'RDL ligero':['rdl',['De pie con barra o mancuernas.','Cadera atrás con las rodillas suaves hasta notar el isquio.','Sube apretando el glúteo.'],'La espalda recta todo el rato.'],
+'Calentamiento: trote, skipping, rodillas al pecho, movilidad':['correr',['3′ de trote suave.','Skipping, rodillas al pecho y talones al glúteo, 2 × 15 m cada uno.','Movilidad de cadera y tobillo.'],'Acaba con 2 progresivos al 70-80 %.'],
+'Pliometría: pogos 2 × 10, saltos laterales 3 × 6, drop + salto 3 × 4':['plio',['Pogos: saltitos con las piernas casi rectas, rebotando con el tobillo.','Saltos laterales sobre una línea, cayendo con una o dos piernas.','Drop + salto: baja de un escalón bajo y, nada más caer, salta arriba lo más rápido posible.'],'Aterrizaje silencioso; si la calidad baja, para.'],
+'Saltos en el sitio y laterales sobre una línea':['plio',['Pogos en el sitio, 2 × 10.','Saltos laterales a dos pies sobre una línea, 3 × 6.','Saltos laterales a un pie, 2 × 5 por pierna.'],'Mismos contactos que la versión completa.'],
+'Aceleraciones':['acel',['Salida de pie con el cuerpo inclinado hacia delante.','Acelera a tope 15-20 m.','Vuelve andando y repite.'],'Los primeros pasos, cortos y potentes.'],
+'Cambios de dirección entre conos':['cod',['Conos a 5 m.','Corre, frena con pasos cortos y cambia de dirección.','Primero recorridos conocidos; después, a una señal.'],'Baja el centro de gravedad antes de frenar.'],
+'Cambios de dirección':['cod',['Conos a 5 m.','Corre, frena y sal hacia el otro lado.','Intensidad baja: es antes del partido.'],'Frena con pasos cortos.'],
+'Intervalos':['correr',['30″ rápido y 30″ al trote.','6-8 repeticiones.','Un ritmo que puedas mantener en todas.'],'Imita el ritmo del partido.'],
+'Airbike solo de brazos':[null,['Pies en los apoyos fijos.','30″ fuerte con los brazos y 30″ suave.','6-8 repeticiones.'],'Para los días con la rodilla cargada: corazón sin impacto.'],
+'Cinta inclinada':['cinta',['Cinta al 10-12 %.','30″ caminando rápido o trotando y 30″ suave.','6-8 repeticiones.'],'Menos impacto que correr en llano.'],
+'Movilidad de tobillo':['tobillo',['Rodilla de atrás en el suelo y pie de delante a un palmo de la pared.','Lleva la rodilla de delante hacia la pared sin despegar el talón.','10 repeticiones por lado.'],'La rodilla va hacia el segundo dedo del pie.'],
+'Puente de glúteo':['puente',['Boca arriba, rodillas dobladas y pies cerca del glúteo.','Sube la cadera apretando los glúteos.','Para 2″ arriba y baja.'],'Sin arquear la lumbar.'],
+'Plancha':['plancha',['Antebrazos en el suelo con los codos bajo los hombros.','Cuerpo recto de la cabeza a los talones.','Aprieta glúteos y abdomen y aguanta.'],'Que la cadera no caiga ni suba.'],
+'Isométrico de cuádriceps':['preact',['Sentado con la pierna estirada.','Aprieta el cuádriceps a tope 10″.','Descansa 10″ y repite.'],'Despierta el cuádriceps sin cansarlo.']
+};
+
+const M=[['sab','Sábado'],['dom','Domingo'],['no','Sin partido']],F=[['ambos','Martes y jueves'],['martes','Solo martes'],['jueves','Solo jueves'],['ninguno','Ninguno']];
+const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],DA=['L','M','X','J','V','S','D'];
+
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let st=ls.get('rutina-esc',{m:'sab',f:'ambos'});
+if(!W[st.m]||!W[st.m][st.f])st={m:'sab',f:'ambos'};
+const now=new Date(),todayI=(now.getDay()+6)%7;let sel=todayI;
+const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-todayI);
+const dt=i=>new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i);
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let ck=ls.get('rutina-ck',{}),alt=ls.get('rutina-alt',{});
+const open=new Set(),IT={};
+const $=id=>document.getElementById(id);
+const an=a=>Array.isArray(a)?a[0]:a,ad=(a,d)=>Array.isArray(a)?a[1]:d;
+
+function seg(el,opts,k){el.innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${st[k]===v}">${l}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;ls.set('rutina-esc',st);render()}}
+function codes(i){return W[st.m][st.f][i].split('+')}
+function label(i){return codes(i).map(x=>S[x].s).join(' ')}
+function color(i){return `var(${S[codes(i)[0]].c})`}
+
+function how(name){const h=H[name];if(!h)return'';const[did,steps,k]=h,d=did&&D[did];
+ const caps=d?(d.cap||(d.f.length===1?['Posición']:['Inicio','Final'])):[];
+ return`${d?`<div class="frames${d.f.length===1?' one':''}">${d.f.map((f,i)=>`<figure>${frameSVG(f,d)}<figcaption>${caps[i]}</figcaption></figure>`).join('')}</div>`:''}<ol class="steps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol><p class="key"><b>Clave.</b> ${k}</p>`}
+
+function item(c,bi,ii,[n,dz,no,al],k,ids){
+ const id=c+'-'+bi+'-'+ii;ids.push(id);IT[id]={n,al};const on=ck[k]?.[id];
+ const ch=alt[n],ai=al.findIndex(a=>an(a)===ch),cur=ai>=0?an(al[ai]):n,dose=ai>=0?ad(al[ai],dz):dz;
+ const oh=open.has(id+':how'),oa=open.has(id+':alt');
+ const opts=[n,...al];
+ return`<div class="ex${on?' done':''}"><input type="checkbox" data-id="${id}" ${on?'checked':''} aria-label="Hecho: ${cur}"><div class="n">${cur}</div><div class="d">${dose}</div>${ai>=0?`<div class="no sw">En lugar de: ${n}</div>`:no?`<div class="no">${no}</div>`:''}
+ <div class="tools"><button type="button" class="tb" data-t="how" data-id="${id}" aria-expanded="${oh}">Cómo se hace</button>${al.length?`<button type="button" class="tb" data-t="alt" data-id="${id}" aria-expanded="${oa}">Alternativas (${al.length})</button>`:''}</div>
+ ${oh?`<div class="pane">${how(cur)}</div>`:''}
+ ${oa?`<div class="pane"><p class="hint">Elige la que vas a hacer. Se queda guardada para las próximas semanas.</p><div class="opts">${opts.map((o,oi)=>{const nm=an(o),sel=oi===0?ai<0:oi-1===ai;return`<button type="button" class="opt" data-id="${id}" data-o="${oi}" aria-pressed="${sel}"><span>${nm}${oi===0?' <small>(original)</small>':''}</span><small>${oi===0?dz:ad(o,dz)}</small></button>`}).join('')}</div></div>`:''}
+ </div>`}
+
+function render(){
+ seg($('m'),M,'m');seg($('f'),F,'f');
+ $('week').innerHTML=DN.map((n,i)=>`<button class="day${i===todayI?' today':''}${i===sel?' sel':''}" data-i="${i}" aria-label="${n}: ${label(i)}"><small>${DA[i]}</small><b>${dt(i).getDate()}</b><span class="dot" style="background:${color(i)}"></span><span class="tag">${label(i)}</span></button>`).join('');
+ $('note').textContent=NOTE[st.m];
+ const d=dt(sel),k=key(d),cs=codes(sel);
+ $('when').textContent=(sel===todayI?'Hoy · ':'')+DN[sel]+' '+d.getDate();
+ $('dtitle').textContent=cs.map(c=>S[c].t).join(' + ');
+ const ids=[];
+ $('detail').innerHTML=cs.map(c=>{const s=S[c];
+  const body=s.b?s.b.filter(b=>!b.x||b.x===st.m).map((b,bi)=>`<div class="blk"><h4>${b.t}</h4>${b.n?`<p class="bn">${b.n}</p>`:''}${b.it.map((it,ii)=>item(c,bi,ii,it,k,ids)).join('')}</div>`).join(''):`<div class="info"><ul>${s.info.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  return `<article class="ses" style="--c:var(${s.c})"><div class="top"><h3>${s.t}</h3>${s.min?`<div class="meta">${s.min}</div>`:''}<div class="focus">${s.f}</div></div>${body}</article>`}).join('');
+ const done=ids.filter(id=>ck[k]?.[id]).length;
+ $('pg').innerHTML=ids.length?`<div class="prog">${done} de ${ids.length} hechos</div><div class="bar"><i style="width:${done/ids.length*100}%"></i></div>`:'';
+ $('reset').hidden=!ids.length;
+}
+$('week').onclick=e=>{const b=e.target.closest('.day');if(!b)return;sel=+b.dataset.i;open.clear();render()};
+$('detail').onchange=e=>{const t=e.target;if(!t.dataset.id)return;const k=key(dt(sel));ck[k]=ck[k]||{};if(t.checked)ck[k][t.dataset.id]=1;else delete ck[k][t.dataset.id];ls.set('rutina-ck',ck);render()};
+$('detail').onclick=e=>{
+ const tb=e.target.closest('.tb');
+ if(tb){const x=tb.dataset.id+':'+tb.dataset.t;open.has(x)?open.delete(x):open.add(x);render();return}
+ const op=e.target.closest('.opt');
+ if(op){const{n,al}=IT[op.dataset.id],oi=+op.dataset.o;if(oi===0)delete alt[n];else alt[n]=an(al[oi-1]);ls.set('rutina-alt',alt);render()}};
+$('reset').onclick=()=>{delete ck[key(dt(sel))];ls.set('rutina-ck',ck);render()};
+
+const R=[
+ ['Cómo se organiza',['Entreno de futsal que falta → sesión de pista, nunca un día vacío.','Pierna pesada siempre a 48 h o más del partido; nunca pista el día antes.','Activación siempre el día antes del partido.','Si falta tiempo, quita primero accesorios de superior y luego el Superior B. La pierna, la prevención y la pista no se quitan.','Primeras 2-3 semanas con el equipo: la pierna del gimnasio a la mitad.']],
+ ['Rodilla y dolor',['Semáforo: 0-2/10 sigue · 3-4/10 baja la carga un 25% · 5/10 o más, para y pasa a una alternativa sin dolor.','Regla de 24 h: si amaneces peor que tu línea base, la pierna de ese día fuera o con un 30% menos.','Pinchazo en un ejercicio: menos amplitud, carga o velocidad; no repetir el gesto que duele.','Carga con la rodilla hasta 90°. Lo lateral y lo rotacional, primero sin peso.','Potencia y saltos siempre al principio de la sesión.']],
+ ['Codo',['Una serie ligera antes de cargar brazo.','Vuelta controlada, sin soltar la tensión de golpe.','Si un ejercicio molesta en la zona de la placa, pásalo a polea.']],
+ ['Progresión y tests',['Todas las series en lo alto del rango con RIR 2 → sube el peso la siguiente sesión.','En pierna, técnica y tempo antes que kilos.','Tras una semana o más sin entrenar: primera sesión al 80% de las cargas.','Cada 6-8 semanas: prensa a una pierna, 60 kg a RIR 2, izquierda contra derecha.','Cada 3-6 meses: hop tests con cinta métrica, simetría por encima del 90%.']]];
+$('rules').innerHTML=R.map(([h,l])=>`<div class="rule"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+render();
+
+}
+</script>

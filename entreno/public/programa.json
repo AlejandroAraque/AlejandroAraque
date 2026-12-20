@@ -1,0 +1,3047 @@
+{
+ "version": 1,
+ "generado": "2026-12-20",
+ "zonaHoraria": "Europe/Madrid",
+ "semanaEmpiezaEn": "lunes",
+ "escenarios": {
+  "partido": {
+   "sab": "Sábado",
+   "dom": "Domingo",
+   "no": "Sin partido"
+  },
+  "futsal": {
+   "ambos": "Martes y jueves",
+   "martes": "Solo martes",
+   "jueves": "Solo jueves",
+   "ninguno": "Ninguno"
+  },
+  "dias": [
+   "L",
+   "M",
+   "X",
+   "J",
+   "V",
+   "S",
+   "D"
+  ],
+  "semana": {
+   "sab": {
+    "ambos": [
+     [
+      "pierna"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "supA"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "act"
+     ],
+     [
+      "partido"
+     ],
+     [
+      "supB"
+     ]
+    ],
+    "martes": [
+     [
+      "pierna"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "supA"
+     ],
+     [
+      "supB",
+      "pistaC"
+     ],
+     [
+      "act"
+     ],
+     [
+      "partido"
+     ],
+     [
+      "descanso"
+     ]
+    ],
+    "jueves": [
+     [
+      "pierna"
+     ],
+     [
+      "pista"
+     ],
+     [
+      "supA"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "act"
+     ],
+     [
+      "partido"
+     ],
+     [
+      "supB"
+     ]
+    ],
+    "ninguno": [
+     [
+      "pierna"
+     ],
+     [
+      "supA"
+     ],
+     [
+      "pista"
+     ],
+     [
+      "supB"
+     ],
+     [
+      "act"
+     ],
+     [
+      "partido"
+     ],
+     [
+      "descanso"
+     ]
+    ]
+   },
+   "dom": {
+    "ambos": [
+     [
+      "supA"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "pierna"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "supB"
+     ],
+     [
+      "act"
+     ],
+     [
+      "partido"
+     ]
+    ],
+    "martes": [
+     [
+      "supA"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "pierna"
+     ],
+     [
+      "pista"
+     ],
+     [
+      "supB"
+     ],
+     [
+      "act"
+     ],
+     [
+      "partido"
+     ]
+    ],
+    "jueves": [
+     [
+      "supA"
+     ],
+     [
+      "pista"
+     ],
+     [
+      "pierna"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "supB"
+     ],
+     [
+      "act"
+     ],
+     [
+      "partido"
+     ]
+    ],
+    "ninguno": [
+     [
+      "supA"
+     ],
+     [
+      "pierna"
+     ],
+     [
+      "supB"
+     ],
+     [
+      "pista"
+     ],
+     [
+      "descanso"
+     ],
+     [
+      "act"
+     ],
+     [
+      "partido"
+     ]
+    ]
+   },
+   "no": {
+    "ambos": [
+     [
+      "supA"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "supB"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "descanso"
+     ],
+     [
+      "pierna"
+     ],
+     [
+      "descanso"
+     ]
+    ],
+    "martes": [
+     [
+      "supA"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "supB"
+     ],
+     [
+      "pista"
+     ],
+     [
+      "descanso"
+     ],
+     [
+      "pierna"
+     ],
+     [
+      "descanso"
+     ]
+    ],
+    "jueves": [
+     [
+      "supA"
+     ],
+     [
+      "pista"
+     ],
+     [
+      "supB"
+     ],
+     [
+      "futsal"
+     ],
+     [
+      "descanso"
+     ],
+     [
+      "pierna"
+     ],
+     [
+      "descanso"
+     ]
+    ],
+    "ninguno": [
+     [
+      "pierna"
+     ],
+     [
+      "supA"
+     ],
+     [
+      "pista"
+     ],
+     [
+      "supB"
+     ],
+     [
+      "descanso"
+     ],
+     [
+      "piernaPot"
+     ],
+     [
+      "descanso"
+     ]
+    ]
+   }
+  },
+  "notas": {
+   "sab": "La pierna va el lunes, a 48 h del partido anterior y lejos del siguiente.",
+   "dom": "Supone partido en domingo también la semana anterior: el lunes, tren superior; la pierna pasa a martes o miércoles. Con futsal el jueves, ese miércoles búlgara y nórdico con una serie menos.",
+   "no": "Sin partido, la pierna va el sábado, con el viernes de descanso después del futsal del jueves."
+  }
+ },
+ "objetivosSeriesSemana": {
+  "espalda": [
+   12,
+   16
+  ],
+  "pecho": [
+   10,
+   14
+  ],
+  "hombro": [
+   10,
+   12
+  ],
+  "brazos": [
+   8,
+   10
+  ],
+  "core": [
+   8,
+   12
+  ]
+ },
+ "tests": [
+  {
+   "id": "prensa-unipodal",
+   "nombre": "Prensa a una pierna, 60 kg a RIR 2",
+   "cada": "6-8 semanas",
+   "mide": "repeticiones izquierda y derecha"
+  },
+  {
+   "id": "hop-tests",
+   "nombre": "Hop tests (simple, triple, cruzado, 6 m cronometrado)",
+   "cada": "3-6 meses",
+   "mide": "distancia o tiempo por pierna; simetría > 90 %"
+  }
+ ],
+ "reglas": [
+  {
+   "titulo": "Cómo se organiza",
+   "lineas": [
+    "Entreno de futsal que falta → sesión de pista, nunca un día vacío.",
+    "Pierna pesada siempre a 48 h o más del partido; nunca pista el día antes.",
+    "Activación siempre el día antes del partido.",
+    "Si falta tiempo, quita primero accesorios de superior y luego el Superior B. La pierna, la prevención y la pista no se quitan.",
+    "Primeras 2-3 semanas con el equipo: la pierna del gimnasio a la mitad."
+   ]
+  },
+  {
+   "titulo": "Rodilla y dolor",
+   "lineas": [
+    "Semáforo: 0-2/10 sigue · 3-4/10 baja la carga un 25% · 5/10 o más, para y pasa a una alternativa sin dolor.",
+    "Regla de 24 h: si amaneces peor que tu línea base, la pierna de ese día fuera o con un 30% menos.",
+    "Pinchazo en un ejercicio: menos amplitud, carga o velocidad; no repetir el gesto que duele.",
+    "Carga con la rodilla hasta 90°. Lo lateral y lo rotacional, primero sin peso.",
+    "Potencia y saltos siempre al principio de la sesión."
+   ]
+  },
+  {
+   "titulo": "Codo",
+   "lineas": [
+    "Una serie ligera antes de cargar brazo.",
+    "Vuelta controlada, sin soltar la tensión de golpe.",
+    "Si un ejercicio molesta en la zona de la placa, pásalo a polea."
+   ]
+  },
+  {
+   "titulo": "Progresión y tests",
+   "lineas": [
+    "Todas las series en lo alto del rango con RIR 2 → sube el peso la siguiente sesión.",
+    "En pierna, técnica y tempo antes que kilos.",
+    "Tras una semana o más sin entrenar: primera sesión al 80% de las cargas.",
+    "Cada 6-8 semanas: prensa a una pierna, 60 kg a RIR 2, izquierda contra derecha.",
+    "Cada 3-6 meses: hop tests con cinta métrica, simetría por encima del 90%."
+   ]
+  }
+ ],
+ "sesiones": [
+  {
+   "id": "pierna",
+   "titulo": "Pierna",
+   "corto": "Pierna",
+   "color": "pierna",
+   "duracion": "~70′",
+   "foco": "Potencia, fuerza de pierna y prevención de isquio, más dos básicos de tren superior.",
+   "bloques": [
+    {
+     "titulo": "Activación · 8′",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "cinta-inclinada-o-eliptica",
+       "dosis": "5′",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "marcha-sentadillas-al-aire-puentes",
+         "dosis": "5′"
+        }
+       ]
+      },
+      {
+       "ejercicio": "preactivacion-del-cuadriceps",
+       "dosis": "3 × 5″",
+       "nota": "Sentado, pierna estirada, aprieta a tope con la mano sobre el vasto interno",
+       "alternativas": []
+      },
+      {
+       "ejercicio": "abduccion-en-polea-ligera",
+       "dosis": "2 × 10",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "elevacion-lateral-de-pierna-tumbado",
+         "dosis": "2 × 12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Potencia · siempre en fresco",
+     "nota": "2′ de descanso entre rondas. Aterrizaje silencioso, cadera atrás, rodilla alineada con los dedos.",
+     "items": [
+      {
+       "ejercicio": "3-repes-pesadas-en-hexagonal-3-saltos-verticales",
+       "dosis": "3 rondas",
+       "nota": "Saltos uno a uno, sin rebote, congelando 2″ al caer",
+       "alternativas": [
+        {
+         "ejercicio": "isometrico-en-multipower-3-saltos",
+         "dosis": "3 rondas"
+        },
+        {
+         "ejercicio": "kettlebell-swing",
+         "dosis": "3 × 8"
+        },
+        {
+         "ejercicio": "balon-medicinal-contra-el-suelo",
+         "dosis": "3 × 5"
+        },
+        {
+         "ejercicio": "salto-horizontal-con-dos-pies",
+         "dosis": "3 × 3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Fuerza",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "hip-thrust-con-barra",
+       "dosis": "3 × 5-6",
+       "nota": "RIR 2. Marca: 120 kg",
+       "alternativas": [
+        {
+         "ejercicio": "hip-thrust-escalonado",
+         "dosis": null
+        },
+        {
+         "ejercicio": "puente-de-gluteo-con-barra-en-el-suelo",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "dominadas",
+       "dosis": "3 × 5-6",
+       "nota": "Lastre si pasas de 8 repes",
+       "alternativas": [
+        {
+         "ejercicio": "jalon-con-agarre-neutro",
+         "dosis": null
+        },
+        {
+         "ejercicio": "dominadas-asistidas",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "sentadilla-a-banco",
+       "dosis": "3 × 5",
+       "nota": "Banco a 90°. Semana siguiente: RDL en hexagonal",
+       "alternativas": [
+        {
+         "ejercicio": "sentadilla-en-landmine",
+         "dosis": null
+        },
+        {
+         "ejercicio": "prensa-de-0-a-90",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "press-banca",
+       "dosis": "3 × 6",
+       "nota": "Semana siguiente: militar sentado",
+       "alternativas": [
+        {
+         "ejercicio": "press-con-mancuernas",
+         "dosis": null
+        },
+        {
+         "ejercicio": "press-landmine-de-rodillas",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Unilateral y prevención",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "bulgara-con-torso-inclinado",
+       "dosis": "3 × 6-8 por pierna",
+       "nota": "Si el glúteo izquierdo molesta: prensa 0-90°",
+       "alternativas": [
+        {
+         "ejercicio": "step-up-frontal-o-lateral",
+         "dosis": null
+        },
+        {
+         "ejercicio": "zancada-cruzada-curtsy",
+         "dosis": null
+        },
+        {
+         "ejercicio": "sentadilla-lateral-con-mancuerna",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "nordico-de-isquio",
+       "dosis": "3 × 4-5",
+       "nota": "Talones bajo el rodillo del jalón",
+       "alternativas": [
+        {
+         "ejercicio": "curl-de-isquio-en-fitball",
+         "dosis": null
+        },
+        {
+         "ejercicio": "curl-femoral-dos-arriba-uno-abajo",
+         "dosis": null
+        },
+        {
+         "ejercicio": "curl-femoral-sentado",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "step-down-desde-escalon-alto",
+       "dosis": "2 × 6 por pierna",
+       "nota": "Bajada de 4″: el excéntrico de los descensos",
+       "alternativas": [
+        {
+         "ejercicio": "prensa-dos-arriba-uno-abajo",
+         "dosis": null
+        },
+        {
+         "ejercicio": "extension-de-cuadriceps-dos-arriba-uno-abajo",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "soleo-sentado",
+       "dosis": "3 × 15",
+       "nota": "Bajada lenta",
+       "alternativas": [
+        {
+         "ejercicio": "gemelo-en-step-con-pausa-abajo",
+         "dosis": null
+        },
+        {
+         "ejercicio": "elevacion-de-talon-a-una-pierna",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Extra si no hay partido",
+     "nota": null,
+     "soloSiSinPartido": true,
+     "items": [
+      {
+       "ejercicio": "curl-femoral-sentado",
+       "dosis": "3 × 10",
+       "nota": "Bajada de 4″: isquio en rango largo",
+       "alternativas": [
+        {
+         "ejercicio": "curl-de-isquio-en-fitball",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Cierre · 5′",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "equilibrio-a-una-pierna-lanzando-pelota-a-la-pared",
+       "dosis": "2 × 30″ por pierna",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "equilibrio-con-ojos-cerrados",
+         "dosis": null
+        },
+        {
+         "ejercicio": "equilibrio-con-giros-de-cabeza",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "90-90-de-cadera",
+       "dosis": "2 × 45″ por lado",
+       "nota": null,
+       "alternativas": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "supA",
+   "titulo": "Superior A · empuje",
+   "corto": "Sup A",
+   "color": "supA",
+   "duracion": "~60′",
+   "foco": "Pecho, hombro y tríceps, con core de antiextensión y flexión, y prevención de bajo cansancio.",
+   "bloques": [
+    {
+     "titulo": "Activación · 5′",
+     "nota": "El codo, siempre caliente antes de cargar.",
+     "items": [
+      {
+       "ejercicio": "halo-con-kettlebell",
+       "dosis": "2 × 8 por sentido",
+       "nota": null,
+       "alternativas": []
+      },
+      {
+       "ejercicio": "face-pull-ligero",
+       "dosis": "2 × 15",
+       "nota": null,
+       "alternativas": []
+      },
+      {
+       "ejercicio": "serie-ligera-del-primer-press",
+       "dosis": "1 × 12",
+       "nota": null,
+       "alternativas": []
+      }
+     ]
+    },
+    {
+     "titulo": "Potencia",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "rotacion-en-landmine",
+       "dosis": "3 × 5 por lado",
+       "nota": "Poco peso, máxima velocidad",
+       "alternativas": [
+        {
+         "ejercicio": "lenador-en-polea-de-rodillas",
+         "dosis": null
+        },
+        {
+         "ejercicio": "lanzamiento-lateral-de-balon-medicinal-contra-la-pared",
+         "dosis": "3 × 5 por lado"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Hipertrofia",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "press-inclinado-con-mancuernas",
+       "dosis": "4 × 8-10",
+       "nota": "Pausa abajo",
+       "alternativas": [
+        {
+         "ejercicio": "press-inclinado-en-maquina",
+         "dosis": null
+        },
+        {
+         "ejercicio": "press-inclinado-con-barra",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "press-landmine-de-rodillas-a-una-mano",
+       "dosis": "3 × 8 por lado",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "press-de-rodillas-con-kettlebell",
+         "dosis": null
+        },
+        {
+         "ejercicio": "press-militar-sentado-con-mancuernas",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "elevaciones-laterales-en-polea",
+       "dosis": "3 × 12-15",
+       "nota": "En superserie con el tríceps",
+       "alternativas": [
+        {
+         "ejercicio": "elevaciones-laterales-con-mancuernas",
+         "dosis": null
+        },
+        {
+         "ejercicio": "elevacion-lateral-tumbado-de-lado-en-banco-inclinado",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "aperturas-en-polea",
+       "dosis": "3 × 12",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "aperturas-con-mancuernas",
+         "dosis": null
+        },
+        {
+         "ejercicio": "flexiones-con-pausa-abajo",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "extension-de-triceps-por-encima-de-la-cabeza-en-polea",
+       "dosis": "3 × 12",
+       "nota": "Vuelta controlada, sin soltar de golpe",
+       "alternativas": [
+        {
+         "ejercicio": "extension-de-triceps-con-mancuerna-a-dos-manos",
+         "dosis": null
+        },
+        {
+         "ejercicio": "extension-en-polea-con-cuerda",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Core",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "rueda-abdominal",
+       "dosis": "3 × 8",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "dead-bug",
+         "dosis": null
+        },
+        {
+         "ejercicio": "plank-pull-through",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "pallof-press-de-rodillas",
+       "dosis": "3 × 10 por lado",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "press-landmine-de-rodillas",
+         "dosis": null
+        },
+        {
+         "ejercicio": "pallof-press-de-pie",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Prevención",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "copenhagen",
+       "dosis": "2 × 20″ por lado",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "copenhagen-con-la-rodilla-apoyada",
+         "dosis": null
+        },
+        {
+         "ejercicio": "aduccion-en-polea",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "abduccion-en-polea-de-pie",
+       "dosis": "2 × 12",
+       "nota": "Si el glúteo izquierdo molesta: elevación lateral tumbado",
+       "alternativas": [
+        {
+         "ejercicio": "elevacion-lateral-de-pierna-tumbado",
+         "dosis": null
+        },
+        {
+         "ejercicio": "plancha-lateral-con-elevacion-de-pierna",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "supB",
+   "titulo": "Superior B · tirón",
+   "corto": "Sup B",
+   "color": "supB",
+   "duracion": "~60′",
+   "foco": "Espalda, deltoides posterior y bíceps, con core de antiflexión lateral y lumbares.",
+   "bloques": [
+    {
+     "titulo": "Activación · 5′",
+     "nota": "El codo, siempre caliente antes de cargar.",
+     "items": [
+      {
+       "ejercicio": "halo-con-kettlebell",
+       "dosis": "2 × 8 por sentido",
+       "nota": null,
+       "alternativas": []
+      },
+      {
+       "ejercicio": "face-pull-ligero",
+       "dosis": "2 × 15",
+       "nota": null,
+       "alternativas": []
+      },
+      {
+       "ejercicio": "una-serie-ligera-de-curl",
+       "dosis": "1 × 12",
+       "nota": null,
+       "alternativas": []
+      }
+     ]
+    },
+    {
+     "titulo": "Hipertrofia",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "dominadas",
+       "dosis": "4 × 6-8",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "jalon-con-agarre-neutro",
+         "dosis": null
+        },
+        {
+         "ejercicio": "jalon-al-pecho",
+         "dosis": null
+        },
+        {
+         "ejercicio": "dominadas-asistidas-o-lastradas",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "remo-con-pecho-apoyado",
+       "dosis": "3 × 10",
+       "nota": "Cero carga lumbar",
+       "alternativas": [
+        {
+         "ejercicio": "remo-en-maquina",
+         "dosis": null
+        },
+        {
+         "ejercicio": "remo-en-landmine",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "face-pull",
+       "dosis": "3 × 15",
+       "nota": "Codos altos y rotación al final",
+       "alternativas": [
+        {
+         "ejercicio": "pajaros-con-mancuerna",
+         "dosis": null
+        },
+        {
+         "ejercicio": "face-pull-de-rodillas",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "elevaciones-laterales-en-polea",
+       "dosis": "3 × 15",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "elevaciones-laterales-con-mancuernas",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "curl-en-banco-inclinado",
+       "dosis": "3 × 10",
+       "nota": "Bíceps en estiramiento",
+       "alternativas": [
+        {
+         "ejercicio": "curl-bayesian-en-polea",
+         "dosis": null
+        },
+        {
+         "ejercicio": "curl-en-polea-baja",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "curl-bayesian-en-polea",
+       "dosis": "3 × 12",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "curl-martillo",
+         "dosis": null
+        },
+        {
+         "ejercicio": "curl-invertido",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Core",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "elevacion-de-piernas-colgado",
+       "dosis": "3 × 10",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "crunch-en-polea",
+         "dosis": null
+        },
+        {
+         "ejercicio": "dead-bug",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "suitcase-carry",
+       "dosis": "3 × 20 m por lado",
+       "nota": "Si el glúteo izquierdo molesta: plancha lateral",
+       "alternativas": [
+        {
+         "ejercicio": "plancha-lateral",
+         "dosis": "3 × 30″ por lado"
+        },
+        {
+         "ejercicio": "extension-lumbar-a-45",
+         "dosis": "3 × 12"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pista",
+   "titulo": "C · Pista",
+   "corto": "Pista",
+   "color": "pista",
+   "duracion": "~40′",
+   "foco": "Sustituye al entreno de futsal que falta: mantiene el impacto y los cambios de dirección. En pista, campo o, en último caso, cinta.",
+   "bloques": [
+    {
+     "titulo": "Sesión",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "calentamiento-trote-skipping-rodillas-al-pecho-movilidad",
+       "dosis": "10′",
+       "nota": null,
+       "alternativas": []
+      },
+      {
+       "ejercicio": "pliometria-pogos-2-10-saltos-laterales-3-6-drop-salto-3-4",
+       "dosis": "40-60 contactos",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "saltos-en-el-sitio-y-laterales-sobre-una-linea",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "aceleraciones",
+       "dosis": "6 × 15-20 m",
+       "nota": "Vuelta andando",
+       "alternativas": []
+      },
+      {
+       "ejercicio": "cambios-de-direccion-entre-conos",
+       "dosis": "6 ×",
+       "nota": "Primero previsibles, luego a una señal o app",
+       "alternativas": []
+      },
+      {
+       "ejercicio": "intervalos",
+       "dosis": "6-8 × 30″ / 30″",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "airbike-solo-de-brazos",
+         "dosis": null
+        },
+        {
+         "ejercicio": "cinta-inclinada",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pistaC",
+   "titulo": "C corta",
+   "corto": "+ C",
+   "color": "pista",
+   "duracion": "15′",
+   "foco": "Al final de la sesión de superior. Poco impacto: es antes del partido.",
+   "bloques": [
+    {
+     "titulo": "Sesión",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "aceleraciones",
+       "dosis": "6 × 15 m",
+       "nota": null,
+       "alternativas": []
+      },
+      {
+       "ejercicio": "cambios-de-direccion",
+       "dosis": "4 ×",
+       "nota": null,
+       "alternativas": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "futsal",
+   "titulo": "Futsal",
+   "corto": "Futsal",
+   "color": "futsal",
+   "duracion": null,
+   "foco": "Entreno con el equipo.",
+   "info": [
+    "Si el equipo no hace calentamiento de prevención: puente a una pierna 2 × 8, sentadilla a una pierna a banco 2 × 5 y 3 aceleraciones progresivas.",
+    "Después: proteína e hidratos en la primera hora."
+   ]
+  },
+  {
+   "id": "partido",
+   "titulo": "Partido",
+   "corto": "Partido",
+   "color": "partido",
+   "duracion": null,
+   "foco": "Día de competición.",
+   "info": [
+    "Comida principal 3-4 h antes, un plátano 1 h antes.",
+    "Después: proteína e hidratos en la primera hora."
+   ]
+  },
+  {
+   "id": "act",
+   "titulo": "Activación",
+   "corto": "Activ.",
+   "color": "suave",
+   "duracion": "15′ en casa",
+   "foco": "El día antes del partido: despertar sin cansar.",
+   "bloques": [
+    {
+     "titulo": "Sesión",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "90-90-de-cadera",
+       "dosis": "2 × 45″ por lado",
+       "nota": null,
+       "alternativas": []
+      },
+      {
+       "ejercicio": "movilidad-de-tobillo",
+       "dosis": "10 por lado",
+       "nota": null,
+       "alternativas": []
+      },
+      {
+       "ejercicio": "puente-de-gluteo",
+       "dosis": "2 × 12",
+       "nota": null,
+       "alternativas": []
+      },
+      {
+       "ejercicio": "plancha",
+       "dosis": "2 × 30″",
+       "nota": null,
+       "alternativas": []
+      },
+      {
+       "ejercicio": "isometrico-de-cuadriceps",
+       "dosis": "3 × 10″",
+       "nota": null,
+       "alternativas": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "descanso",
+   "titulo": "Descanso",
+   "corto": "Desc.",
+   "color": "suave",
+   "duracion": null,
+   "foco": "Recuperar también es entrenar.",
+   "info": [
+    "Paseo de 30-45′.",
+    "Foam roller en glúteo medio y en la parte alta del lateral del muslo.",
+    "Movilidad de cadera."
+   ]
+  },
+  {
+   "id": "piernaPot",
+   "titulo": "Pierna · potencia",
+   "corto": "Pierna",
+   "color": "pierna",
+   "duracion": "~70′",
+   "foco": "Como la de pierna, con la potencia alternando kettlebell swing y saltos, y el extra de isquio. Es la segunda pierna de la semana: si solo puedes 4 sesiones, quita la del lunes.",
+   "bloques": [
+    {
+     "titulo": "Activación · 8′",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "cinta-inclinada-o-eliptica",
+       "dosis": "5′",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "marcha-sentadillas-al-aire-puentes",
+         "dosis": "5′"
+        }
+       ]
+      },
+      {
+       "ejercicio": "preactivacion-del-cuadriceps",
+       "dosis": "3 × 5″",
+       "nota": "Sentado, pierna estirada, aprieta a tope con la mano sobre el vasto interno",
+       "alternativas": []
+      },
+      {
+       "ejercicio": "abduccion-en-polea-ligera",
+       "dosis": "2 × 10",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "elevacion-lateral-de-pierna-tumbado",
+         "dosis": "2 × 12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Potencia · siempre en fresco",
+     "nota": "2′ de descanso entre rondas. Aterrizaje silencioso, cadera atrás, rodilla alineada con los dedos.",
+     "items": [
+      {
+       "ejercicio": "3-repes-pesadas-en-hexagonal-3-saltos-verticales",
+       "dosis": "3 rondas",
+       "nota": "Saltos uno a uno, sin rebote, congelando 2″ al caer",
+       "alternativas": [
+        {
+         "ejercicio": "isometrico-en-multipower-3-saltos",
+         "dosis": "3 rondas"
+        },
+        {
+         "ejercicio": "kettlebell-swing",
+         "dosis": "3 × 8"
+        },
+        {
+         "ejercicio": "balon-medicinal-contra-el-suelo",
+         "dosis": "3 × 5"
+        },
+        {
+         "ejercicio": "salto-horizontal-con-dos-pies",
+         "dosis": "3 × 3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Fuerza",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "hip-thrust-con-barra",
+       "dosis": "3 × 5-6",
+       "nota": "RIR 2. Marca: 120 kg",
+       "alternativas": [
+        {
+         "ejercicio": "hip-thrust-escalonado",
+         "dosis": null
+        },
+        {
+         "ejercicio": "puente-de-gluteo-con-barra-en-el-suelo",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "dominadas",
+       "dosis": "3 × 5-6",
+       "nota": "Lastre si pasas de 8 repes",
+       "alternativas": [
+        {
+         "ejercicio": "jalon-con-agarre-neutro",
+         "dosis": null
+        },
+        {
+         "ejercicio": "dominadas-asistidas",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "sentadilla-a-banco",
+       "dosis": "3 × 5",
+       "nota": "Banco a 90°. Semana siguiente: RDL en hexagonal",
+       "alternativas": [
+        {
+         "ejercicio": "sentadilla-en-landmine",
+         "dosis": null
+        },
+        {
+         "ejercicio": "prensa-de-0-a-90",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "press-banca",
+       "dosis": "3 × 6",
+       "nota": "Semana siguiente: militar sentado",
+       "alternativas": [
+        {
+         "ejercicio": "press-con-mancuernas",
+         "dosis": null
+        },
+        {
+         "ejercicio": "press-landmine-de-rodillas",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Unilateral y prevención",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "bulgara-con-torso-inclinado",
+       "dosis": "3 × 6-8 por pierna",
+       "nota": "Si el glúteo izquierdo molesta: prensa 0-90°",
+       "alternativas": [
+        {
+         "ejercicio": "step-up-frontal-o-lateral",
+         "dosis": null
+        },
+        {
+         "ejercicio": "zancada-cruzada-curtsy",
+         "dosis": null
+        },
+        {
+         "ejercicio": "sentadilla-lateral-con-mancuerna",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "nordico-de-isquio",
+       "dosis": "3 × 4-5",
+       "nota": "Talones bajo el rodillo del jalón",
+       "alternativas": [
+        {
+         "ejercicio": "curl-de-isquio-en-fitball",
+         "dosis": null
+        },
+        {
+         "ejercicio": "curl-femoral-dos-arriba-uno-abajo",
+         "dosis": null
+        },
+        {
+         "ejercicio": "curl-femoral-sentado",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "step-down-desde-escalon-alto",
+       "dosis": "2 × 6 por pierna",
+       "nota": "Bajada de 4″: el excéntrico de los descensos",
+       "alternativas": [
+        {
+         "ejercicio": "prensa-dos-arriba-uno-abajo",
+         "dosis": null
+        },
+        {
+         "ejercicio": "extension-de-cuadriceps-dos-arriba-uno-abajo",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "soleo-sentado",
+       "dosis": "3 × 15",
+       "nota": "Bajada lenta",
+       "alternativas": [
+        {
+         "ejercicio": "gemelo-en-step-con-pausa-abajo",
+         "dosis": null
+        },
+        {
+         "ejercicio": "elevacion-de-talon-a-una-pierna",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Extra si no hay partido",
+     "nota": null,
+     "soloSiSinPartido": true,
+     "items": [
+      {
+       "ejercicio": "curl-femoral-sentado",
+       "dosis": "3 × 10",
+       "nota": "Bajada de 4″: isquio en rango largo",
+       "alternativas": [
+        {
+         "ejercicio": "curl-de-isquio-en-fitball",
+         "dosis": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Cierre · 5′",
+     "nota": null,
+     "items": [
+      {
+       "ejercicio": "equilibrio-a-una-pierna-lanzando-pelota-a-la-pared",
+       "dosis": "2 × 30″ por pierna",
+       "nota": null,
+       "alternativas": [
+        {
+         "ejercicio": "equilibrio-con-ojos-cerrados",
+         "dosis": null
+        },
+        {
+         "ejercicio": "equilibrio-con-giros-de-cabeza",
+         "dosis": null
+        }
+       ]
+      },
+      {
+       "ejercicio": "90-90-de-cadera",
+       "dosis": "2 × 45″ por lado",
+       "nota": null,
+       "alternativas": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cinta-inclinada-o-eliptica",
+   "nombre": "Cinta inclinada o elíptica",
+   "dibujo": "cinta",
+   "pasos": [
+    "Cinta al 8-10 % de inclinación y paso rápido, o elíptica a ritmo suave.",
+    "Agárrate lo justo y deja que los brazos se muevan.",
+    "Sube el ritmo los dos últimos minutos."
+   ],
+   "clave": "Acabar caliente, no cansado.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "marcha-sentadillas-al-aire-puentes",
+   "nombre": "Marcha + sentadillas al aire + puentes",
+   "dibujo": "marcha",
+   "pasos": [
+    "1′ de marcha en el sitio subiendo rodillas.",
+    "10 sentadillas al aire hasta 90°, sin bajar más.",
+    "10 puentes de glúteo con pausa arriba. Repite dos veces."
+   ],
+   "clave": "Solo sirve para subir pulsaciones y temperatura.",
+   "grupos": [
+    "gluteo"
+   ]
+  },
+  {
+   "id": "preactivacion-del-cuadriceps",
+   "nombre": "Preactivación del cuádriceps",
+   "dibujo": "preact",
+   "pasos": [
+    "Sentado con la pierna estirada.",
+    "Aprieta el muslo para hundir la parte de atrás de la rodilla contra el suelo, como si quisieras despegar el talón.",
+    "Aguanta 5″ con la mano sobre la parte interna del muslo, justo encima de la rodilla."
+   ],
+   "clave": "Con la mano tienes que notar cómo se endurece el vasto interno.",
+   "grupos": [
+    "movilidad-activacion"
+   ]
+  },
+  {
+   "id": "abduccion-en-polea-ligera",
+   "nombre": "Abducción en polea, ligera",
+   "dibujo": "abd",
+   "pasos": [
+    "Tobillera en la polea baja, en la pierna de fuera.",
+    "De pie, de lado a la polea y agarrado a la máquina, con el cuerpo recto.",
+    "Lleva la pierna hacia fuera unos 30-40° y vuelve despacio."
+   ],
+   "clave": "El movimiento sale de la cadera, sin inclinar el tronco.",
+   "grupos": [
+    "cadera"
+   ]
+  },
+  {
+   "id": "abduccion-en-polea-de-pie",
+   "nombre": "Abducción en polea de pie",
+   "dibujo": "abd",
+   "pasos": [
+    "Tobillera en la polea baja, en la pierna de fuera.",
+    "Lleva la pierna hacia fuera unos 30-40°.",
+    "Vuelve en 2″."
+   ],
+   "clave": "Sin inclinar el tronco hacia el otro lado.",
+   "grupos": [
+    "cadera"
+   ]
+  },
+  {
+   "id": "elevacion-lateral-de-pierna-tumbado",
+   "nombre": "Elevación lateral de pierna tumbado",
+   "dibujo": "abdT",
+   "pasos": [
+    "Tumbado de lado con las piernas estiradas y alineadas con el cuerpo.",
+    "Sube la pierna de arriba con la punta del pie mirando al frente o un poco hacia abajo.",
+    "Para un segundo arriba y baja en 2″."
+   ],
+   "clave": "Si la pierna se va hacia delante, trabaja el flexor y no el glúteo medio.",
+   "grupos": [
+    "cadera"
+   ]
+  },
+  {
+   "id": "3-repes-pesadas-en-hexagonal-3-saltos-verticales",
+   "nombre": "3 repes pesadas en hexagonal + 3 saltos verticales",
+   "dibujo": "hex",
+   "pasos": [
+    "Peso muerto con hexagonal: cadera atrás, espalda neutra y empuja el suelo. 3 repeticiones pesadas, RIR 2.",
+    "Suelta la barra y, en menos de 30″, haz 3 saltos verticales a tope.",
+    "Cada salto, uno a uno: cae en silencio, cadera atrás, rodillas sobre los pies, y congela 2″."
+   ],
+   "clave": "Calidad antes que cantidad: si el salto baja, termina la ronda.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "isometrico-en-multipower-3-saltos",
+   "nombre": "Isométrico en multipower + 3 saltos",
+   "dibujo": "isoMP",
+   "pasos": [
+    "Barra del multipower a media altura del muslo, con los ganchos puestos para que no pueda subir.",
+    "Postura de peso muerto y empuja hacia arriba a tope 5″.",
+    "Suelta y haz 3 saltos verticales con aterrizaje congelado."
+   ],
+   "clave": "Como la barra no se mueve, puedes ir al 100 % sin cargar la rodilla en flexión.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "kettlebell-swing",
+   "nombre": "Kettlebell swing",
+   "dibujo": "swing",
+   "pasos": [
+    "Kettlebell un palmo delante de los pies; agárrala y llévala hacia atrás entre las piernas.",
+    "Extiende la cadera de golpe para que suba hasta la altura del pecho; los brazos solo guían.",
+    "Déjala caer y vuelve a llevar la cadera atrás."
+   ],
+   "clave": "Es una bisagra de cadera, no una sentadilla: las rodillas apenas se doblan.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "balon-medicinal-contra-el-suelo",
+   "nombre": "Balón medicinal contra el suelo",
+   "dibujo": "slam",
+   "pasos": [
+    "De pie, balón por encima de la cabeza con los brazos estirados.",
+    "Lánzalo contra el suelo con todo el cuerpo, llevando la cadera atrás.",
+    "Recógelo y repite, cada lanzamiento a máxima intención."
+   ],
+   "clave": "Usa un balón que no rebote.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "balon-contra-el-suelo",
+   "nombre": "Balón contra el suelo",
+   "dibujo": "slam",
+   "pasos": [
+    "Balón por encima de la cabeza.",
+    "Lánzalo contra el suelo con todo el cuerpo.",
+    "Recógelo y repite a máxima intención."
+   ],
+   "clave": "Usa un balón que no rebote.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "salto-horizontal-con-dos-pies",
+   "nombre": "Salto horizontal con dos pies",
+   "dibujo": "saltoH",
+   "pasos": [
+    "Pies a la anchura de la cadera, brazos y cadera atrás.",
+    "Salta lo más lejos que puedas lanzando los brazos hacia delante.",
+    "Cae con las dos piernas a la vez y congela 2″ antes de volver andando."
+   ],
+   "clave": "Mide la distancia de vez en cuando: sirve de test.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "hip-thrust-con-barra",
+   "nombre": "Hip thrust con barra",
+   "dibujo": "hipT",
+   "pasos": [
+    "Escápulas apoyadas en el borde del banco y la barra, con almohadilla, sobre la cadera.",
+    "Pies a la anchura de la cadera: arriba, las tibias tienen que quedar verticales.",
+    "Sube hasta alinear rodillas, cadera y hombros, aprieta 1″ y baja controlado."
+   ],
+   "clave": "Barbilla recogida y costillas abajo: no arquees la lumbar para subir más.",
+   "grupos": [
+    "gluteo"
+   ]
+  },
+  {
+   "id": "hip-thrust-escalonado",
+   "nombre": "Hip thrust escalonado",
+   "dibujo": "hipT",
+   "pasos": [
+    "Como el hip thrust, pero con un pie un palmo más adelantado que el otro.",
+    "La pierna retrasada hace casi todo el trabajo.",
+    "Cambia la posición de los pies en cada serie."
+   ],
+   "clave": "Es el paso previo al hip thrust a una pierna.",
+   "grupos": [
+    "gluteo"
+   ]
+  },
+  {
+   "id": "puente-de-gluteo-con-barra-en-el-suelo",
+   "nombre": "Puente de glúteo con barra en el suelo",
+   "dibujo": "puenteB",
+   "pasos": [
+    "Tumbado en el suelo con la barra, con almohadilla, sobre la cadera.",
+    "Talones cerca del glúteo; empuja hasta alinear rodillas, cadera y hombros.",
+    "Pausa de 1″ arriba y baja."
+   ],
+   "clave": "Menos recorrido que el hip thrust: aguanta más peso o más repeticiones.",
+   "grupos": [
+    "gluteo"
+   ]
+  },
+  {
+   "id": "dominadas",
+   "nombre": "Dominadas",
+   "dibujo": "dom",
+   "pasos": [
+    "Agarre prono algo más ancho que los hombros, colgado con los hombros activos.",
+    "Lleva los codos hacia los bolsillos hasta pasar la barbilla por encima de la barra.",
+    "Baja en 2″ hasta estirar los brazos."
+   ],
+   "clave": "Si el codo operado molesta abajo, no te dejes caer: frena los últimos centímetros.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "dominadas-asistidas",
+   "nombre": "Dominadas asistidas",
+   "dibujo": "dom",
+   "pasos": [
+    "Máquina de asistencia o goma bajo las rodillas.",
+    "Mismo gesto que la dominada.",
+    "Quita ayuda cuando completes todas las series."
+   ],
+   "clave": "La técnica, igual que sin ayuda: nada de balanceo.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "dominadas-asistidas-o-lastradas",
+   "nombre": "Dominadas asistidas o lastradas",
+   "dibujo": "dom",
+   "pasos": [
+    "Si no llegas a 6: asistencia con máquina o goma.",
+    "Si pasas de 10: lastre con cinturón o mancuerna entre los pies.",
+    "Mismo gesto: barbilla por encima y bajada en 2″."
+   ],
+   "clave": "Ajusta la ayuda o el lastre para caer en el rango de repeticiones.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "jalon-con-agarre-neutro",
+   "nombre": "Jalón con agarre neutro",
+   "dibujo": "jalon",
+   "pasos": [
+    "Sentado con los muslos bajo el rodillo y agarre en paralelo (palmas enfrentadas).",
+    "Saca el pecho y lleva el agarre a la parte alta del pecho.",
+    "Sube controlando hasta estirar los dorsales."
+   ],
+   "clave": "No tires echando el cuerpo atrás: el tronco apenas se mueve.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "jalon-al-pecho",
+   "nombre": "Jalón al pecho",
+   "dibujo": "jalon",
+   "pasos": [
+    "Agarre prono algo más ancho que los hombros.",
+    "Lleva la barra a la parte alta del pecho juntando las escápulas.",
+    "Sube despacio hasta estirar."
+   ],
+   "clave": "Lleva los codos hacia abajo, no hacia atrás.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "jalon-a-una-mano",
+   "nombre": "Jalón a una mano",
+   "dibujo": "jalon",
+   "pasos": [
+    "Maneral simple en la polea alta, sentado o de rodillas.",
+    "Tira del codo hacia la cadera del mismo lado.",
+    "Vuelve estirando bien el dorsal."
+   ],
+   "clave": "Ideal para notar el dorsal en estiramiento.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "pullover-en-polea",
+   "nombre": "Pullover en polea",
+   "dibujo": "pullover",
+   "pasos": [
+    "De pie frente a la polea alta, cuerda o barra con los brazos casi estirados.",
+    "Con la cadera un poco atrás, lleva las manos hasta los muslos sin doblar los codos.",
+    "Vuelve despacio hasta notar el estiramiento del dorsal."
+   ],
+   "clave": "Los codos no se doblan: el movimiento es del hombro.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "sentadilla-a-banco",
+   "nombre": "Sentadilla a banco",
+   "dibujo": "sentB",
+   "pasos": [
+    "Banco o cajón detrás, a la altura que deja la rodilla a 90°.",
+    "Barra en la espalda alta; lleva la cadera atrás y baja hasta rozar el banco sin dejarte caer.",
+    "Sube empujando el suelo con todo el pie."
+   ],
+   "clave": "El banco marca el límite: nunca más abajo de 90°.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "sentadilla-en-landmine",
+   "nombre": "Sentadilla en landmine",
+   "dibujo": "sentLM",
+   "pasos": [
+    "Extremo de la barra del landmine a la altura del pecho, con las dos manos.",
+    "Baja con el tronco algo inclinado hasta 90°.",
+    "Sube empujando con todo el pie."
+   ],
+   "clave": "La barra en diagonal te deja sentarte atrás con menos estrés en la rodilla.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "prensa-de-0-a-90",
+   "nombre": "Prensa de 0 a 90°",
+   "dibujo": "prensa",
+   "pasos": [
+    "Pies en el centro de la plataforma, a la anchura de la cadera.",
+    "Baja hasta que la rodilla forme 90°, no más.",
+    "Empuja sin bloquear la rodilla arriba."
+   ],
+   "clave": "Los muslos no se acercan al pecho.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "prensa-dos-arriba-uno-abajo",
+   "nombre": "Prensa «dos arriba, uno abajo»",
+   "dibujo": "prensa",
+   "pasos": [
+    "Prensa con poco peso y recorrido de 0 a 90°.",
+    "Empuja con las dos piernas.",
+    "Baja con una sola en 3-4″; alterna."
+   ],
+   "clave": "Reproduce el freno de las bajadas sin impacto.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "press-banca",
+   "nombre": "Press banca",
+   "dibujo": "banca",
+   "pasos": [
+    "Tumbado con los ojos bajo la barra, escápulas juntas y pies firmes.",
+    "Baja la barra a la parte baja del pecho con los codos a unos 45°.",
+    "Empuja hasta estirar los brazos sin perder las escápulas."
+   ],
+   "clave": "Bajada controlada, sin rebotar en el pecho.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "press-con-mancuernas",
+   "nombre": "Press con mancuernas",
+   "dibujo": "bancaDB",
+   "pasos": [
+    "Tumbado en banco plano con una mancuerna en cada mano a la altura del pecho.",
+    "Empuja hacia arriba juntándolas un poco.",
+    "Baja hasta notar el estiramiento del pecho."
+   ],
+   "clave": "Más recorrido y menos estrés en el hombro que con barra.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "press-plano-con-mancuernas",
+   "nombre": "Press plano con mancuernas",
+   "dibujo": "bancaDB",
+   "pasos": [
+    "Tumbado en banco plano con una mancuerna en cada mano.",
+    "Empuja hacia arriba y baja hasta notar el estiramiento del pecho.",
+    "Pausa de 1″ abajo."
+   ],
+   "clave": "Codos a 45°, no abiertos en cruz.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "press-landmine-de-rodillas",
+   "nombre": "Press landmine de rodillas",
+   "dibujo": "pressLM",
+   "pasos": [
+    "De rodillas, con el extremo de la barra a la altura del hombro.",
+    "Empuja hacia arriba y adelante siguiendo el arco de la barra.",
+    "Glúteos apretados y costillas abajo todo el rato."
+   ],
+   "clave": "El cuerpo no gira ni se arquea: también trabaja el core.",
+   "grupos": [
+    "pecho",
+    "hombro"
+   ]
+  },
+  {
+   "id": "press-landmine-de-rodillas-a-una-mano",
+   "nombre": "Press landmine de rodillas, a una mano",
+   "dibujo": "pressLM",
+   "pasos": [
+    "De rodillas, el extremo de la barra a la altura del hombro, con una mano.",
+    "Empuja hacia arriba y adelante sin girar el tronco.",
+    "Baja controlado hasta el hombro."
+   ],
+   "clave": "Aprieta el glúteo del lado contrario para no arquear la espalda.",
+   "grupos": [
+    "pecho",
+    "hombro"
+   ]
+  },
+  {
+   "id": "press-de-rodillas-con-kettlebell",
+   "nombre": "Press de rodillas con kettlebell",
+   "dibujo": "pressKB",
+   "pasos": [
+    "De rodillas, kettlebell apoyada junto al hombro.",
+    "Empuja en vertical hasta estirar el brazo, con el bíceps junto a la oreja.",
+    "Baja despacio."
+   ],
+   "clave": "Si la lumbar se arquea, baja el peso.",
+   "grupos": [
+    "hombro"
+   ]
+  },
+  {
+   "id": "press-militar-sentado-con-mancuernas",
+   "nombre": "Press militar sentado con mancuernas",
+   "dibujo": "militar",
+   "pasos": [
+    "Sentado con el respaldo vertical, mancuernas a la altura de las orejas.",
+    "Empuja hacia arriba hasta casi juntarlas.",
+    "Baja hasta la altura de la barbilla."
+   ],
+   "clave": "Espalda pegada al respaldo.",
+   "grupos": [
+    "hombro"
+   ]
+  },
+  {
+   "id": "bulgara-con-torso-inclinado",
+   "nombre": "Búlgara con torso inclinado",
+   "dibujo": "bulg",
+   "pasos": [
+    "Empeine del pie de atrás sobre el banco y el de delante a una zancada larga.",
+    "Inclina el tronco unos 30° y baja hasta que la rodilla de delante quede a 90°.",
+    "Sube empujando con el talón de la pierna de delante."
+   ],
+   "clave": "Tronco inclinado y paso largo: más glúteo y menos compresión en la rodilla.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "step-up-frontal-o-lateral",
+   "nombre": "Step-up frontal o lateral",
+   "dibujo": "stepUp",
+   "pasos": [
+    "Cajón o banco a la altura de la rodilla o algo más bajo.",
+    "Pie entero arriba y sube empujando con esa pierna, sin impulsarte con la de abajo.",
+    "Baja controlado en 2-3″."
+   ],
+   "clave": "En la versión lateral, de lado al cajón, trabaja más el glúteo medio.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "zancada-cruzada-curtsy",
+   "nombre": "Zancada cruzada (curtsy)",
+   "dibujo": "zanc",
+   "pasos": [
+    "De pie, lleva una pierna atrás cruzándola por detrás de la otra.",
+    "Baja hasta que la rodilla de delante quede a 90°.",
+    "Vuelve empujando con la pierna de delante."
+   ],
+   "clave": "La rodilla de delante, alineada con el pie, sin irse hacia dentro.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "sentadilla-lateral-con-mancuerna",
+   "nombre": "Sentadilla lateral con mancuerna",
+   "dibujo": "sentLat",
+   "pasos": [
+    "Piernas muy abiertas y mancuerna al pecho.",
+    "Lleva la cadera atrás y hacia un lado doblando esa rodilla; la otra pierna queda estirada.",
+    "Vuelve al centro y alterna."
+   ],
+   "clave": "Empieza sin peso: lo lateral y rotacional, siempre de forma progresiva.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "nordico-de-isquio",
+   "nombre": "Nórdico de isquio",
+   "dibujo": "nord",
+   "pasos": [
+    "De rodillas sobre una esterilla, talones bajo el rodillo del jalón o sujetos por un compañero.",
+    "Déjate caer hacia delante con el cuerpo recto, frenando con los isquios todo lo que puedas.",
+    "Cuando no puedas frenar más, apoya las manos y vuelve empujando."
+   ],
+   "clave": "Cadera estirada todo el recorrido: si la doblas, el isquio deja de trabajar.",
+   "grupos": [
+    "isquio"
+   ]
+  },
+  {
+   "id": "curl-de-isquio-en-fitball",
+   "nombre": "Curl de isquio en fitball",
+   "dibujo": "curlFit",
+   "pasos": [
+    "Tumbado boca arriba con los talones sobre el fitball.",
+    "Sube la cadera y, sin bajarla, acerca el balón doblando las rodillas.",
+    "Estira despacio manteniendo la cadera arriba."
+   ],
+   "clave": "Si la cadera cae, se pierde la mitad del ejercicio.",
+   "grupos": [
+    "isquio"
+   ]
+  },
+  {
+   "id": "curl-femoral-dos-arriba-uno-abajo",
+   "nombre": "Curl femoral «dos arriba, uno abajo»",
+   "dibujo": "curlTumb",
+   "pasos": [
+    "Máquina de curl femoral tumbado o sentado.",
+    "Sube con las dos piernas.",
+    "Suelta una y baja con la otra en 3-4″; alterna."
+   ],
+   "clave": "Es la versión de gimnasio del excéntrico.",
+   "grupos": [
+    "isquio"
+   ]
+  },
+  {
+   "id": "curl-femoral-sentado",
+   "nombre": "Curl femoral sentado",
+   "dibujo": "curlSent",
+   "pasos": [
+    "Rodillo junto a los tobillos y muslos fijados por la almohadilla.",
+    "Lleva los talones hacia abajo y atrás.",
+    "Vuelve en 4″ hasta estirar las piernas."
+   ],
+   "clave": "Sentado, el isquio trabaja en estiramiento: mejor estímulo.",
+   "grupos": [
+    "isquio"
+   ]
+  },
+  {
+   "id": "step-down-desde-escalon-alto",
+   "nombre": "Step-down desde escalón alto",
+   "dibujo": "stepDown",
+   "pasos": [
+    "De pie con una pierna sobre un escalón alto y la otra en el aire.",
+    "Baja en 4″ doblando la pierna de apoyo hasta rozar el suelo con el talón de la otra.",
+    "Sube y repite sin apoyarte."
+   ],
+   "clave": "Rodilla alineada con el segundo dedo del pie y pelvis nivelada.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "extension-de-cuadriceps-dos-arriba-uno-abajo",
+   "nombre": "Extensión de cuádriceps «dos arriba, uno abajo»",
+   "dibujo": "extCuad",
+   "pasos": [
+    "Máquina de extensión con el rodillo sobre el tobillo.",
+    "Sube con las dos piernas.",
+    "Baja con una sola en 3-4″, solo en el tramo de 0 a 60°."
+   ],
+   "clave": "Si molesta delante de la rodilla, acorta el recorrido.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "soleo-sentado",
+   "nombre": "Sóleo sentado",
+   "dibujo": "soleo",
+   "pasos": [
+    "Sentado con las rodillas a 90° y peso sobre los muslos; las puntas sobre un disco o escalón.",
+    "Sube los talones todo lo que puedas.",
+    "Baja en 2-3″ hasta estirar."
+   ],
+   "clave": "Con la rodilla doblada trabaja el sóleo, clave para frenar al correr.",
+   "grupos": [
+    "pantorrilla"
+   ]
+  },
+  {
+   "id": "gemelo-en-step-con-pausa-abajo",
+   "nombre": "Gemelo en step con pausa abajo",
+   "dibujo": "gemelo",
+   "pasos": [
+    "Puntas en el borde de un escalón, talones fuera.",
+    "Baja hasta estirar y aguanta 2″.",
+    "Sube del todo y baja despacio."
+   ],
+   "clave": "La pausa abajo quita el rebote del tendón.",
+   "grupos": [
+    "pantorrilla"
+   ]
+  },
+  {
+   "id": "elevacion-de-talon-a-una-pierna",
+   "nombre": "Elevación de talón a una pierna",
+   "dibujo": "gemelo",
+   "pasos": [
+    "Una sola pierna en el borde del escalón, agarrado a la pared.",
+    "Sube del todo y baja en 3″.",
+    "Mismas repeticiones con cada pierna."
+   ],
+   "clave": "Compara las dos: también sirve de test.",
+   "grupos": [
+    "pantorrilla"
+   ]
+  },
+  {
+   "id": "equilibrio-a-una-pierna-lanzando-pelota-a-la-pared",
+   "nombre": "Equilibrio a una pierna lanzando pelota a la pared",
+   "dibujo": "equil",
+   "pasos": [
+    "Sobre una pierna, con la rodilla un poco flexionada, a dos metros de la pared.",
+    "Lanza y recoge la pelota sin apoyar el otro pie.",
+    "Cambia altura y ritmo de los lanzamientos."
+   ],
+   "clave": "La rodilla no se va hacia dentro al recoger.",
+   "grupos": [
+    "movilidad-activacion"
+   ]
+  },
+  {
+   "id": "equilibrio-con-ojos-cerrados",
+   "nombre": "Equilibrio con ojos cerrados",
+   "dibujo": "equil",
+   "pasos": [
+    "Sobre una pierna con la rodilla un poco flexionada.",
+    "Cierra los ojos y aguanta 30″.",
+    "Si es fácil, mueve los brazos despacio."
+   ],
+   "clave": "Sin la vista, la rodilla tiene que trabajar con la propiocepción.",
+   "grupos": [
+    "movilidad-activacion"
+   ]
+  },
+  {
+   "id": "equilibrio-con-giros-de-cabeza",
+   "nombre": "Equilibrio con giros de cabeza",
+   "dibujo": "equil",
+   "pasos": [
+    "Sobre una pierna.",
+    "Gira la cabeza a izquierda y derecha, y arriba y abajo, durante 30″.",
+    "El tronco quieto."
+   ],
+   "clave": "Simula mirar el juego mientras estás apoyado.",
+   "grupos": [
+    "movilidad-activacion"
+   ]
+  },
+  {
+   "id": "90-90-de-cadera",
+   "nombre": "90/90 de cadera",
+   "dibujo": "n9090",
+   "pasos": [
+    "Sentado en el suelo con las dos rodillas a 90°: una pierna delante y la otra al lado y hacia atrás.",
+    "Con el tronco recto, inclínate sobre la pierna de delante.",
+    "Aguanta 45″ y cambia de lado."
+   ],
+   "clave": "Estiramiento en el glúteo, nunca dolor en la rodilla.",
+   "grupos": [
+    "movilidad-activacion"
+   ]
+  },
+  {
+   "id": "halo-con-kettlebell",
+   "nombre": "Halo con kettlebell",
+   "dibujo": "halo",
+   "pasos": [
+    "Kettlebell agarrada por los cuernos, boca abajo, delante del pecho.",
+    "Rodéate la cabeza con ella pasando cerca de la nuca.",
+    "Cambia el sentido en cada repetición o en cada serie."
+   ],
+   "clave": "Calienta hombro y codo antes de cargar.",
+   "grupos": [
+    "movilidad-activacion"
+   ]
+  },
+  {
+   "id": "face-pull-ligero",
+   "nombre": "Face pull ligero",
+   "dibujo": "facepull",
+   "pasos": [
+    "Cuerda en la polea a la altura de la cara.",
+    "Tira hacia la frente separando las manos, con los codos altos.",
+    "Vuelve despacio."
+   ],
+   "clave": "Ligero: es activación.",
+   "grupos": [
+    "hombro",
+    "espalda"
+   ]
+  },
+  {
+   "id": "face-pull",
+   "nombre": "Face pull",
+   "dibujo": "facepull",
+   "pasos": [
+    "Cuerda a la altura de la cara; da un paso atrás.",
+    "Tira hacia la frente separando las manos, con los codos altos.",
+    "Al final, gira los antebrazos hacia arriba y vuelve despacio."
+   ],
+   "clave": "Trabajan el hombro posterior y los rotadores: no tires con la espalda baja.",
+   "grupos": [
+    "hombro",
+    "espalda"
+   ]
+  },
+  {
+   "id": "face-pull-de-rodillas",
+   "nombre": "Face pull de rodillas",
+   "dibujo": "facepull",
+   "pasos": [
+    "Como el face pull, pero de rodillas y con la polea algo más alta.",
+    "Tira hacia la frente con los codos altos.",
+    "Vuelve en 2″."
+   ],
+   "clave": "De rodillas no te puedes ayudar con las piernas.",
+   "grupos": [
+    "hombro",
+    "espalda"
+   ]
+  },
+  {
+   "id": "pajaros-con-mancuerna",
+   "nombre": "Pájaros con mancuerna",
+   "dibujo": null,
+   "pasos": [
+    "Inclínate hacia delante con la espalda recta y las mancuernas colgando.",
+    "Abre los brazos hacia los lados hasta la altura de los hombros.",
+    "Baja despacio."
+   ],
+   "clave": "Codos un poco doblados y peso ligero.",
+   "grupos": [
+    "hombro",
+    "espalda"
+   ]
+  },
+  {
+   "id": "serie-ligera-del-primer-press",
+   "nombre": "Serie ligera del primer press",
+   "dibujo": "inclDB",
+   "pasos": [
+    "Antes del press inclinado, una serie con la mitad del peso.",
+    "12 repeticiones fluidas.",
+    "Sirve para calentar codo y hombro."
+   ],
+   "clave": "No cuenta como serie de trabajo.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "una-serie-ligera-de-curl",
+   "nombre": "Una serie ligera de curl",
+   "dibujo": "curl",
+   "pasos": [
+    "Antes de las series de trabajo, una serie de curl con poco peso.",
+    "12 repeticiones lentas.",
+    "Calienta el codo operado."
+   ],
+   "clave": "No cuenta como serie de trabajo.",
+   "grupos": [
+    "brazos"
+   ]
+  },
+  {
+   "id": "lanzamiento-lateral-de-balon-medicinal-contra-la-pared",
+   "nombre": "Lanzamiento lateral de balón medicinal contra la pared",
+   "dibujo": "lanz",
+   "pasos": [
+    "De lado a la pared, a metro y medio, con el balón junto a la cadera de fuera.",
+    "Gira desde la cadera y lanza el balón contra la pared con fuerza.",
+    "Recógelo y vuelve a cargar. Todas las de un lado y cambia."
+   ],
+   "clave": "El giro sale de la cadera y el pie de atrás pivota.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "rotacion-en-landmine",
+   "nombre": "Rotación en landmine",
+   "dibujo": "rotLM",
+   "pasos": [
+    "Extremo de la barra con las dos manos y los brazos estirados delante.",
+    "Llévala de una cadera a la otra girando desde la cadera.",
+    "Controla el frenado en cada lado."
+   ],
+   "clave": "Brazos estirados: el giro es del tronco y la cadera.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "press-inclinado-con-mancuernas",
+   "nombre": "Press inclinado con mancuernas",
+   "dibujo": "inclDB",
+   "pasos": [
+    "Banco a 30° y mancuernas a la altura de la parte alta del pecho.",
+    "Empuja hacia arriba juntándolas un poco.",
+    "Baja en 2″ y para 1″ abajo con el pecho estirado."
+   ],
+   "clave": "La pausa abajo da más estímulo con menos peso.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "press-inclinado-en-maquina",
+   "nombre": "Press inclinado en máquina",
+   "dibujo": "inclDB",
+   "pasos": [
+    "Asiento a la altura que deja las asas a la altura de la parte alta del pecho.",
+    "Empuja sin bloquear los codos.",
+    "Vuelve despacio hasta notar el estiramiento."
+   ],
+   "clave": "Útil si el codo molesta con mancuernas.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "press-inclinado-con-barra",
+   "nombre": "Press inclinado con barra",
+   "dibujo": "inclBar",
+   "pasos": [
+    "Banco a 30°, agarre a la anchura de siempre.",
+    "Baja la barra a la parte alta del pecho.",
+    "Empuja hasta estirar los brazos."
+   ],
+   "clave": "Escápulas juntas todo el recorrido.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "remo-con-mancuerna",
+   "nombre": "Remo con mancuerna",
+   "dibujo": "remoDB",
+   "pasos": [
+    "Mano y rodilla del mismo lado sobre el banco, espalda recta.",
+    "Tira de la mancuerna hacia la cadera.",
+    "Baja estirando bien el dorsal."
+   ],
+   "clave": "Lleva el codo hacia el bolsillo, no hacia arriba.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "remo-en-polea-sentado",
+   "nombre": "Remo en polea sentado",
+   "dibujo": "remoPolea",
+   "pasos": [
+    "Sentado con las rodillas un poco flexionadas y el pecho alto.",
+    "Lleva el agarre al abdomen juntando las escápulas.",
+    "Vuelve estirando los brazos sin echar el tronco adelante."
+   ],
+   "clave": "El tronco casi no se mueve.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "remo-en-maquina",
+   "nombre": "Remo en máquina",
+   "dibujo": "remoPolea",
+   "pasos": [
+    "Pecho apoyado en la almohadilla si la tiene.",
+    "Tira de los codos hacia atrás.",
+    "Vuelve despacio hasta estirar."
+   ],
+   "clave": "Sin carga en la zona lumbar.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "remo-en-landmine",
+   "nombre": "Remo en landmine",
+   "dibujo": "remoLM",
+   "pasos": [
+    "Sobre el landmine, cadera atrás y espalda recta.",
+    "Tira del extremo de la barra hacia el pecho.",
+    "Baja controlado."
+   ],
+   "clave": "Pies a la anchura de la cadera y rodillas suaves.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "remo-con-pecho-apoyado",
+   "nombre": "Remo con pecho apoyado",
+   "dibujo": "remoPecho",
+   "pasos": [
+    "Pecho apoyado en un banco inclinado, mancuernas colgando.",
+    "Tira de los codos hacia atrás juntando las escápulas.",
+    "Baja estirando."
+   ],
+   "clave": "Cero carga lumbar.",
+   "grupos": [
+    "espalda"
+   ]
+  },
+  {
+   "id": "elevaciones-laterales-en-polea",
+   "nombre": "Elevaciones laterales en polea",
+   "dibujo": "lateral",
+   "pasos": [
+    "De lado a la polea baja, con el maneral en la mano de fuera.",
+    "Sube el brazo hacia el lado hasta la altura del hombro.",
+    "Baja en 2″."
+   ],
+   "clave": "La polea mantiene la tensión abajo, donde la mancuerna no tira.",
+   "grupos": [
+    "hombro"
+   ]
+  },
+  {
+   "id": "elevaciones-laterales-con-mancuernas",
+   "nombre": "Elevaciones laterales con mancuernas",
+   "dibujo": "lateralDB",
+   "pasos": [
+    "Mancuernas a los lados y codos un poco doblados.",
+    "Sube hacia los lados hasta la altura de los hombros.",
+    "Baja despacio."
+   ],
+   "clave": "Manda el codo, no la mano.",
+   "grupos": [
+    "hombro"
+   ]
+  },
+  {
+   "id": "elevacion-lateral-tumbado-de-lado-en-banco-inclinado",
+   "nombre": "Elevación lateral tumbado de lado en banco inclinado",
+   "dibujo": null,
+   "pasos": [
+    "Tumbado de lado sobre un banco a unos 45°.",
+    "Sube la mancuerna desde delante del cuerpo hasta la vertical.",
+    "Baja despacio."
+   ],
+   "clave": "Más tensión en el inicio del movimiento.",
+   "grupos": [
+    "hombro"
+   ]
+  },
+  {
+   "id": "aperturas-en-polea",
+   "nombre": "Aperturas en polea",
+   "dibujo": "aper",
+   "pasos": [
+    "Poleas a la altura de los hombros y un paso adelante.",
+    "Con los codos un poco doblados, junta las manos delante del pecho.",
+    "Abre despacio hasta notar el estiramiento."
+   ],
+   "clave": "Es un abrazo: los codos no se doblan más durante el movimiento.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "aperturas-con-mancuernas",
+   "nombre": "Aperturas con mancuernas",
+   "dibujo": "bancaDB",
+   "pasos": [
+    "Tumbado en banco plano con las mancuernas arriba y los codos un poco doblados.",
+    "Abre los brazos hasta notar el estiramiento del pecho.",
+    "Vuelve a juntarlas arriba."
+   ],
+   "clave": "No bajes más allá de la línea de los hombros.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "flexiones-con-pausa-abajo",
+   "nombre": "Flexiones con pausa abajo",
+   "dibujo": "flex",
+   "pasos": [
+    "Manos algo más abiertas que los hombros, cuerpo recto de la cabeza a los talones.",
+    "Baja hasta casi tocar el suelo con el pecho y para 1″.",
+    "Empuja hasta estirar los brazos."
+   ],
+   "clave": "Si haces más de 15, pon lastre o eleva los pies.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "flexiones-con-lastre",
+   "nombre": "Flexiones con lastre",
+   "dibujo": "flex",
+   "pasos": [
+    "Disco sobre la espalda alta o chaleco.",
+    "Misma técnica que las flexiones.",
+    "Pausa de 1″ abajo."
+   ],
+   "clave": "Cuerpo recto: no dejes caer la cadera.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "extension-de-triceps-por-encima-de-la-cabeza-en-polea",
+   "nombre": "Extensión de tríceps por encima de la cabeza en polea",
+   "dibujo": "triOH",
+   "pasos": [
+    "De espaldas a la polea, cuerda por detrás de la cabeza y un pie adelantado.",
+    "Estira los brazos hacia delante y arriba.",
+    "Vuelve controlando hasta notar el estiramiento del tríceps."
+   ],
+   "clave": "Vuelta controlada, sin soltar de golpe: es lo que más cuida el codo.",
+   "grupos": [
+    "brazos"
+   ]
+  },
+  {
+   "id": "extension-de-triceps-con-mancuerna-a-dos-manos",
+   "nombre": "Extensión de tríceps con mancuerna a dos manos",
+   "dibujo": "triDB",
+   "pasos": [
+    "Sentado, mancuerna a dos manos por encima de la cabeza.",
+    "Bájala por detrás de la cabeza doblando los codos.",
+    "Sube hasta estirar."
+   ],
+   "clave": "Si el codo molesta, vuelve a la polea.",
+   "grupos": [
+    "brazos"
+   ]
+  },
+  {
+   "id": "extension-en-polea-con-cuerda",
+   "nombre": "Extensión en polea con cuerda",
+   "dibujo": "pushdown",
+   "pasos": [
+    "De cara a la polea alta, codos pegados al cuerpo.",
+    "Estira los brazos hacia abajo y separa la cuerda al final.",
+    "Sube controlando."
+   ],
+   "clave": "Los codos no se mueven.",
+   "grupos": [
+    "movilidad-activacion"
+   ]
+  },
+  {
+   "id": "rueda-abdominal",
+   "nombre": "Rueda abdominal",
+   "dibujo": "rueda",
+   "pasos": [
+    "De rodillas, con la rueda debajo de los hombros.",
+    "Rueda hacia delante hasta donde llegues sin arquear la lumbar.",
+    "Vuelve tirando con el abdomen."
+   ],
+   "clave": "Costillas abajo y glúteos apretados todo el rato.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "dead-bug",
+   "nombre": "Dead bug",
+   "dibujo": "deadbug",
+   "pasos": [
+    "Boca arriba con los brazos hacia el techo y las piernas a 90°.",
+    "Estira un brazo atrás y la pierna contraria adelante sin despegar la lumbar.",
+    "Vuelve y alterna."
+   ],
+   "clave": "La espalda baja, pegada al suelo todo el rato.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "plank-pull-through",
+   "nombre": "Plank pull-through",
+   "dibujo": "plancha",
+   "pasos": [
+    "Plancha sobre las manos con una mancuerna o disco a un lado.",
+    "Pásala al otro lado por debajo del cuerpo con la mano contraria.",
+    "Sin que la cadera gire. Alterna."
+   ],
+   "clave": "Pies algo abiertos para tener más estabilidad.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "pallof-press-de-rodillas",
+   "nombre": "Pallof press de rodillas",
+   "dibujo": "pallof",
+   "pasos": [
+    "De rodillas, de lado a la polea, con el maneral a la altura del pecho.",
+    "Estira los brazos hacia delante sin que el tronco gire.",
+    "Aguanta 2″ y vuelve al pecho."
+   ],
+   "clave": "Es antirrotación: la polea tira de ti hacia un lado y tú no te dejas.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "pallof-press-de-pie",
+   "nombre": "Pallof press de pie",
+   "dibujo": "pallofPie",
+   "pasos": [
+    "De pie, de lado a la polea, con los pies a la anchura de la cadera.",
+    "Estira los brazos al frente sin girar.",
+    "Aguanta 2″ y vuelve."
+   ],
+   "clave": "Solo si el glúteo izquierdo no molesta.",
+   "grupos": [
+    "pecho"
+   ]
+  },
+  {
+   "id": "crunch-en-polea",
+   "nombre": "Crunch en polea",
+   "dibujo": "crunchP",
+   "pasos": [
+    "De rodillas, de cara a la polea alta, con la cuerda junto a la cabeza.",
+    "Enrolla el tronco llevando los codos hacia los muslos.",
+    "Vuelve despacio; la cadera no se mueve."
+   ],
+   "clave": "El movimiento es de la columna, no de la cadera.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "elevacion-de-piernas-colgado",
+   "nombre": "Elevación de piernas colgado",
+   "dibujo": "colgado",
+   "pasos": [
+    "Colgado de la barra con los hombros activos.",
+    "Sube las piernas, rectas o con las rodillas dobladas, enrollando la pelvis.",
+    "Baja despacio, sin balancearte."
+   ],
+   "clave": "Lo que cuenta es enrollar la pelvis, no la altura de los pies.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "lenador-en-polea-de-rodillas",
+   "nombre": "Leñador en polea de rodillas",
+   "dibujo": "crunchP",
+   "pasos": [
+    "De rodillas, de lado a la polea alta, cuerda con las dos manos.",
+    "Llévala en diagonal hasta la cadera contraria girando el tronco.",
+    "Vuelve controlando; haz todas las de un lado y cambia."
+   ],
+   "clave": "Rápido al bajar y lento al volver.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "crunch-en-fitball-con-disco",
+   "nombre": "Crunch en fitball con disco",
+   "dibujo": null,
+   "pasos": [
+    "Espalda apoyada en el fitball y pies en el suelo.",
+    "Disco en el pecho; enrolla el tronco hacia arriba.",
+    "Baja hasta estirar el abdomen sobre el balón."
+   ],
+   "clave": "El balón deja trabajar el abdomen en estiramiento.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "copenhagen",
+   "nombre": "Copenhagen",
+   "dibujo": "copen",
+   "pasos": [
+    "Tumbado de lado, con el pie de arriba sobre un banco.",
+    "Sube la cadera hasta alinear el cuerpo, apoyado en el antebrazo.",
+    "Aguanta 20″."
+   ],
+   "clave": "Previene lesiones de aductor, muy frecuentes en futsal.",
+   "grupos": [
+    "cadera"
+   ]
+  },
+  {
+   "id": "copenhagen-con-la-rodilla-apoyada",
+   "nombre": "Copenhagen con la rodilla apoyada",
+   "dibujo": "copen",
+   "pasos": [
+    "Igual, pero con la rodilla de arriba sobre el banco en lugar del pie.",
+    "Sube la cadera y aguanta.",
+    "Cuando aguantes 30″ con facilidad, pasa al pie."
+   ],
+   "clave": "Palanca más corta: más fácil.",
+   "grupos": [
+    "cadera"
+   ]
+  },
+  {
+   "id": "aduccion-en-polea",
+   "nombre": "Aducción en polea",
+   "dibujo": "aduc",
+   "pasos": [
+    "Tobillera en la polea baja, en la pierna más cercana a ella.",
+    "Lleva la pierna hacia dentro, por delante de la otra.",
+    "Vuelve despacio."
+   ],
+   "clave": "El tronco, quieto y recto.",
+   "grupos": [
+    "cadera"
+   ]
+  },
+  {
+   "id": "plancha-lateral-con-elevacion-de-pierna",
+   "nombre": "Plancha lateral con elevación de pierna",
+   "dibujo": "plLat",
+   "pasos": [
+    "Plancha lateral sobre el antebrazo.",
+    "Sube y baja la pierna de arriba.",
+    "Cadera alta todo el rato."
+   ],
+   "clave": "Trabaja el glúteo medio de las dos piernas.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "plancha-lateral",
+   "nombre": "Plancha lateral",
+   "dibujo": "plLat0",
+   "pasos": [
+    "Apoyado en el antebrazo, con el codo bajo el hombro.",
+    "Cuerpo recto de la cabeza a los pies y cadera alta.",
+    "Aguanta el tiempo marcado."
+   ],
+   "clave": "Que la cadera no caiga.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "curl-en-banco-inclinado",
+   "nombre": "Curl en banco inclinado",
+   "dibujo": "curlInc",
+   "pasos": [
+    "Sentado en un banco a 45-60°, brazos colgando por detrás del cuerpo.",
+    "Sube la mancuerna sin adelantar el codo.",
+    "Baja hasta estirar el brazo del todo."
+   ],
+   "clave": "El bíceps trabaja estirado: mejor estímulo.",
+   "grupos": [
+    "brazos"
+   ]
+  },
+  {
+   "id": "curl-bayesian-en-polea",
+   "nombre": "Curl bayesian en polea",
+   "dibujo": "bayes",
+   "pasos": [
+    "De espaldas a la polea baja, maneral en una mano y el brazo por detrás del cuerpo.",
+    "Sube el antebrazo sin adelantar el codo.",
+    "Baja despacio hasta estirar."
+   ],
+   "clave": "Si molesta el codo, reduce el estiramiento.",
+   "grupos": [
+    "brazos"
+   ]
+  },
+  {
+   "id": "curl-en-polea-baja",
+   "nombre": "Curl en polea baja",
+   "dibujo": "curlPolea",
+   "pasos": [
+    "De cara a la polea baja, con barra o cuerda.",
+    "Sube sin balancear el tronco.",
+    "Baja controlado."
+   ],
+   "clave": "La polea mantiene la tensión en todo el recorrido.",
+   "grupos": [
+    "brazos"
+   ]
+  },
+  {
+   "id": "curl-martillo",
+   "nombre": "Curl martillo",
+   "dibujo": "curl",
+   "pasos": [
+    "Mancuernas con las palmas enfrentadas.",
+    "Sube sin mover el codo.",
+    "Baja despacio."
+   ],
+   "clave": "Trabaja el braquial, el músculo que se abrió en la operación del húmero.",
+   "grupos": [
+    "brazos"
+   ]
+  },
+  {
+   "id": "curl-invertido",
+   "nombre": "Curl invertido",
+   "dibujo": "curlBar",
+   "pasos": [
+    "Barra con agarre prono (palmas hacia abajo).",
+    "Sube sin mover los codos.",
+    "Baja despacio."
+   ],
+   "clave": "Trabaja el braquiorradial y el antebrazo.",
+   "grupos": [
+    "brazos"
+   ]
+  },
+  {
+   "id": "suitcase-carry",
+   "nombre": "Suitcase carry",
+   "dibujo": "carry",
+   "pasos": [
+    "Una mancuerna o kettlebell pesada en una mano.",
+    "Camina 20 m sin inclinarte hacia el peso.",
+    "Cambia de mano."
+   ],
+   "clave": "Hombros nivelados: el core lateral es el que evita que te inclines.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "extension-lumbar-a-45",
+   "nombre": "Extensión lumbar a 45°",
+   "dibujo": "extLum",
+   "pasos": [
+    "En el banco de hiperextensiones, con la almohadilla bajo la cadera.",
+    "Baja el tronco y sube hasta alinearlo con las piernas.",
+    "No pases de la línea recta."
+   ],
+   "clave": "Trabaja lumbar y glúteo: nada de hiperextender.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "bird-dog-con-pausa",
+   "nombre": "Bird dog con pausa",
+   "dibujo": "birddog",
+   "pasos": [
+    "A cuatro patas.",
+    "Estira un brazo y la pierna contraria y aguanta 3″.",
+    "Vuelve y cambia de lado."
+   ],
+   "clave": "La espalda no se mueve: imagina un vaso de agua sobre la lumbar.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "rdl-ligero",
+   "nombre": "RDL ligero",
+   "dibujo": "rdl",
+   "pasos": [
+    "De pie con barra o mancuernas.",
+    "Cadera atrás con las rodillas suaves hasta notar el isquio.",
+    "Sube apretando el glúteo."
+   ],
+   "clave": "La espalda recta todo el rato.",
+   "grupos": [
+    "pierna"
+   ]
+  },
+  {
+   "id": "calentamiento-trote-skipping-rodillas-al-pecho-movilidad",
+   "nombre": "Calentamiento: trote, skipping, rodillas al pecho, movilidad",
+   "dibujo": "correr",
+   "pasos": [
+    "3′ de trote suave.",
+    "Skipping, rodillas al pecho y talones al glúteo, 2 × 15 m cada uno.",
+    "Movilidad de cadera y tobillo."
+   ],
+   "clave": "Acaba con 2 progresivos al 70-80 %.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "pliometria-pogos-2-10-saltos-laterales-3-6-drop-salto-3-4",
+   "nombre": "Pliometría: pogos 2 × 10, saltos laterales 3 × 6, drop + salto 3 × 4",
+   "dibujo": "plio",
+   "pasos": [
+    "Pogos: saltitos con las piernas casi rectas, rebotando con el tobillo.",
+    "Saltos laterales sobre una línea, cayendo con una o dos piernas.",
+    "Drop + salto: baja de un escalón bajo y, nada más caer, salta arriba lo más rápido posible."
+   ],
+   "clave": "Aterrizaje silencioso; si la calidad baja, para.",
+   "grupos": [
+    "hombro"
+   ]
+  },
+  {
+   "id": "saltos-en-el-sitio-y-laterales-sobre-una-linea",
+   "nombre": "Saltos en el sitio y laterales sobre una línea",
+   "dibujo": "plio",
+   "pasos": [
+    "Pogos en el sitio, 2 × 10.",
+    "Saltos laterales a dos pies sobre una línea, 3 × 6.",
+    "Saltos laterales a un pie, 2 × 5 por pierna."
+   ],
+   "clave": "Mismos contactos que la versión completa.",
+   "grupos": [
+    "hombro"
+   ]
+  },
+  {
+   "id": "aceleraciones",
+   "nombre": "Aceleraciones",
+   "dibujo": "acel",
+   "pasos": [
+    "Salida de pie con el cuerpo inclinado hacia delante.",
+    "Acelera a tope 15-20 m.",
+    "Vuelve andando y repite."
+   ],
+   "clave": "Los primeros pasos, cortos y potentes.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "cambios-de-direccion-entre-conos",
+   "nombre": "Cambios de dirección entre conos",
+   "dibujo": "cod",
+   "pasos": [
+    "Conos a 5 m.",
+    "Corre, frena con pasos cortos y cambia de dirección.",
+    "Primero recorridos conocidos; después, a una señal."
+   ],
+   "clave": "Baja el centro de gravedad antes de frenar.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "cambios-de-direccion",
+   "nombre": "Cambios de dirección",
+   "dibujo": "cod",
+   "pasos": [
+    "Conos a 5 m.",
+    "Corre, frena y sal hacia el otro lado.",
+    "Intensidad baja: es antes del partido."
+   ],
+   "clave": "Frena con pasos cortos.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "intervalos",
+   "nombre": "Intervalos",
+   "dibujo": "correr",
+   "pasos": [
+    "30″ rápido y 30″ al trote.",
+    "6-8 repeticiones.",
+    "Un ritmo que puedas mantener en todas."
+   ],
+   "clave": "Imita el ritmo del partido.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "airbike-solo-de-brazos",
+   "nombre": "Airbike solo de brazos",
+   "dibujo": null,
+   "pasos": [
+    "Pies en los apoyos fijos.",
+    "30″ fuerte con los brazos y 30″ suave.",
+    "6-8 repeticiones."
+   ],
+   "clave": "Para los días con la rodilla cargada: corazón sin impacto.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "cinta-inclinada",
+   "nombre": "Cinta inclinada",
+   "dibujo": "cinta",
+   "pasos": [
+    "Cinta al 10-12 %.",
+    "30″ caminando rápido o trotando y 30″ suave.",
+    "6-8 repeticiones."
+   ],
+   "clave": "Menos impacto que correr en llano.",
+   "grupos": [
+    "potencia-cardio"
+   ]
+  },
+  {
+   "id": "movilidad-de-tobillo",
+   "nombre": "Movilidad de tobillo",
+   "dibujo": "tobillo",
+   "pasos": [
+    "Rodilla de atrás en el suelo y pie de delante a un palmo de la pared.",
+    "Lleva la rodilla de delante hacia la pared sin despegar el talón.",
+    "10 repeticiones por lado."
+   ],
+   "clave": "La rodilla va hacia el segundo dedo del pie.",
+   "grupos": [
+    "movilidad-activacion"
+   ]
+  },
+  {
+   "id": "puente-de-gluteo",
+   "nombre": "Puente de glúteo",
+   "dibujo": "puente",
+   "pasos": [
+    "Boca arriba, rodillas dobladas y pies cerca del glúteo.",
+    "Sube la cadera apretando los glúteos.",
+    "Para 2″ arriba y baja."
+   ],
+   "clave": "Sin arquear la lumbar.",
+   "grupos": [
+    "gluteo"
+   ]
+  },
+  {
+   "id": "plancha",
+   "nombre": "Plancha",
+   "dibujo": "plancha",
+   "pasos": [
+    "Antebrazos en el suelo con los codos bajo los hombros.",
+    "Cuerpo recto de la cabeza a los talones.",
+    "Aprieta glúteos y abdomen y aguanta."
+   ],
+   "clave": "Que la cadera no caiga ni suba.",
+   "grupos": [
+    "core"
+   ]
+  },
+  {
+   "id": "isometrico-de-cuadriceps",
+   "nombre": "Isométrico de cuádriceps",
+   "dibujo": "preact",
+   "pasos": [
+    "Sentado con la pierna estirada.",
+    "Aprieta el cuádriceps a tope 10″.",
+    "Descansa 10″ y repite."
+   ],
+   "clave": "Despierta el cuádriceps sin cansarlo.",
+   "grupos": [
+    "movilidad-activacion"
+   ]
+  }
+ ]
+}

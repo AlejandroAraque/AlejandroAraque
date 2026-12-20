@@ -1,0 +1,116 @@
+/* Estilo de referencia-v1: azul pista, naranja balón, Barlow Condensed + Inter. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f3f5fa, #0a1124);
+  --card: light-dark(#fff, #121b36);
+  --ink: light-dark(#0d1530, #eef2ff);
+  --mute: light-dark(#566079, #9ba7c7);
+  --line: light-dark(#dce2ef, #24305a);
+  --soft: light-dark(#eef2fb, #18234a);
+  --court: #1b3ea6;
+  --courtD: #14307f;
+  --ball: #ff6a2b;
+  --pierna: #ff6a2b;
+  --supA: #2f6bff;
+  --supB: #0f9e8c;
+  --pista: #d79c00;
+  --futsal: #e0383e;
+  --partido: light-dark(#0d1530, #f2f4ff);
+  --suave: light-dark(#8a94ae, #6d7aa1);
+  --far: light-dark(#a7b1cc, #55628c);
+  --eq: light-dark(#cbd3e6, #34416b);
+  --tabs-h: 64px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+  overflow-x: clip;
+  padding-bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom, 0px));
+}
+h1, h2, h3 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--ball); outline-offset: 2px; }
+
+.band {
+  padding-block: clamp(18px, 4vw, 40px);
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1000px; margin: 0 auto; }
+main .wrap { display: grid; gap: 1.2rem; }
+.cargando { color: var(--mute); }
+
+header { background: var(--court); color: #fff; padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem) !important; position: relative; overflow: hidden; }
+header::after { content: ''; position: absolute; right: -90px; top: -90px; width: 300px; height: 300px; border: 3px solid rgba(255, 255, 255, 0.18); border-radius: 50%; pointer-events: none; }
+header::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: var(--courtD); pointer-events: none; }
+header .wrap { position: relative; z-index: 1; }
+h1 { font-size: clamp(34px, 7vw, 52px); }
+.sub { color: #c9d5ff; margin: 0.3rem 0 1rem; font-size: 15px; }
+
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.day { background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 8px 2px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 96px; border: 2px solid transparent; color: #fff; }
+.day b { font: 700 20px 'Barlow Condensed', sans-serif; }
+.day small { font-size: 12px; color: #c9d5ff; }
+.day .tag { font-size: 12px; font-weight: 600; line-height: 1.15; letter-spacing: -0.2px; }
+@media (max-width: 400px) { .week { gap: 4px; } .day .tag { font-size: 11px; } }
+.day .dot { width: 70%; height: 6px; border-radius: 3px; }
+.day.today { border-color: var(--ball); }
+.day.sel { background: #fff; }
+.day.sel b, .day.sel .tag { color: var(--court); }
+.day.sel small { color: var(--mute); }
+.legend { margin: 0.7rem 0 0; font-size: 13px; color: #c9d5ff; }
+
+
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.6rem; }
+.head h2 { font-size: clamp(30px, 5vw, 42px); }
+.when { color: var(--mute); font-size: 15px; margin: 0; }
+.hint { margin: 0; font-size: 14px; color: var(--mute); }
+
+.ses { background: var(--card); border-radius: 16px; border: 1px solid var(--line); overflow: hidden; }
+.ses > .top { padding: 16px 18px; border-left: 8px solid var(--c); display: grid; gap: 4px; }
+.ses h3 { font-size: 28px; }
+.ses .meta { color: var(--mute); font-size: 14px; }
+.ses .focus { font-size: 15px; }
+.blk { padding: 4px 18px 10px; }
+.info { padding: 0 18px 16px; font-size: 15px; }
+.info ul { margin: 0; padding-left: 1.2em; }
+
+.ex { padding: 6px 0; border-top: 1px solid var(--line); }
+.ex:first-child { border-top: 0; }
+.exbtn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; }
+.exbtn:focus-visible { outline: 3px solid var(--ball); outline-offset: 2px; border-radius: 6px; }
+.exbtn .n { font-weight: 600; }
+.exbtn .d { font: 700 22px 'Barlow Condensed', sans-serif; color: var(--c); }
+
+.pane { background: var(--soft); border-radius: 12px; padding: 12px; margin: 4px 0 8px; display: grid; gap: 8px; }
+.frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.frames.one { grid-template-columns: minmax(0, 1fr); max-width: 320px; }
+.frames figure { margin: 0; background: var(--card); border-radius: 10px; padding: 6px 6px 4px; --c: var(--ball); }
+.frames svg { display: block; width: 100%; height: auto; }
+.frames figcaption { text-align: center; font-size: 13px; color: var(--mute); }
+.steps { margin: 0; padding-left: 1.3em; font-size: 15px; display: grid; gap: 4px; }
+.key { margin: 0; font-size: 15px; }
+
+.buscar { font: inherit; width: 100%; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
+
+.rule { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.rule h3 { font-size: 24px; margin-bottom: 6px; }
+.rule ul { margin: 0; padding-left: 1.2em; font-size: 15px; display: grid; gap: 5px; }
+.err { white-space: pre-wrap; font-size: 13px; color: var(--futsal); }
+
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--card); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.tabs button { all: unset; cursor: pointer; text-align: center; height: var(--tabs-h); font: 600 15px Inter, sans-serif; color: var(--mute); }
+.tabs button[aria-current='page'] { color: var(--court); box-shadow: inset 0 3px 0 var(--ball); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .tabs button[aria-current='page'] { color: #fff; } }
+:root[data-theme='dark'] .tabs button[aria-current='page'] { color: #fff; }
+.tabs button:focus-visible { outline: 3px solid var(--ball); outline-offset: -3px; }
