@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'preact/hooks';
 import { itemRef } from '../lib/analisis';
-import { fechasEntrenadas, notaParaHoy, rodillaPeor, semanaDe, ultimoEntreno, type Datos } from '../lib/estado';
+import { enUso, fechasEntrenadas, filasDe, notaParaHoy, rodillaPeor, semanaDe, ultimoEntreno, type Datos } from '../lib/estado';
 import { DIAS, DIAS_CORTOS, diaDelMes, diaSemana, horaMadrid, lunesDe, sumarDias, type Fecha } from '../lib/fecha';
-import { indice, sesionesDelDia, type Futsal, type Partido, type Programa, type Sesion } from '../lib/programa';
+import { indice, sesionesDelDia, superseries, type Bloque, type Futsal, type Partido, type Programa, type Sesion } from '../lib/programa';
 import { esSesionDePierna, factorCarga } from '../lib/reglas';
 import { guardarCheck, guardarNotaSesion, guardarSemana, idSesion } from '../lib/registro';
 import { leerDosis } from '../lib/dosis';
@@ -170,6 +170,16 @@ function SesionDia(p: {
     esPierna: esSesionDePierna(s.id),
   });
   const sh = datos.sesiones.find((x) => x.id === idSesion(fecha, s.id));
+  const pareja = (b: Bloque, bi: number, ii: number) => {
+    const j = superseries(b, p.ejercicios).get(ii);
+    if (j == null) return undefined;
+    const it = b.items[j];
+    return {
+      indice: j,
+      nombre: p.ejercicios.get(enUso(datos, it).ejercicio)!.nombre,
+      filas: filasDe(datos, it, idSesion(fecha, s.id), itemRef(s.id, bi, j)),
+    };
+  };
   return (
     <article class="ses" style={{ '--c': `var(--${s.color})` }}>
       <div class="top">
@@ -198,6 +208,7 @@ function SesionDia(p: {
             {b.nota && <p class="bn">{b.nota}</p>}
             {b.items.map((it, ii) => (
               <Item
+                pareja={pareja(b, bi, ii)}
                 key={`${bi}-${ii}`}
                 ejercicios={p.ejercicios}
                 datos={datos}

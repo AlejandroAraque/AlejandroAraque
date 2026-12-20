@@ -337,6 +337,37 @@
    12
   ]
  },
+ "referenciaSeriesSemana": {
+  "nota": "No son objetivos de hipertrofia: la carga de pierna la marcan la rodilla y el futsal. Se muestran como referencia, sin aviso por debajo; aviso solo si se pasa del máximo. Se usa el rango de la semana según su escenario.",
+  "conFutsalOPartido": {
+   "pierna": [
+    6,
+    9
+   ],
+   "gluteo": [
+    3,
+    6
+   ],
+   "isquio": [
+    3,
+    6
+   ]
+  },
+  "sinFutsalNiPartido": {
+   "pierna": [
+    12,
+    18
+   ],
+   "gluteo": [
+    6,
+    12
+   ],
+   "isquio": [
+    6,
+    12
+   ]
+  }
+ },
  "tests": [
   {
    "id": "prensa-unipodal",
@@ -470,7 +501,7 @@
       {
        "ejercicio": "hip-thrust-con-barra",
        "dosis": "3 × 5-6",
-       "nota": "RIR 2. Marca: 120 kg",
+       "nota": "RIR 2. Marca: 120 kg. En superserie con las dominadas",
        "alternativas": [
         {
          "ejercicio": "hip-thrust-escalonado",
@@ -500,7 +531,7 @@
       {
        "ejercicio": "sentadilla-a-banco",
        "dosis": "3 × 5",
-       "nota": "Banco a 90°. Semana siguiente: RDL en hexagonal",
+       "nota": "Banco a 90°. En superserie con el press. Semana siguiente: RDL en hexagonal",
        "alternativas": [
         {
          "ejercicio": "sentadilla-en-landmine",
@@ -1201,7 +1232,7 @@
    "corto": "Pierna",
    "color": "pierna",
    "duracion": "~70′",
-   "foco": "Como la de pierna, con la potencia alternando kettlebell swing y saltos, y el extra de isquio. Es la segunda pierna de la semana: si solo puedes 4 sesiones, quita la del lunes.",
+   "foco": "Segunda pierna de la semana: la potencia va con kettlebell swing y saltos en lugar de la hexagonal, y lleva el extra de isquio. Si solo caben 4 sesiones, quita la del lunes.",
    "bloques": [
     {
      "titulo": "Activación · 8′",
@@ -1242,21 +1273,13 @@
      "nota": "2′ de descanso entre rondas. Aterrizaje silencioso, cadera atrás, rodilla alineada con los dedos.",
      "items": [
       {
-       "ejercicio": "3-repes-pesadas-en-hexagonal-3-saltos-verticales",
-       "dosis": "3 rondas",
-       "nota": "Saltos uno a uno, sin rebote, congelando 2″ al caer",
+       "ejercicio": "kettlebell-swing",
+       "dosis": "3 × 8 + 3 saltos",
+       "nota": "Después de cada serie, 3 saltos verticales congelando 2″ al caer",
        "alternativas": [
         {
-         "ejercicio": "isometrico-en-multipower-3-saltos",
+         "ejercicio": "3-repes-pesadas-en-hexagonal-3-saltos-verticales",
          "dosis": "3 rondas"
-        },
-        {
-         "ejercicio": "kettlebell-swing",
-         "dosis": "3 × 8"
-        },
-        {
-         "ejercicio": "balon-medicinal-contra-el-suelo",
-         "dosis": "3 × 5"
         },
         {
          "ejercicio": "salto-horizontal-con-dos-pies",
@@ -1273,7 +1296,7 @@
       {
        "ejercicio": "hip-thrust-con-barra",
        "dosis": "3 × 5-6",
-       "nota": "RIR 2. Marca: 120 kg",
+       "nota": "RIR 2. Marca: 120 kg. En superserie con las dominadas",
        "alternativas": [
         {
          "ejercicio": "hip-thrust-escalonado",
@@ -1303,7 +1326,7 @@
       {
        "ejercicio": "sentadilla-a-banco",
        "dosis": "3 × 5",
-       "nota": "Banco a 90°. Semana siguiente: RDL en hexagonal",
+       "nota": "Banco a 90°. En superserie con el press. Semana siguiente: RDL en hexagonal",
        "alternativas": [
         {
          "ejercicio": "sentadilla-en-landmine",
@@ -1930,7 +1953,8 @@
    ],
    "clave": "Tronco inclinado y paso largo: más glúteo y menos compresión en la rodilla.",
    "grupos": [
-    "pierna"
+    "pierna",
+    "gluteo"
    ]
   },
   {
@@ -1944,7 +1968,8 @@
    ],
    "clave": "En la versión lateral, de lado al cajón, trabaja más el glúteo medio.",
    "grupos": [
-    "pierna"
+    "pierna",
+    "gluteo"
    ]
   },
   {
@@ -1958,7 +1983,8 @@
    ],
    "clave": "La rodilla de delante, alineada con el pie, sin irse hacia dentro.",
    "grupos": [
-    "pierna"
+    "pierna",
+    "gluteo"
    ]
   },
   {
@@ -1972,7 +1998,8 @@
    ],
    "clave": "Empieza sin peso: lo lateral y rotacional, siempre de forma progresiva.",
    "grupos": [
-    "pierna"
+    "pierna",
+    "cadera"
    ]
   },
   {
@@ -2270,7 +2297,7 @@
    ],
    "clave": "El giro sale de la cadera y el pie de atrás pivota.",
    "grupos": [
-    "core"
+    "potencia-cardio"
    ]
   },
   {
@@ -2284,7 +2311,7 @@
    ],
    "clave": "Brazos estirados: el giro es del tronco y la cadera.",
    "grupos": [
-    "core"
+    "potencia-cardio"
    ]
   },
   {
@@ -2536,7 +2563,7 @@
    ],
    "clave": "Los codos no se mueven.",
    "grupos": [
-    "movilidad-activacion"
+    "brazos"
    ]
   },
   {
@@ -2592,7 +2619,7 @@
    ],
    "clave": "Es antirrotación: la polea tira de ti hacia un lado y tú no te dejas.",
    "grupos": [
-    "pecho"
+    "core"
    ]
   },
   {
@@ -2606,7 +2633,7 @@
    ],
    "clave": "Solo si el glúteo izquierdo no molesta.",
    "grupos": [
-    "pecho"
+    "core"
    ]
   },
   {
@@ -2648,7 +2675,7 @@
    ],
    "clave": "Rápido al bajar y lento al volver.",
    "grupos": [
-    "core"
+    "potencia-cardio"
    ]
   },
   {
@@ -2830,7 +2857,8 @@
    ],
    "clave": "Trabaja lumbar y glúteo: nada de hiperextender.",
    "grupos": [
-    "core"
+    "core",
+    "gluteo"
    ]
   },
   {
@@ -2858,7 +2886,8 @@
    ],
    "clave": "La espalda recta todo el rato.",
    "grupos": [
-    "pierna"
+    "isquio",
+    "gluteo"
    ]
   },
   {
@@ -2886,7 +2915,7 @@
    ],
    "clave": "Aterrizaje silencioso; si la calidad baja, para.",
    "grupos": [
-    "hombro"
+    "potencia-cardio"
    ]
   },
   {
@@ -2900,7 +2929,7 @@
    ],
    "clave": "Mismos contactos que la versión completa.",
    "grupos": [
-    "hombro"
+    "potencia-cardio"
    ]
   },
   {

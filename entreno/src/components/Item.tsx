@@ -7,7 +7,7 @@ import { DIAS, diaDelMes, diaSemana, type Fecha } from '../lib/fecha';
 import type { Ejercicio, Item as ItemPlan } from '../lib/programa';
 import { aplicarFactor, cargaPorDefecto, pesoPropuesto, semaforo, tocaSubir, type Ajuste, type Carga } from '../lib/reglas';
 import { borrarSerie, elegir, fechaDeSesion, guardarNotaEjercicio, guardarSerie, idSesion, type CamposSerie } from '../lib/registro';
-import { iniciarDescanso } from '../lib/temporizador';
+import { avisarSiguiente, iniciarDescanso, irA } from '../lib/temporizador';
 import { ComoSeHace } from './ComoSeHace';
 
 export const fmtKg = (n: number | null | undefined) => (n == null ? '' : String(Math.round(n * 100) / 100).replace('.', ','));
@@ -33,10 +33,14 @@ interface Props {
   indice: number;
   item: ItemPlan;
   ajuste: Ajuste;
+  /** Superserie: índice del otro ítem del bloque, su nombre y sus filas. */
+  pareja?: { indice: number; nombre: string; filas: number };
 }
 
+export const idFila = (ref: string, orden: number) => `serie-${ref.replace(/\//g, '-')}-${orden}`;
+
 /** Un ejercicio de la sesión con su registro por series. */
-export function Item({ ejercicios, datos, fecha, sesionId, bloque, indice, item, ajuste }: Props) {
+export function Item({ ejercicios, datos, fecha, sesionId, bloque, indice, item, ajuste, pareja }: Props) {
   const [abierto, setAbierto] = useState<null | 'como' | 'alt' | 'nota'>(null);
   const elegido = datos.elecciones.get(item.ejercicio);
   const alt = item.alternativas.find((a) => a.ejercicio === elegido);
@@ -97,6 +101,15 @@ export function Item({ ejercicios, datos, fecha, sesionId, bloque, indice, item,
 
   const opciones = [{ ejercicio: item.ejercicio, dosis: item.dosis }, ...item.alternativas];
 
+  // Superserie: serie de A, serie de B y entonces descanso.
+  const parRef = pareja ? itemRef(sesionId, bloque, pareja.indice) : null;
+  const alMarcar = (orden: number) => {
+    if (!pareja || !parRef) return iniciarDescanso(datos.ajustes.descanso);
+    const hechaPareja = datos.series.some((s) => s.sesionHechaId === shId && s.itemRef === parRef && s.orden === orden && s.hecha);
+    if (hechaPareja || orden >= pareja.filas) return iniciarDescanso(datos.ajustes.descanso);
+    avisarSiguiente({ texto: `Ahora: ${pareja.nombre} · serie ${orden + 1}`, destino: idFila(parRef, orden), descanso: datos.ajustes.descanso });
+  };
+
   return (
     <div class={`ex${hecho ? ' done' : ''}`}>
       <div class="ex-cab">
@@ -107,6 +120,11 @@ export function Item({ ejercicios, datos, fecha, sesionId, bloque, indice, item,
         <div class="d">{dosis}</div>
       </div>
       {alt ? <div class="no sw">En lugar de: {ejercicios.get(item.ejercicio)!.nombre}</div> : item.nota && <div class="no">{item.nota}</div>}
+      {pareja && parRef && (
+        <button type="button" class="superserie" onClick={() => irA(idFila(parRef, Math.min(hechas, pareja.filas - 1)))}>
+          ⇄ Superserie con {pareja.nombre}
+        </button>
+      )}
 
       <div class="pistas">
         {ultima && (
@@ -144,8 +162,9 @@ export function Item({ ejercicios, datos, fecha, sesionId, bloque, indice, item,
             guardada={f.guardada}
             valores={f.valores}
             nombre={ej.nombre}
+            id={idFila(ref, f.orden)}
             onGuardar={(c, ts) => guardar(f.orden, c, ts)}
-            onHecha={() => iniciarDescanso(datos.ajustes.descanso)}
+            onHecha={() => alMarcar(f.orden)}
           />
         ))}
       </div>
@@ -245,6 +264,7 @@ interface FilaProps {
   guardada: Serie | undefined;
   valores: CamposSerie;
   nombre: string;
+  id: string;
   onGuardar: (c: CamposSerie, ts: number) => void;
   onHecha: () => void;
 }
@@ -252,7 +272,7 @@ interface FilaProps {
 type Campo = 'kg' | 'valor' | 'rir' | 'dolor';
 
 /** Una serie: check + kg + reps/seg/m + RIR + dolor. Lo escrito se guarda al salir del campo. */
-function FilaSerie({ orden, medida, objetivo, guardada, valores, nombre, onGuardar, onHecha }: FilaProps) {
+function FilaSerie({ orden, medida, objetivo, guardada, valores, nombre, id, onGuardar, onHecha }: FilaProps) {
   const [edit, setEditState] = useState<Partial<Record<Campo, string>>>({});
   const editRef = useRef(edit);
   const setEdit = (e: Partial<Record<Campo, string>>) => {
@@ -310,7 +330,7 @@ function FilaSerie({ orden, medida, objetivo, guardada, valores, nombre, onGuard
     />
   );
   return (
-    <div class={`serie${hecha ? ' hecha' : ''}${guardada ? '' : ' borrador'}`}>
+    <div id={id} class={`serie${hecha ? ' hecha' : ''}${guardada ? '' : ' borrador'}`}>
       <button
         type="button"
         class={`chk${hecha ? ' on' : ''}`}

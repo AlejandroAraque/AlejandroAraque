@@ -5,7 +5,8 @@ import { useEffect, useState } from 'preact/hooks';
 import type { SerieRegistro } from './analisis';
 import { db, type CheckRodilla, type Eleccion, type NotaEjercicio, type Semana, type Serie, type SesionHecha, type Test } from './db';
 import type { Fecha } from './fecha';
-import type { Futsal, Partido } from './programa';
+import type { Futsal, Item, Partido } from './programa';
+import { leerDosis } from './dosis';
 import { esSesionDePierna, rodillaPeorPendiente } from './reglas';
 import { SEMANA_POR_DEFECTO } from './semanas';
 import { fechaDeSesion, leerAjustes, type Ajustes } from './registro';
@@ -109,3 +110,17 @@ export function semanaDe(d: Datos, lunes: Fecha): { partido: Partido; futsal: Fu
     : { ...SEMANA_POR_DEFECTO, propia: false, heredada: false };
 }
 
+
+/** Ejercicio y dosis en uso de un ítem (la alternativa elegida si la hay). */
+export function enUso(d: Datos, item: Item): { ejercicio: string; dosis: string } {
+  const elegido = d.elecciones.get(item.ejercicio);
+  const alt = item.alternativas.find((a) => a.ejercicio === elegido);
+  return alt ? { ejercicio: alt.ejercicio, dosis: alt.dosis ?? item.dosis } : { ejercicio: item.ejercicio, dosis: item.dosis };
+}
+
+/** Filas de series de un ítem en una sesión: las previstas o más si se han añadido. */
+export function filasDe(d: Datos, item: Item, shId: string, ref: string): number {
+  const plan = leerDosis(enUso(d, item).dosis).series ?? 1;
+  const ss = d.series.filter((x) => x.sesionHechaId === shId && x.itemRef === ref);
+  return Math.max(plan, ...ss.map((x) => x.orden + 1));
+}

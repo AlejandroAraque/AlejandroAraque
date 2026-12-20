@@ -30,8 +30,41 @@ function fijar(e: Estado | null) {
   oyentes.forEach((f) => f());
 }
 
-export const iniciarDescanso = (segundos: number) => fijar({ fin: Date.now() + segundos * 1000, total: segundos, avisado: false });
+/** Superserie: qué toca ahora (sin descanso entre A y B). */
+export interface Siguiente {
+  texto: string;
+  /** id del elemento al que ir. */
+  destino: string;
+  descanso: number;
+}
+let siguiente: Siguiente | null = null;
+
+export const iniciarDescanso = (segundos: number) => {
+  siguiente = null;
+  fijar({ fin: Date.now() + segundos * 1000, total: segundos, avisado: false });
+};
 export const pararDescanso = () => fijar(null);
+export const irA = (id: string) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('destello');
+  void (el as HTMLElement).offsetWidth;
+  el.classList.add('destello');
+};
+export const avisarSiguiente = (s: Siguiente) => {
+  siguiente = s;
+  fijar(null);
+  setTimeout(() => irA(s.destino), 50);
+};
+export const quitarSiguiente = () => {
+  siguiente = null;
+  oyentes.forEach((f) => f());
+};
+export const useSiguiente = () => {
+  useDescanso();
+  return siguiente;
+};
 export const sumarDescanso = (s: number) => {
   if (!estado) return;
   const fin = Math.max(Date.now(), estado.fin + s * 1000);

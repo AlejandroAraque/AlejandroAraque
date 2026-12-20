@@ -1,10 +1,25 @@
-import { pararDescanso, sumarDescanso, useDescanso } from '../lib/temporizador';
+import { iniciarDescanso, irA, pararDescanso, quitarSiguiente, sumarDescanso, useDescanso, useSiguiente } from '../lib/temporizador';
 
 export const mmss = (s: number) => `${Math.floor(Math.abs(s) / 60)}:${String(Math.abs(s) % 60).padStart(2, '0')}`;
 
 /** Barra fija sobre las pestañas mientras corre el descanso. */
 export function Descanso() {
   const d = useDescanso();
+  const sig = useSiguiente();
+  if (!d && sig)
+    return (
+      <div class="descanso super" role="status" aria-live="polite">
+        <button type="button" class="descanso-t enlace" onClick={() => irA(sig.destino)}>
+          ⇄ {sig.texto}
+        </button>
+        <button type="button" onClick={() => iniciarDescanso(sig.descanso)}>
+          Descansar
+        </button>
+        <button type="button" aria-label="Cerrar" onClick={quitarSiguiente}>
+          ×
+        </button>
+      </div>
+    );
   if (!d) return null;
   const acabado = d.restante <= 0;
   const frac = acabado ? 1 : 1 - d.restante / d.total;

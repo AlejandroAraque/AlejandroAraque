@@ -69,24 +69,22 @@ describe('historial y dolor', () => {
   });
 });
 
-describe('referencia de volumen según el escenario', () => {
-  const conRef = (ref: Record<string, unknown>) => ({ ...programa, referenciaSeriesSemana: ref }) as Programa;
-  const ref = conRef({
-    conFutsalOPartido: { pierna: [6, 9], gluteo: [3, 6], isquio: [3, 6] },
-    sinFutsalNiPartido: { pierna: [12, 18], gluteo: [6, 12], isquio: [6, 12] },
-  });
-  it('elige la tabla según partido y futsal', () => {
-    expect(referenciaDe(ref, 'no', 'ninguno').pierna).toEqual([12, 18]);
-    expect(referenciaDe(ref, 'no', 'martes').pierna).toEqual([6, 9]);
-    expect(referenciaDe(ref, 'sab', 'ninguno').pierna).toEqual([6, 9]);
-    expect(referenciaDe(programa, 'no', 'ninguno')).toEqual({}); // sin referencia en el plan
-  });
-  it('acepta también un mapa directo de rangos', () => {
-    expect(referenciaDe(conRef({ pierna: [6, 9] }), 'no', 'ninguno')).toEqual({ pierna: [6, 9] });
+describe('9. referencia de volumen según el escenario (pierna, glúteo, isquio)', () => {
+  it('sinFutsalNiPartido solo con partido «no» y futsal «ninguno»; el resto, conFutsalOPartido', () => {
+    expect(referenciaDe(programa, 'no', 'ninguno')).toEqual({ pierna: [12, 18], gluteo: [6, 12], isquio: [6, 12] });
+    for (const partido of ['sab', 'dom', 'no'])
+      for (const futsal of ['ambos', 'martes', 'jueves', 'ninguno']) {
+        if (partido === 'no' && futsal === 'ninguno') continue;
+        expect(referenciaDe(programa, partido, futsal), `${partido}/${futsal}`).toEqual({ pierna: [6, 9], gluteo: [3, 6], isquio: [3, 6] });
+      }
   });
   it('sin aviso por debajo, aviso solo por encima del máximo', () => {
     expect(estadoReferencia(0, [6, 9])).toBe('referencia');
     expect(estadoReferencia(9, [6, 9])).toBe('referencia');
     expect(estadoReferencia(10, [6, 9])).toBe('alto');
+  });
+  it('el volumen de la búlgara cuenta para pierna y glúteo', () => {
+    const r = ref('pierna', 'Unilateral', 'bulgara-con-torso-inclinado');
+    expect(volumenPorGrupo(programa, [serie(r, 'bulgara-con-torso-inclinado')])).toEqual({ pierna: 1, gluteo: 1 });
   });
 });

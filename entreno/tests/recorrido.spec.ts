@@ -36,8 +36,15 @@ test('registra una sesión de pierna con semáforo, descanso, notas y progreso',
   await hip.getByLabel('Reps, serie 1, Hip thrust con barra').fill('6');
   await hip.getByLabel('RIR, serie 1, Hip thrust con barra').fill('2');
   await hip.getByLabel('Serie 1 hecha').click();
-  await expect(page.getByRole('timer')).toContainText('Descanso');
   await expect(hip.getByLabel('Serie 1 hecha')).toHaveAttribute('aria-pressed', 'true');
+  // Superserie con las dominadas: no hay descanso hasta hacer la serie de la pareja
+  await expect(page.getByRole('status').filter({ hasText: 'Ahora: Dominadas · serie 1' })).toBeVisible();
+  await expect(page.getByRole('timer')).toHaveCount(0);
+  const dom = grupo(page, 'Dominadas');
+  await dom.getByLabel('Reps, serie 1, Dominadas').fill('6');
+  await dom.getByLabel('Serie 1 hecha').click();
+  await expect(page.getByRole('timer')).toContainText('Descanso');
+  await page.getByRole('button', { name: 'Saltar' }).click();
   for (const n of [2, 3]) {
     await hip.getByLabel(`Kilos, serie ${n}, Hip thrust con barra`).fill('100');
     await hip.getByLabel(`Reps, serie ${n}, Hip thrust con barra`).fill('6');
@@ -77,6 +84,8 @@ test('registra una sesión de pierna con semáforo, descanso, notas y progreso',
   await page.getByRole('button', { name: 'Progreso' }).click();
   await expect(page.getByRole('heading', { name: 'Recomendaciones' })).toBeVisible();
   await expect(page.locator('.rec').filter({ hasText: 'Búlgara con torso inclinado: dolor 4/10' })).toBeVisible();
-  await expect(page.locator('.vol-fila').filter({ hasText: 'Glúteo' })).toContainText('3');
+  // 3 series de hip thrust + 1 de búlgara (pierna y glúteo); semana sin futsal ni partido → referencia 6-12
+  await expect(page.locator('.vol-fila').filter({ hasText: 'Glúteo' })).toContainText('4/6-12');
+  await expect(page.locator('.vol-fila').filter({ hasText: 'Pierna' })).toContainText('1/12-18');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

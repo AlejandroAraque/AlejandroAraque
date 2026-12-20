@@ -67,7 +67,7 @@ La app **no da consejo médico**: aplica las reglas que él ya tiene y las muest
 
 **Progreso**
 - Historial por ejercicio: lista de sesiones y gráfico de la mejor serie (e1RM con Epley, kg × (1 + reps/30)) y de la carga máxima.
-- Volumen semanal: series efectivas por grupo muscular frente a `objetivosSeriesSemana` (barra con el rango objetivo marcado). Una serie cuenta para todos los grupos de `ejercicios[].grupos`. No cuentan los bloques cuyo título empieza por «Activación» o «Cierre».
+- Volumen semanal: series efectivas por grupo muscular frente a `objetivosSeriesSemana` (barra con el rango objetivo marcado). Una serie cuenta para todos los grupos de `ejercicios[].grupos`. No cuentan los bloques cuyo título empieza por «Activación» o «Cierre». Pierna, glúteo e isquio no tienen objetivo: se muestran contra `referenciaSeriesSemana` (el rango según el escenario de esa semana), sin aviso por debajo y con aviso solo si se pasa del máximo.
 - Dolor medio por semana (línea simple).
 - Tests (`tests`): registrar prensa a una pierna (reps izquierda y derecha) y hop tests (distancias o tiempo por pierna); muestra el índice de simetría (pierna operada / sana × 100) con el umbral del 90 % y recuerda cuándo toca el siguiente.
 
@@ -130,6 +130,7 @@ Las fechas se guardan como `YYYY-MM-DD` en hora local de Madrid. No uses `toISOS
 6. Volumen semanal por grupo, excluyendo activación y cierre.
 7. Índice de simetría de los tests.
 8. Exportar → importar devuelve exactamente los mismos datos.
+9. Referencia de volumen: elegir el rango de `referenciaSeriesSemana` según el escenario (`sinFutsalNiPartido` solo con partido = `no` y futsal = `ninguno`; el resto, `conFutsalOPartido`) y avisar solo por encima del máximo.
 
 ## 7. Criterios de aceptación
 

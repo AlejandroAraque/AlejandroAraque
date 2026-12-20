@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bloquesVisibles, indice, validarPrograma, type Programa } from './programa';
+import { bloquesVisibles, indice, superseries, validarPrograma, type Programa } from './programa';
 import { D } from './figuras.js';
 
 const programa: Programa = JSON.parse(readFileSync(new URL('../../public/programa.json', import.meta.url), 'utf8'));
@@ -34,5 +34,26 @@ describe('contenido del plan', () => {
       expect(e.clave, e.id).not.toBe('');
       expect(e.grupos.length, e.id).toBeGreaterThan(0);
     });
+  });
+});
+
+describe('superseries', () => {
+  const { ejercicio, sesion } = indice(programa);
+  const bloque = (sid: string, titulo: string) => sesion.get(sid)!.bloques!.find((b) => b.titulo === titulo)!;
+  it('Fuerza de pierna: hip thrust con dominadas y sentadilla con press', () => {
+    for (const sid of ['pierna', 'piernaPot'])
+      expect([...superseries(bloque(sid, 'Fuerza'), ejercicio)].sort()).toEqual([[0, 1], [1, 0], [2, 3], [3, 2]]);
+  });
+  it('Superior A: laterales en polea con el tríceps aunque no estén seguidos', () => {
+    const b = bloque('supA', 'Hipertrofia');
+    const s = superseries(b, ejercicio);
+    const lat = b.items.findIndex((i) => i.ejercicio === 'elevaciones-laterales-en-polea');
+    const tri = b.items.findIndex((i) => i.ejercicio === 'extension-de-triceps-por-encima-de-la-cabeza-en-polea');
+    expect(s.get(lat)).toBe(tri);
+    expect(s.get(tri)).toBe(lat);
+    expect(s.size).toBe(2);
+  });
+  it('sin notas de superserie, sin parejas', () => {
+    expect(superseries(bloque('supB', 'Hipertrofia'), ejercicio).size).toBe(0);
   });
 });

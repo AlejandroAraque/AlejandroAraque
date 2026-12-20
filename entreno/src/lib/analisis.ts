@@ -39,25 +39,15 @@ export function volumenPorGrupo(p: Programa, series: SerieRegistro[]): Record<st
 }
 
 export type Rango = [number, number];
-const esRango = (x: unknown): x is Rango => Array.isArray(x) && x.length === 2 && x.every((n) => typeof n === 'number');
-const esMapaRangos = (x: unknown): x is Record<string, Rango> =>
-  !!x && typeof x === 'object' && !Array.isArray(x) && Object.values(x).length > 0 && Object.values(x).every(esRango);
 
-/** Semana sin futsal ni partido: dos días de pierna. */
+/** Semana sin futsal ni partido (partido = «no» y futsal = «ninguno»): dos días de pierna. */
 export const semanaLibre = (partido: string, futsal: string) => partido === 'no' && futsal === 'ninguno';
 
-/**
- * Rangos de referencia de esa semana. Acepta un mapa directo de rangos o un
- * mapa por escenario, donde la clave que contiene «sin» es la de la semana sin
- * futsal ni partido y la otra, la de semanas con futsal o partido.
- */
+/** Rangos de referencia de esa semana según su escenario. */
 export function referenciaDe(p: Programa, partido: string, futsal: string): Record<string, Rango> {
   const r = p.referenciaSeriesSemana;
   if (!r) return {};
-  if (esMapaRangos(r)) return r;
-  const entradas = Object.entries(r).filter(([, v]) => esMapaRangos(v)) as [string, Record<string, Rango>][];
-  const libre = semanaLibre(partido, futsal);
-  return entradas.find(([k]) => /sin/i.test(k) === libre)?.[1] ?? {};
+  return (semanaLibre(partido, futsal) ? r.sinFutsalNiPartido : r.conFutsalOPartido) ?? {};
 }
 
 export type EstadoVolumen = 'bajo' | 'ok' | 'alto' | 'sin-objetivo' | 'referencia';

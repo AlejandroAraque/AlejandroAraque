@@ -67,11 +67,14 @@ export interface Programa {
   /** Series efectivas por semana: [mínimo, máximo] por grupo muscular. */
   objetivosSeriesSemana: Record<string, [number, number]>;
   /**
-   * Referencia (no objetivo) para grupos sin objetivo, según el escenario de la
-   * semana: una entrada para semanas con futsal o partido y otra («sin…») para
-   * semanas sin futsal ni partido. Opcional.
+   * Referencia (no objetivo) para pierna, glúteo e isquio según el escenario de
+   * la semana. Sin aviso por debajo; aviso solo si se pasa del máximo.
    */
-  referenciaSeriesSemana?: Record<string, unknown>;
+  referenciaSeriesSemana?: {
+    nota?: string;
+    conFutsalOPartido: Record<string, [number, number]>;
+    sinFutsalNiPartido: Record<string, [number, number]>;
+  };
   tests: TestDef[];
 }
 
@@ -120,4 +123,24 @@ export function indice(p: Programa) {
     ejercicio: new Map(p.ejercicios.map((e) => [e.id, e])),
     sesion: new Map(p.sesiones.map((s) => [s.id, s])),
   };
+}
+
+const normal = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/**
+ * Parejas de superserie de un bloque, a partir de notas como «En superserie con
+ * las dominadas»: la pareja es el otro ítem del bloque cuyo ejercicio original
+ * contiene esa palabra. Devuelve índice → índice de la pareja, en los dos sentidos.
+ */
+export function superseries(b: Bloque, ejercicios: Map<string, Ejercicio>): Map<number, number> {
+  const out = new Map<number, number>();
+  b.items.forEach((it, i) => {
+    const m = normal(it.nota ?? '').match(/superserie con (?:el |la |los |las )?([a-z0-9]+)/);
+    if (!m) return;
+    const j = b.items.findIndex((x, k) => k !== i && normal(ejercicios.get(x.ejercicio)?.nombre ?? '').includes(m[1]));
+    if (j < 0) return;
+    out.set(i, j);
+    if (!out.has(j)) out.set(j, i);
+  });
+  return out;
 }
