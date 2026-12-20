@@ -7,6 +7,7 @@ import { DIAS, diaDelMes, diaSemana, type Fecha } from '../lib/fecha';
 import type { Ejercicio, Item as ItemPlan } from '../lib/programa';
 import { aplicarFactor, cargaPorDefecto, pesoPropuesto, semaforo, tocaSubir, type Ajuste, type Carga } from '../lib/reglas';
 import { borrarSerie, elegir, fechaDeSesion, guardarNotaEjercicio, guardarSerie, idSesion, type CamposSerie } from '../lib/registro';
+import { usePendiente } from '../lib/pendientes';
 import { avisarSiguiente, iniciarDescanso, irA } from '../lib/temporizador';
 import { ComoSeHace } from './ComoSeHace';
 
@@ -34,7 +35,7 @@ interface Props {
   item: ItemPlan;
   ajuste: Ajuste;
   /** Superserie: índice del otro ítem del bloque, su nombre y sus filas. */
-  pareja?: { indice: number; nombre: string; filas: number };
+  pareja?: { indice: number; nombre: string; filas: number; ref: string };
 }
 
 export const idFila = (ref: string, orden: number) => `serie-${ref.replace(/\//g, '-')}-${orden}`;
@@ -47,7 +48,7 @@ export function Item({ ejercicios, datos, fecha, sesionId, bloque, indice, item,
   const ej = ejercicios.get(alt?.ejercicio ?? item.ejercicio)!;
   const dosis = alt ? (alt.dosis ?? item.dosis) : item.dosis;
   const d = leerDosis(dosis);
-  const ref = itemRef(sesionId, bloque, indice);
+  const ref = itemRef(sesionId, bloque, indice, item);
   const shId = idSesion(fecha, sesionId);
 
   const guardadas = datos.series.filter((s) => s.sesionHechaId === shId && s.itemRef === ref);
@@ -102,7 +103,7 @@ export function Item({ ejercicios, datos, fecha, sesionId, bloque, indice, item,
   const opciones = [{ ejercicio: item.ejercicio, dosis: item.dosis }, ...item.alternativas];
 
   // Superserie: serie de A, serie de B y entonces descanso.
-  const parRef = pareja ? itemRef(sesionId, bloque, pareja.indice) : null;
+  const parRef = pareja?.ref ?? null;
   const alMarcar = (orden: number) => {
     if (!pareja || !parRef) return iniciarDescanso(datos.ajustes.descanso);
     const hechaPareja = datos.series.some((s) => s.sesionHechaId === shId && s.itemRef === parRef && s.orden === orden && s.hecha);
@@ -299,6 +300,7 @@ function FilaSerie({ orden, medida, objetivo, guardada, valores, nombre, id, onG
   const hecha = !!guardada?.hecha;
   const guardar = (h: boolean) => {
     clearTimeout(espera.current);
+    espera.current = undefined;
     const ts = Date.now();
     propio.current = ts;
     onGuardar(
@@ -313,6 +315,9 @@ function FilaSerie({ orden, medida, objetivo, guardada, valores, nombre, id, onG
       ts,
     );
   };
+  usePendiente(() => {
+    if (espera.current !== undefined) guardar(hecha);
+  });
   const input = (c: Campo, etiqueta: string, ph: string, modo: 'decimal' | 'numeric') => (
     <input
       type="text"
@@ -364,6 +369,9 @@ export function TextoGuardado({ etiqueta, valor, onGuardar, filas = 2 }: { etiqu
     sucio.current = false;
     if (x !== valor) onGuardar(x);
   };
+  usePendiente(() => {
+    if (sucio.current) guardar(t);
+  });
   return (
     <label class="campo">
       <span>{etiqueta}</span>

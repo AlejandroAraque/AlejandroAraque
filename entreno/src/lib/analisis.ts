@@ -1,6 +1,6 @@
 // Estadísticas: volumen por grupo, dolor medio, e1RM, simetría de los tests.
 import { lunesDe, sumarDias, type Fecha } from './fecha';
-import type { Programa } from './programa';
+import { buscarRef, refItem, type Programa } from './programa';
 
 export interface SerieRegistro {
   fecha: Fecha;
@@ -15,13 +15,10 @@ export interface SerieRegistro {
   metros?: number | null;
 }
 
-/** itemRef = «sesionId/índiceBloque/índiceÍtem» (índices sobre sesion.bloques). */
-export const itemRef = (sesionId: string, bloque: number, item: number) => `${sesionId}/${bloque}/${item}`;
+/** Referencia del ítem para el registro: su uid estable o «sesión/bloque/índice». */
+export const itemRef = refItem;
 
-export function bloqueDe(p: Programa, ref: string) {
-  const [sid, bi] = ref.split('/');
-  return p.sesiones.find((s) => s.id === sid)?.bloques?.[Number(bi)];
-}
+export const bloqueDe = (p: Programa, ref: string) => buscarRef(p, ref)?.bloque;
 
 const NO_CUENTA = /^(Activación|Cierre)/;
 

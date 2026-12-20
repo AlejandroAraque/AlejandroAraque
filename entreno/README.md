@@ -52,6 +52,22 @@ El service worker solo funciona con HTTPS (o en `localhost`). Para usarla en el 
 
 **Azure Static Web Apps** u otro hosting estático: sube `dist/`. `public/staticwebapp.config.json` ya trae el fallback a `index.html` y las cabeceras de caché.
 
+### Despliegue automático (GitHub Actions → Azure)
+
+`.github/workflows/entreno.yml` (en la raíz del repositorio) hace dos cosas:
+
+- En cada push o pull request que toca `entreno/`, comprueba los tipos y pasa los tests unitarios y los de Playwright.
+- En `main`, si todo pasa, publica `dist/` en Azure Static Web Apps.
+
+Para activarlo:
+
+1. En Azure, crea un recurso **Static Web App** (plan Free) con origen «Other».
+2. Copia su *deployment token* (Overview → Manage deployment token).
+3. En GitHub: Settings → Secrets and variables → Actions → nuevo secreto `AZURE_STATIC_WEB_APPS_API_TOKEN` con ese token.
+4. En GitHub: Settings → Environments → crea `produccion` (puedes exigir aprobación manual antes de cada despliegue).
+
+Azure da HTTPS en `https://<nombre>.azurestaticapps.net`; se puede añadir un dominio propio.
+
 ## Instalar en el móvil
 
 - iPhone (Safari): Compartir → «Añadir a pantalla de inicio».
@@ -59,9 +75,31 @@ El service worker solo funciona con HTTPS (o en `localhost`). Para usarla en el 
 
 Tras la primera visita abre sin red.
 
+## Actualizaciones
+
+No hace falta reinstalar la app: se actualiza sola desde la URL donde está desplegada.
+
+- **Cuándo busca versión nueva.** Al abrirla, al volver a ella (como mucho una vez por minuto) y cada hora si sigue abierta. Necesita conexión. Descarga la versión nueva en segundo plano.
+- **Cómo se aplica.** Arriba aparece «Hay una versión nueva de la app» con **Actualizar** y **Luego**. Al pulsar Actualizar, guarda lo que estabas escribiendo y recarga. Si eliges Luego, se aplica sola la próxima vez que abras la app desde cero.
+- **Qué no se toca.** Nunca recarga sola a mitad de una serie, y los datos (IndexedDB) no se borran.
+- **Qué versión tienes.** Aparece en Datos › Registro: fecha y hora de compilación y commit.
+- **Cambios en el plan.** Un cambio solo en `programa.json` llega al recargar la app. Si tu plan no está editado, se aplica solo. Si lo está, se mantiene y Datos avisa de que hay versión nueva.
+- **Cuándo hay que reinstalar.** Solo si cambia la URL (otro dominio): los datos son de cada dominio, así que antes exporta una copia y luego impórtala en la nueva.
+
 ## Datos y copia de seguridad
 
-Todo se guarda en el propio dispositivo (IndexedDB) y la app pide almacenamiento persistente para que el navegador no lo borre. La copia de seguridad (exportar e importar un JSON con todo) llega en la fase 5, en la pestaña Datos. Hasta entonces, borrar los datos del sitio en el navegador borra el registro.
+Todo se guarda en el propio dispositivo (IndexedDB) y la app pide almacenamiento persistente para que el navegador no lo borre. Borrar los datos del sitio en el navegador borra el registro, así que conviene exportar copias:
+
+- **Exportar copia** (pestaña Datos) descarga `entreno-AAAA-MM-DD.json` con todas las tablas, plan incluido. En el móvil abre la hoja de compartir para guardarlo en Archivos, Drive o el correo.
+- **Importar copia…** valida el archivo y, antes de sustituir nada, muestra un aviso con la fecha de la copia y cuántas sesiones, series y tests trae. Sustituye todo lo del dispositivo en una sola transacción.
+
+## Editar el plan
+
+En Datos › Editar plan se elige una sesión y, por ejercicio, se puede cambiar la dosis y la nota, subirlo o bajarlo, quitarlo o añadir otro del catálogo. Los cambios se guardan al momento y se ven en Hoy.
+
+- Cada ítem tiene un `uid` estable, así que reordenar o quitar no mueve ni pierde lo ya registrado.
+- Con el plan editado, un `programa.json` nuevo no lo pisa: la app avisa de que hay versión nueva.
+- **Restaurar plan original** vuelve a `programa.json` sin tocar el registro.
 
 ## Estructura
 

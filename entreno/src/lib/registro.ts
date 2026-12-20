@@ -92,6 +92,8 @@ export interface Ajustes {
   descanso: number;
   escalones: Record<string, Partial<Carga>>;
   tema: 'auto' | 'light' | 'dark';
+  /** Cuándo se exportó la última copia (ISO). */
+  ultimaCopia?: string;
 }
 export const AJUSTES_POR_DEFECTO: Ajustes = { descanso: 90, escalones: {}, tema: 'auto' };
 

@@ -21,7 +21,7 @@ export function progresoDia(p: Programa, d: Datos, fecha: Fecha) {
       if (b.soloSiSinPartido && sem.partido !== 'no') return;
       b.items.forEach((it, ii) => {
         total++;
-        const ref = itemRef(sid, bi, ii);
+        const ref = itemRef(sid, bi, ii, it);
         const elegido = d.elecciones.get(it.ejercicio);
         const alt = it.alternativas.find((a) => a.ejercicio === elegido);
         const plan = leerDosis(alt ? (alt.dosis ?? it.dosis) : it.dosis).series ?? 1;
@@ -177,7 +177,8 @@ function SesionDia(p: {
     return {
       indice: j,
       nombre: p.ejercicios.get(enUso(datos, it).ejercicio)!.nombre,
-      filas: filasDe(datos, it, idSesion(fecha, s.id), itemRef(s.id, bi, j)),
+      filas: filasDe(datos, it, idSesion(fecha, s.id), itemRef(s.id, bi, j, it)),
+      ref: itemRef(s.id, bi, j, it),
     };
   };
   return (

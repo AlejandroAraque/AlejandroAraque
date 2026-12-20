@@ -18,6 +18,12 @@ export interface Alternativa {
 }
 
 export interface Item {
+  /**
+   * Referencia estable del ítem para el registro (series.itemRef). En el plan
+   * original es «sesión/bloque/índice»; el editor la conserva al reordenar y da
+   * una nueva a los ítems añadidos.
+   */
+  uid?: string;
   ejercicio: string;
   dosis: string;
   nota: string | null;
@@ -143,4 +149,35 @@ export function superseries(b: Bloque, ejercicios: Map<string, Ejercicio>): Map<
     if (!out.has(j)) out.set(j, i);
   });
   return out;
+}
+
+/** Referencia de un ítem para el registro: su uid o, si no tiene, su posición. */
+export const refItem = (sesionId: string, bloque: number, indice: number, it?: Item) => it?.uid ?? `${sesionId}/${bloque}/${indice}`;
+
+/** Copia del plan con uid en todos los ítems (los que no lo tienen reciben su posición). */
+export function asignarUids(p: Programa): Programa {
+  const c: Programa = structuredClone(p);
+  for (const s of c.sesiones)
+    s.bloques?.forEach((b, bi) =>
+      b.items.forEach((it, ii) => {
+        it.uid ??= `${s.id}/${bi}/${ii}`;
+      }),
+    );
+  return c;
+}
+
+export const faltanUids = (p: Programa) => p.sesiones.some((s) => s.bloques?.some((b) => b.items.some((i) => !i.uid)));
+
+/**
+ * Ítem al que apunta una referencia del registro. Si ya no está en el plan
+ * (se quitó con el editor), devuelve al menos el bloque de su posición original.
+ */
+export function buscarRef(p: Programa, ref: string): { sesion: Sesion; bloque: Bloque; item?: Item } | null {
+  for (const s of p.sesiones)
+    for (const [bi, b] of (s.bloques ?? []).entries())
+      for (const [ii, it] of b.items.entries()) if (refItem(s.id, bi, ii, it) === ref) return { sesion: s, bloque: b, item: it };
+  const [sid, bi] = ref.split('/');
+  const s = p.sesiones.find((x) => x.id === sid);
+  const b = s?.bloques?.[Number(bi)];
+  return s && b ? { sesion: s, bloque: b } : null;
 }

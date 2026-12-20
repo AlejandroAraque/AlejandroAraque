@@ -289,3 +289,22 @@ body { padding-bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom, 0px) + 7
 @keyframes destello { from { background: color-mix(in srgb, var(--ball) 35%, transparent); } to { background: transparent; } }
 .serie.destello { animation: destello 1.4s ease-out; border-radius: 12px; }
 .superserie { text-align: left; }
+
+/* Fase 5: datos y editor del plan */
+.tarjeta .tools .primario { padding: 0 18px; }
+.archivo { display: inline-flex; align-items: center; position: relative; overflow: hidden; }
+.archivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.archivo:focus-within { outline: 2px solid var(--court); outline-offset: 2px; }
+.mini.peligro { color: var(--rojoT); border-color: currentColor; justify-self: start; }
+.ed-bloque { display: grid; gap: 6px; }
+.ed-bloque h4 { margin: 10px 0 0; font: 700 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: var(--ink); }
+.ed-item { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; display: grid; gap: 8px; background: var(--card); }
+.ed-fila { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.ed-nombre { flex: 1 1 100%; min-width: 0; display: grid; font-size: 14px; }
+.ed-nombre span { color: var(--mute); font-size: 13px; overflow-wrap: anywhere; }
+.ed-botones { display: flex; gap: 6px; margin-left: auto; }
+.ed-botones .mini { min-width: 44px; padding: 0; font-size: 16px; }
+.ed-item .pane, .ed-bloque > .pane { display: grid; gap: 8px; }
+.actualizar { position: fixed; z-index: 30; left: 8px; right: 8px; top: calc(env(safe-area-inset-top, 0px) + 8px); max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--card); color: var(--ink); border: 1.5px solid var(--court); box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); font-size: 15px; }
+.actualizar span { flex: 1 1 0; min-width: 0; line-height: 1.3; }
+.actualizar .primario { padding: 0 18px; min-height: 44px; }

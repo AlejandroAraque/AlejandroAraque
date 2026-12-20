@@ -1,9 +1,9 @@
 // Recomendaciones: solo aplican las reglas de programa.json a los datos
 // registrados. No hay consejo propio.
-import { bloqueDe, dolorPorSemana, estadoReferencia, estadoVolumen, historialEjercicio, proximoTest, referenciaDe, TIPOS_TEST, volumenPorGrupo } from './analisis';
+import { dolorPorSemana, estadoReferencia, estadoVolumen, historialEjercicio, proximoTest, referenciaDe, TIPOS_TEST, volumenPorGrupo } from './analisis';
 import { conFecha, rodillaPeor, semanaDe, ultimoEntreno, type Datos } from './estado';
 import { DIAS, diaDelMes, diaSemana, diasEntre, lunesDe, sumarDias, type Fecha } from './fecha';
-import type { Programa } from './programa';
+import { buscarRef, type Programa } from './programa';
 import { aplicarFactor, cargaPorDefecto, semaforo, tocaSubir } from './reglas';
 
 export type Tono = 'sube' | 'aviso' | 'alto' | 'info' | 'bien';
@@ -18,8 +18,7 @@ const kg = (n: number) => String(Math.round(n * 100) / 100).replace('.', ',');
 
 /** Dosis del ítem para el ejercicio realmente hecho (la de la alternativa si la tiene). */
 export function dosisDe(p: Programa, ref: string, ejercicioId: string): string | null {
-  const [, , ii] = ref.split('/');
-  const it = bloqueDe(p, ref)?.items[Number(ii)];
+  const it = buscarRef(p, ref)?.item;
   if (!it) return null;
   if (it.ejercicio === ejercicioId) return it.dosis;
   const a = it.alternativas.find((x) => x.ejercicio === ejercicioId);

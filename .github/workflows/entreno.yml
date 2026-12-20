@@ -1,0 +1,58 @@
+# Entreno (PWA): pruebas en cada cambio y despliegue a Azure Static Web Apps desde main.
+name: Entreno
+
+on:
+  push:
+    branches: [main]
+    paths: ['entreno/**', '.github/workflows/entreno.yml']
+  pull_request:
+    paths: ['entreno/**', '.github/workflows/entreno.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: entreno-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: entreno
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: entreno/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: entreno/dist
+          retention-days: 7
+
+  desplegar:
+    needs: pruebas
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: produccion
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Publicar en Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: dist
+          skip_app_build: true
+          skip_api_build: true
