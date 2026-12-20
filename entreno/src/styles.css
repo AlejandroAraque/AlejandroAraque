@@ -308,3 +308,21 @@ body { padding-bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom, 0px) + 7
 .actualizar { position: fixed; z-index: 30; left: 8px; right: 8px; top: calc(env(safe-area-inset-top, 0px) + 8px); max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--card); color: var(--ink); border: 1.5px solid var(--court); box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); font-size: 15px; }
 .actualizar span { flex: 1 1 0; min-width: 0; line-height: 1.3; }
 .actualizar .primario { padding: 0 18px; min-height: 44px; }
+
+/* Días cambiados a mano y rutinas propias */
+.day.cambiado { border-style: dashed; border-color: rgba(255, 255, 255, 0.6); }
+.day.cambiado.today { border-color: var(--ball); }
+.day.sel.cambiado::after { color: var(--court); }
+.day.cambiado::after { content: '✎'; position: absolute; top: 3px; left: 6px; font-size: 11px; opacity: 0.8; }
+.head .cambiar-dia { margin-top: 6px; }
+.dia-editor { margin-bottom: 16px; }
+.lbl-dia { font-size: 14px; color: var(--mute); }
+.dias-cambio { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.dias-cambio .opt { flex-direction: column; align-items: flex-start; gap: 0; }
+.dias-cambio .opt small { white-space: normal; }
+.dia-editor .opt[aria-pressed='true'] { border-color: var(--c, var(--court)); box-shadow: inset 4px 0 0 var(--c, var(--court)); }
+.colores { display: flex; flex-wrap: wrap; gap: 8px; }
+.colores button { width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; background: var(--c); cursor: pointer; }
+.colores button[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 3px var(--card); }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; cursor: pointer; }
+.check input { width: 22px; height: 22px; flex: none; accent-color: var(--court); }

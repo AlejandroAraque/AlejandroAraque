@@ -2,7 +2,7 @@
 // estable por ítem). Si el plan no se ha editado y programa.json cambia, se
 // actualiza solo; si se ha editado, se avisa y se conserva lo editado.
 import { db, sello, type Contenido, type EntrenoDB } from './db';
-import { asignarUids, faltanUids, validarPrograma, type Programa } from './programa';
+import { asignarUids, faltanUids, validarPrograma, type Programa, type Sesion } from './programa';
 
 export interface Original {
   programa: Programa;
@@ -29,8 +29,31 @@ export function firmar(texto: string): string {
   return (h >>> 0).toString(16);
 }
 
+/** El plan sin las rutinas propias (lo que viene de programa.json, editado o no). */
+const sinPropias = (p: Programa) => ({ ...p, sesiones: p.sesiones.filter((s) => !s.propia) });
+
+/**
+ * Rutinas propias de un plan, adaptadas a otro catálogo: se quitan ejercicios y
+ * alternativas que ya no existan.
+ */
+function propiasPara(previo: Programa | undefined, catalogo: Programa): Sesion[] {
+  const ej = new Set(catalogo.ejercicios.map((e) => e.id));
+  return (previo?.sesiones ?? [])
+    .filter((s) => s.propia)
+    .map((s) => ({
+      ...s,
+      bloques: s.bloques?.map((b) => ({
+        ...b,
+        items: b.items.filter((it) => ej.has(it.ejercicio)).map((it) => ({ ...it, alternativas: it.alternativas.filter((a) => ej.has(a.ejercicio)) })),
+      })),
+    }));
+}
+
 async function guardarOriginal(base: EntrenoDB, o: Original, previo?: Contenido) {
-  const reg: Contenido = { ...sello('plan'), programa: asignarUids(o.programa), editado: false, firma: o.firma };
+  const nuevo = asignarUids(o.programa);
+  // Las rutinas propias se conservan al actualizar o restaurar el plan.
+  nuevo.sesiones = [...nuevo.sesiones, ...propiasPara(previo?.programa, nuevo)];
+  const reg: Contenido = { ...sello('plan'), programa: nuevo, editado: false, firma: o.firma };
   if (previo) reg.creadoEn = previo.creadoEn;
   await base.contenido.put(reg);
   return reg.programa;
@@ -62,11 +85,16 @@ export async function cargarPlan(base: EntrenoDB = db, leer: () => Promise<Origi
   return { programa, hayVersionNueva: !!original && guardado!.editado && guardado!.firma !== original.firma };
 }
 
-/** Guarda el plan editado. Rechaza planes que no pasan la validación. */
+/**
+ * Guarda el plan. Rechaza planes que no pasan la validación. Solo cuenta como
+ * «editado» si cambia lo que viene de programa.json; crear o tocar rutinas propias no.
+ */
 export async function guardarPlan(programa: Programa, base: EntrenoDB = db) {
   const errores = validarPrograma(programa);
   if (errores.length) throw new Error(errores.join('\n'));
-  await base.contenido.update('plan', { programa, editado: true, actualizadoEn: Date.now() });
+  const previo = await base.contenido.get('plan');
+  const editado = !!previo?.editado || JSON.stringify(sinPropias(programa)) !== JSON.stringify(previo && sinPropias(previo.programa));
+  await base.contenido.update('plan', { programa, editado, actualizadoEn: Date.now() });
 }
 
 /** Vuelve al programa.json original (el registro no se toca). */

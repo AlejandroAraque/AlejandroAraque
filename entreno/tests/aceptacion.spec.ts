@@ -28,7 +28,9 @@ async function pequenos(page: Page) {
     [...document.querySelectorAll<HTMLElement>('button, input, select, textarea, a[href], summary, [role="button"], label.archivo')]
       .filter((e) => {
         if (e instanceof HTMLInputElement && e.type === 'file') return false; // va dentro de su etiqueta
-        const r = e.getBoundingClientRect();
+        // Una casilla dentro de su etiqueta se toca por toda la etiqueta
+        const objetivo = e instanceof HTMLInputElement && /checkbox|radio/.test(e.type) && e.closest('label') ? e.closest('label')! : e;
+        const r = objetivo.getBoundingClientRect();
         if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') return false;
         return r.height < 44 || r.width < 44;
       })
@@ -50,6 +52,7 @@ test('375 px: objetivos de 44 px, teclado numérico y sin scroll horizontal en t
   await page.getByLabel(/^Dolor de rodilla, serie 1,/).first().fill('4');
   await page.getByLabel(/^Dolor de rodilla, serie 1,/).first().blur();
   await page.getByRole('button', { name: 'Cambiar semana' }).click();
+  await page.getByRole('button', { name: 'Cambiar este día' }).click();
   await revisar('Hoy');
   // Los campos numéricos sacan el teclado numérico
   const modos = await page.evaluate(() => [...document.querySelectorAll('.serie input')].map((i) => i.getAttribute('inputmode')));
@@ -63,6 +66,7 @@ test('375 px: objetivos de 44 px, teclado numérico y sin scroll horizontal en t
   await revisar('Progreso');
   await page.getByRole('button', { name: 'Datos' }).click();
   await page.locator('.ed-botones button[aria-label^="Editar"]').first().click();
+  await page.getByRole('button', { name: '+ Nueva rutina' }).click();
   await revisar('Datos');
   expect(fallos).toEqual([]);
 });

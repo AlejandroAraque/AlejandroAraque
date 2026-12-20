@@ -1,6 +1,6 @@
 // Operaciones del editor del plan. Todas devuelven un plan nuevo y conservan
 // el uid de cada ítem, así el registro sigue apuntando al ejercicio correcto.
-import type { Item, Programa } from './programa';
+import type { Item, Programa, Sesion } from './programa';
 
 type Pos = { sesionId: string; bloque: number; indice: number };
 
@@ -45,4 +45,70 @@ export function anadirItem(p: Programa, sesionId: string, bloque: number, ejerci
   return conBloque(p, sesionId, bloque, (items) => {
     items.push({ uid: nuevoUid(sesionId, bloque), ejercicio, dosis, nota: null, alternativas: [] });
   });
+}
+
+// --- Rutinas propias ---------------------------------------------------------
+/** Colores de sesión que ya existen en la hoja de estilos. */
+export const COLORES_RUTINA = ['pierna', 'supA', 'supB', 'pista', 'suave', 'futsal'] as const;
+
+export interface DatosRutina {
+  titulo: string;
+  corto: string;
+  color: string;
+  /** Cuenta como sesión de pierna para las reglas de 24 h y de rodilla. */
+  pierna: boolean;
+}
+
+const aleatorio = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+
+/**
+ * Crea una rutina propia, vacía o copiando los bloques de otra sesión. El id
+ * empieza por «pierna-» si es de pierna (así la ven las reglas) o por «r-».
+ */
+export function nuevaRutina(p: Programa, datos: DatosRutina, copiarDe?: string): { programa: Programa; id: string } {
+  const id = `${datos.pierna ? 'pierna-' : 'r-'}${aleatorio()}`;
+  const origen = copiarDe ? p.sesiones.find((s) => s.id === copiarDe) : undefined;
+  if (copiarDe && !origen?.bloques) throw new Error(`No se puede copiar la sesión ${copiarDe}`);
+  const bloques = origen
+    ? structuredClone(origen.bloques!).map((b, bi) => ({ ...b, items: b.items.map((it, ii) => ({ ...it, uid: `${id}/${bi}/${ii}` })) }))
+    : [{ titulo: 'Ejercicios', nota: null, items: [] }];
+  const sesion: Sesion = {
+    id,
+    titulo: datos.titulo.trim(),
+    corto: datos.corto.trim() || datos.titulo.trim().slice(0, 8),
+    color: datos.color,
+    duracion: origen?.duracion ?? null,
+    foco: origen ? `Basada en ${origen.titulo}.` : '',
+    bloques,
+    propia: true,
+  };
+  const c: Programa = structuredClone(p);
+  c.sesiones.push(sesion);
+  return { programa: c, id };
+}
+
+/** Cambia nombre, nombre corto, color o foco de una rutina propia. */
+export function editarRutina(p: Programa, id: string, cambios: Partial<Pick<Sesion, 'titulo' | 'corto' | 'color' | 'foco'>>): Programa {
+  const c: Programa = structuredClone(p);
+  const s = c.sesiones.find((x) => x.id === id);
+  if (!s?.propia) throw new Error('Solo se pueden cambiar las rutinas propias');
+  Object.assign(s, cambios);
+  return c;
+}
+
+/** Borra una rutina propia (lo ya registrado se conserva). */
+export function borrarRutina(p: Programa, id: string): Programa {
+  if (!p.sesiones.find((x) => x.id === id)?.propia) throw new Error('Solo se pueden borrar las rutinas propias');
+  const c: Programa = structuredClone(p);
+  c.sesiones = c.sesiones.filter((x) => x.id !== id);
+  return c;
+}
+
+/** Añade un bloque vacío al final de una rutina propia. */
+export function anadirBloque(p: Programa, id: string, titulo: string): Programa {
+  const c: Programa = structuredClone(p);
+  const s = c.sesiones.find((x) => x.id === id);
+  if (!s?.propia) throw new Error('Solo se pueden añadir bloques a las rutinas propias');
+  (s.bloques ??= []).push({ titulo: titulo.trim() || 'Bloque', nota: null, items: [] });
+  return c;
 }

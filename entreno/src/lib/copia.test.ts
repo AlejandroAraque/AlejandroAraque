@@ -5,7 +5,7 @@ import { exportar, importar, resumenCopia, validarCopia } from './copia';
 import { EntrenoDB, sello } from './db';
 import { cargarPlan, firmar } from './plan';
 import type { Programa } from './programa';
-import { elegir, guardarAjuste, guardarCheck, guardarNotaEjercicio, guardarNotaSesion, guardarSemana, guardarSerie } from './registro';
+import { elegir, guardarAjuste, guardarCheck, guardarDia, guardarNotaEjercicio, guardarNotaSesion, guardarSemana, guardarSerie } from './registro';
 
 const texto = readFileSync(new URL('../../public/programa.json', import.meta.url), 'utf8');
 const leer = async () => ({ programa: JSON.parse(texto) as Programa, firma: firmar(texto) });
@@ -24,6 +24,7 @@ async function conDatos(nombre: string) {
   await elegir('dominadas', 'jalon-con-agarre-neutro', base);
   await guardarCheck('2026-12-15', 'peor', base);
   await base.tests.put({ ...sello('t1'), fecha: '2026-12-01', tipo: 'prensa-unipodal', izquierda: 20, derecha: 18, unidad: 'reps', nota: 'ñ «comillas»' });
+  await guardarDia('2026-12-16', ['supB'], base);
   await guardarAjuste('descanso', 120, base);
   await guardarAjuste('escalones', { 'hip-thrust-con-barra': { incremento: 5 } }, base);
   return base;

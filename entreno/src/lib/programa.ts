@@ -46,6 +46,8 @@ export interface Sesion {
   foco: string;
   bloques?: Bloque[];
   info?: string[];
+  /** Rutina creada por el usuario (no viene de programa.json). */
+  propia?: boolean;
 }
 
 export interface TestDef {

@@ -72,6 +72,12 @@ export interface Ajuste extends Registro {
   valor: unknown; // id = nombre del ajuste
 }
 
+/** Día con sesiones elegidas a mano (id = fecha): sustituyen a las del escenario. */
+export interface Dia extends Registro {
+  fecha: Fecha;
+  sesiones: string[];
+}
+
 /** Plan en uso (id 'plan'): copia de programa.json que modifica el editor. */
 export interface Contenido extends Registro {
   programa: Programa;
@@ -90,6 +96,7 @@ export class EntrenoDB extends Dexie {
   ajustes!: Table<Ajuste, string>;
   contenido!: Table<Contenido, string>;
   notasEjercicio!: Table<NotaEjercicio, string>;
+  dias!: Table<Dia, string>;
 
   constructor(nombre = 'entreno') {
     super(nombre);
@@ -113,6 +120,7 @@ export class EntrenoDB extends Dexie {
             s.notaSiguiente ??= '';
           }),
       );
+    this.version(3).stores({ dias: 'id, fecha' });
   }
 }
 
@@ -128,6 +136,7 @@ export const TABLAS = [
   'ajustes',
   'contenido',
   'notasEjercicio',
+  'dias',
 ] as const;
 
 export const nuevoId = (): string =>

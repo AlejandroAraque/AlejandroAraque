@@ -3,9 +3,9 @@
 import { liveQuery } from 'dexie';
 import { useEffect, useState } from 'preact/hooks';
 import type { SerieRegistro } from './analisis';
-import { db, type CheckRodilla, type Eleccion, type NotaEjercicio, type Semana, type Serie, type SesionHecha, type Test } from './db';
-import type { Fecha } from './fecha';
-import type { Futsal, Item, Partido } from './programa';
+import { db, type CheckRodilla, type Dia, type Eleccion, type NotaEjercicio, type Semana, type Serie, type SesionHecha, type Test } from './db';
+import { diaSemana, lunesDe, sumarDias, type Fecha } from './fecha';
+import { sesionesDelDia, type Futsal, type Item, type Partido, type Programa } from './programa';
 import { leerDosis } from './dosis';
 import { esSesionDePierna, rodillaPeorPendiente } from './reglas';
 import { SEMANA_POR_DEFECTO } from './semanas';
@@ -19,6 +19,8 @@ export interface Datos {
   checks: CheckRodilla[];
   tests: Test[];
   semanas: Semana[];
+  /** Días cambiados a mano, por fecha. */
+  dias: Map<Fecha, Dia>;
   ajustes: Ajustes;
 }
 
@@ -32,7 +34,7 @@ export function useLive<T>(fn: () => Promise<T>, deps: unknown[]): T | undefined
 }
 
 export async function leerDatos(): Promise<Datos> {
-  const [sesiones, series, notas, elecciones, checks, tests, semanas, ajustes] = await Promise.all([
+  const [sesiones, series, notas, elecciones, checks, tests, semanas, ajustes, dias] = await Promise.all([
     db.sesionesHechas.toArray(),
     db.series.toArray(),
     db.notasEjercicio.toArray(),
@@ -41,6 +43,7 @@ export async function leerDatos(): Promise<Datos> {
     db.tests.toArray(),
     db.semanas.toArray(),
     db.ajustes.toArray(),
+    db.dias.toArray(),
   ]);
   return {
     sesiones,
@@ -50,6 +53,7 @@ export async function leerDatos(): Promise<Datos> {
     checks,
     tests,
     semanas,
+    dias: new Map(dias.map((x) => [x.fecha, x])),
     ajustes: leerAjustes(ajustes),
   };
 }
@@ -123,4 +127,31 @@ export function filasDe(d: Datos, item: Item, shId: string, ref: string): number
   const plan = leerDosis(enUso(d, item).dosis).series ?? 1;
   const ss = d.series.filter((x) => x.sesionHechaId === shId && x.itemRef === ref);
   return Math.max(plan, ...ss.map((x) => x.orden + 1));
+}
+
+/**
+ * Sesiones de una fecha: las elegidas a mano para ese día si las hay (y siguen
+ * existiendo en el plan), si no las del escenario de su semana.
+ */
+export function sesionesDeFecha(p: Programa, d: Datos, fecha: Fecha): { ids: string[]; cambiado: boolean } {
+  const ses = new Set(p.sesiones.map((s) => s.id));
+  const propio = d.dias.get(fecha)?.sesiones.filter((id) => ses.has(id));
+  if (propio?.length) return { ids: propio, cambiado: true };
+  const sem = semanaDe(d, lunesDe(fecha));
+  return { ids: sesionesDelDia(p, sem.partido, sem.futsal, diaSemana(fecha)), cambiado: false };
+}
+
+/**
+ * Partido y futsal que de verdad tiene la semana. Sin días cambiados es la
+ * elección de la semana; con días cambiados se mira si queda algún partido o
+ * futsal (para el bloque «Extra si no hay partido» y la referencia de volumen).
+ */
+export function escenarioEfectivo(p: Programa, d: Datos, lunes: Fecha): { partido: Partido; futsal: Futsal } {
+  const sem = semanaDe(d, lunes);
+  const fechas = Array.from({ length: 7 }, (_, i) => sumarDias(lunes, i));
+  if (!fechas.some((f) => d.dias.has(f))) return { partido: sem.partido, futsal: sem.futsal };
+  const todas = fechas.flatMap((f) => sesionesDeFecha(p, d, f).ids);
+  const partido: Partido = todas.includes('partido') ? (sem.partido === 'no' ? 'sab' : sem.partido) : 'no';
+  const futsal: Futsal = todas.includes('futsal') ? (sem.futsal === 'ninguno' ? 'ambos' : sem.futsal) : 'ninguno';
+  return { partido, futsal };
 }

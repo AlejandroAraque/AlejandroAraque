@@ -93,6 +93,15 @@ Todo se guarda en el propio dispositivo (IndexedDB) y la app pide almacenamiento
 - **Exportar copia** (pestaña Datos) descarga `entreno-AAAA-MM-DD.json` con todas las tablas, plan incluido. En el móvil abre la hoja de compartir para guardarlo en Archivos, Drive o el correo.
 - **Importar copia…** valida el archivo y, antes de sustituir nada, muestra un aviso con la fecha de la copia y cuántas sesiones, series y tests trae. Sustituye todo lo del dispositivo en una sola transacción.
 
+## Cambiar días y rutinas propias
+
+- **Cambiar un día:** en Hoy, toca el día y «Cambiar este día». Puedes intercambiarlo con otro día de la semana (por ejemplo, pierna ↔ Superior A) o elegir a mano sus sesiones (hasta tres). Solo afecta a esa fecha; los días cambiados llevan ✎, y «Volver al plan» lo deshace.
+- **Partido o futsal aplazado:** pon Partido o Futsal en su día nuevo y otra cosa en el original. La app se fija en si queda partido en la semana para el bloque «Extra si no hay partido» y para la referencia de volumen.
+- **Cambiar la semana a mitad:** «Cambiar semana» no mueve los días ya entrenados: se quedan como estaban y el resto sigue el escenario nuevo.
+- **Rutinas propias:** en Datos › Editar plan › «+ Nueva rutina», vacía o copiando otra sesión. Tiene nombre, nombre corto, color y la opción «es de pierna», que la hace contar para las reglas de rodilla. Se editan como el resto, pueden tener bloques nuevos y se usan con «Cambiar este día».
+  - Crearlas no cuenta como editar el plan.
+  - Se conservan al restaurar el plan original y cuando llega un `programa.json` nuevo.
+
 ## Editar el plan
 
 En Datos › Editar plan se elige una sesión y, por ejercicio, se puede cambiar la dosis y la nota, subirlo o bajarlo, quitarlo o añadir otro del catálogo. Los cambios se guardan al momento y se ven en Hoy.

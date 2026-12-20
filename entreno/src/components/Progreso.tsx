@@ -3,7 +3,7 @@ import {
   dolorPorSemana, estadoReferencia, estadoVolumen, historialEjercicio, referenciaDe, proximoTest, simetria, TIPOS_TEST, tonelaje, UMBRAL_SIMETRIA, volumenPorGrupo,
 } from '../lib/analisis';
 import { db, sello } from '../lib/db';
-import { conFecha, semanaDe, type Datos } from '../lib/estado';
+import { conFecha, escenarioEfectivo, type Datos } from '../lib/estado';
 import { DIAS, diaDelMes, diaSemana, lunesDe, sumarDias, type Fecha } from '../lib/fecha';
 import type { Programa } from '../lib/programa';
 import { recomendaciones } from '../lib/recomendaciones';
@@ -124,7 +124,7 @@ function Volumen({ programa, datos, series, lunes }: { programa: Programa; datos
   const l = sumarDias(lunes, desplaz * 7);
   const vol = volumenPorGrupo(programa, series.filter((s) => s.fecha >= l && s.fecha <= sumarDias(l, 6)));
   const obj = programa.objetivosSeriesSemana;
-  const sem = semanaDe(datos, l);
+  const sem = escenarioEfectivo(programa, datos, l);
   const ref = referenciaDe(programa, sem.partido, sem.futsal);
   const conRango = (g: string) => obj[g] ?? ref[g];
   const grupos = [

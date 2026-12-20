@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'preact/hooks';
 import { itemRef } from '../lib/analisis';
-import { enUso, fechasEntrenadas, filasDe, notaParaHoy, rodillaPeor, semanaDe, ultimoEntreno, type Datos } from '../lib/estado';
+import { enUso, escenarioEfectivo, fechasEntrenadas, filasDe, notaParaHoy, rodillaPeor, semanaDe, sesionesDeFecha, ultimoEntreno, type Datos } from '../lib/estado';
 import { DIAS, DIAS_CORTOS, diaDelMes, diaSemana, horaMadrid, lunesDe, sumarDias, type Fecha } from '../lib/fecha';
 import { indice, sesionesDelDia, superseries, type Bloque, type Futsal, type Partido, type Programa, type Sesion } from '../lib/programa';
 import { esSesionDePierna, factorCarga } from '../lib/reglas';
-import { guardarCheck, guardarNotaSesion, guardarSemana, idSesion } from '../lib/registro';
+import { cambiarSemanaConservando, guardarCheck, guardarDia, guardarNotaSesion, idSesion, intercambiarDias, quitarDia } from '../lib/registro';
 import { leerDosis } from '../lib/dosis';
 import { Item, TextoGuardado } from './Item';
 
@@ -13,8 +13,8 @@ export function progresoDia(p: Programa, d: Datos, fecha: Fecha) {
   const { sesion } = indice(p);
   let total = 0;
   let hechos = 0;
-  const sem = semanaDe(d, lunesDe(fecha));
-  for (const sid of sesionesDelDia(p, sem.partido, sem.futsal, diaSemana(fecha))) {
+  const sem = escenarioEfectivo(p, d, lunesDe(fecha));
+  for (const sid of sesionesDeFecha(p, d, fecha).ids) {
     const s = sesion.get(sid)!;
     const shId = idSesion(fecha, sid);
     (s.bloques ?? []).forEach((b, bi) => {
@@ -39,14 +39,27 @@ export function Hoy({ programa, datos, hoy }: { programa: Programa; datos: Datos
   const lunes = lunesDe(hoy);
   const [dia, setDia] = useState(diaSemana(hoy));
   const [editar, setEditar] = useState(false);
+  const [editarDia, setEditarDia] = useState(false);
   const fecha = sumarDias(lunes, dia);
   const sem = semanaDe(datos, lunes);
-  const ids = sesionesDelDia(programa, sem.partido, sem.futsal, dia);
+  const efectivo = escenarioEfectivo(programa, datos, lunes);
+  const { ids, cambiado } = sesionesDeFecha(programa, datos, fecha);
   const sesiones = ids.map((id) => idx.sesion.get(id)!);
   const { total, hechos } = progresoDia(programa, datos, fecha);
   const notaAnterior = notaParaHoy(datos, fecha);
 
-  const cambiar = (partido: Partido, futsal: Futsal) => guardarSemana(lunes, partido, futsal);
+  // A mitad de semana, los días ya entrenados se quedan como estaban.
+  const cambiar = (partido: Partido, futsal: Futsal) =>
+    cambiarSemanaConservando(
+      lunes,
+      (f) => sesionesDeFecha(programa, datos, f),
+      (f) => sesionesDelDia(programa, partido, futsal, diaSemana(f)),
+      (f) => datos.sesiones.some((x) => x.fecha === f),
+      hoy,
+      partido,
+      futsal,
+    );
+  const aMitad = lunes < hoy && hoy <= sumarDias(lunes, 6);
 
   return (
     <>
@@ -73,6 +86,7 @@ export function Hoy({ programa, datos, hoy }: { programa: Programa; datos: Datos
                   onCambio={(v) => cambiar(sem.partido, v as Futsal)}
                 />
               </div>
+              {aMitad && <p class="legend">Los días ya entrenados se quedan como estaban. Para mover un partido o un futsal aplazado, usa «Cambiar este día».</p>}
               <button type="button" class="cambiar" onClick={() => setEditar(false)}>
                 Listo
               </button>
@@ -89,17 +103,21 @@ export function Hoy({ programa, datos, hoy }: { programa: Programa; datos: Datos
           )}
           <div class="week">
             {DIAS.map((n, i) => {
-              const ss = sesionesDelDia(programa, sem.partido, sem.futsal, i).map((id) => idx.sesion.get(id)!);
               const f = sumarDias(lunes, i);
+              const sd = sesionesDeFecha(programa, datos, f);
+              const ss = sd.ids.map((id) => idx.sesion.get(id)!);
               const pr = progresoDia(programa, datos, f);
               return (
                 <button
                   key={i}
                   type="button"
-                  class={`day${f === hoy ? ' today' : ''}${i === dia ? ' sel' : ''}`}
+                  class={`day${f === hoy ? ' today' : ''}${i === dia ? ' sel' : ''}${sd.cambiado ? ' cambiado' : ''}`}
                   aria-pressed={i === dia}
-                  aria-label={`${n} ${diaDelMes(f)}: ${ss.map((s) => s.titulo).join(' y ')}${pr.total && pr.hechos === pr.total ? ', hecho' : ''}`}
-                  onClick={() => setDia(i)}
+                  aria-label={`${n} ${diaDelMes(f)}: ${ss.map((s) => s.titulo).join(' y ')}${sd.cambiado ? ', cambiado' : ''}${pr.total && pr.hechos === pr.total ? ', hecho' : ''}`}
+                  onClick={() => {
+                    setDia(i);
+                    setEditarDia(false);
+                  }}
                 >
                   <small>{DIAS_CORTOS[i]}</small>
                   <b>{diaDelMes(f)}</b>
@@ -111,7 +129,9 @@ export function Hoy({ programa, datos, hoy }: { programa: Programa; datos: Datos
             })}
           </div>
           <p class="legend">
-            {programa.escenarios.notas[sem.partido]}
+            {Array.from({ length: 7 }, (_, i) => sumarDias(lunes, i)).some((f) => datos.dias.has(f))
+              ? 'Semana con días cambiados a mano (✎). Toca uno y «Cambiar este día» para deshacerlo.'
+              : programa.escenarios.notas[efectivo.partido]}
             {sem.heredada && ' · Elección heredada de la semana anterior.'}
           </p>
         </div>
@@ -132,6 +152,10 @@ export function Hoy({ programa, datos, hoy }: { programa: Programa; datos: Datos
                 {DIAS[dia]} {diaDelMes(fecha)}
               </p>
               <h2>{sesiones.map((s) => s.titulo).join(' + ')}</h2>
+              <button type="button" class="mini cambiar-dia" aria-expanded={editarDia} onClick={() => setEditarDia(!editarDia)}>
+                {editarDia ? 'Cerrar' : 'Cambiar este día'}
+              </button>
+              {cambiado && !editarDia && <p class="when">Cambiado a mano · el plan decía otra cosa</p>}
             </div>
             {total > 0 && (
               <div class="prog-caja">
@@ -144,8 +168,11 @@ export function Hoy({ programa, datos, hoy }: { programa: Programa; datos: Datos
               </div>
             )}
           </div>
+          {editarDia && (
+            <EditorDia programa={programa} datos={datos} lunes={lunes} dia={dia} ids={ids} cambiado={cambiado} onCerrar={() => setEditarDia(false)} />
+          )}
           {sesiones.map((s) => (
-            <SesionDia key={s.id} programa={programa} ejercicios={idx.ejercicio} datos={datos} sesion={s} fecha={fecha} partido={sem.partido} />
+            <SesionDia key={s.id} programa={programa} ejercicios={idx.ejercicio} datos={datos} sesion={s} fecha={fecha} partido={efectivo.partido} />
           ))}
           <Reglas programa={programa} />
         </div>
@@ -307,5 +334,77 @@ function Reglas({ programa }: { programa: Programa }) {
         ))}
       </div>
     </details>
+  );
+}
+
+/** Cambiar las sesiones de un día: intercambiarlo con otro o elegirlas a mano. */
+function EditorDia(p: { programa: Programa; datos: Datos; lunes: Fecha; dia: number; ids: string[]; cambiado: boolean; onCerrar: () => void }) {
+  const { programa, datos, lunes, dia } = p;
+  const fecha = sumarDias(lunes, dia);
+  const [sel, setSel] = useState<string[]>(p.ids);
+  const nombre = (id: string) => programa.sesiones.find((s) => s.id === id)?.titulo ?? id;
+  const corto = (ids: string[]) => ids.map((id) => programa.sesiones.find((s) => s.id === id)?.corto ?? id).join(' + ');
+  const conDatos = p.ids.filter(
+    (id) => !sel.includes(id) && datos.series.some((x) => x.sesionHechaId === idSesion(fecha, id) && x.hecha),
+  );
+  const alternar = (id: string) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id].slice(-3));
+  const hecho = async (f: Promise<unknown>) => {
+    await f;
+    p.onCerrar();
+  };
+  return (
+    <section class="tarjeta dia-editor" aria-label={`Cambiar el ${DIAS[dia].toLowerCase()}`}>
+      <h3>Cambiar el {DIAS[dia].toLowerCase()} {diaDelMes(fecha)}</h3>
+      <p class="hint">Solo afecta a este día; el resto de la semana sigue el plan. Para un partido o un futsal aplazado, ponlo en su día nuevo y elige otra cosa para el día original.</p>
+      <span class="lbl-dia">Intercambiar con</span>
+      <div class="dias-cambio">
+        {DIAS.map((n, i) => {
+          if (i === dia) return null;
+          const f = sumarDias(lunes, i);
+          const otro = sesionesDeFecha(programa, datos, f).ids;
+          return (
+            <button
+              key={i}
+              type="button"
+              class="opt"
+              aria-label={`Intercambiar con ${n.toLowerCase()} ${diaDelMes(f)}: ${otro.map(nombre).join(' y ')}`}
+              onClick={() => hecho(intercambiarDias({ fecha, ids: p.ids }, { fecha: f, ids: otro }))}
+            >
+              <span>
+                {DIAS_CORTOS[i]} {diaDelMes(f)}
+              </span>
+              <small>{corto(otro)}</small>
+            </button>
+          );
+        })}
+      </div>
+      <span class="lbl-dia">O elige las sesiones de este día (hasta tres)</span>
+      <div class="opts" role="group" aria-label="Sesiones del día">
+        {programa.sesiones.map((s) => (
+          <button key={s.id} type="button" class="opt" style={{ '--c': `var(--${s.color})` }} aria-pressed={sel.includes(s.id)} onClick={() => alternar(s.id)}>
+            <span>
+              {s.titulo}
+              {s.propia && <small> · rutina propia</small>}
+            </span>
+            {sel.includes(s.id) && <small>{sel.length > 1 ? `${sel.indexOf(s.id) + 1}.ª` : '✓'}</small>}
+          </button>
+        ))}
+      </div>
+      {conDatos.length > 0 && (
+        <p class="hint">
+          Ya hay series registradas de {conDatos.map(nombre).join(' y ')} este día: siguen guardadas y cuentan en Progreso, aunque deje de verse aquí.
+        </p>
+      )}
+      <div class="tools">
+        <button type="button" class="primario" disabled={!sel.length || sel.join() === p.ids.join()} onClick={() => hecho(guardarDia(fecha, sel))}>
+          Guardar este día
+        </button>
+        {p.cambiado && (
+          <button type="button" class="mini" onClick={() => hecho(quitarDia(fecha))}>
+            Volver al plan
+          </button>
+        )}
+      </div>
+    </section>
   );
 }

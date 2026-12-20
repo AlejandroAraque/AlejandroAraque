@@ -1,7 +1,7 @@
 // Escrituras del registro. Ids deterministas: así guardar es siempre un upsert
 // y el id de la sesión empieza por su fecha (ordenar por id = ordenar por fecha).
 import { db as dbPorDefecto, sello, type Ajuste, type CheckRodilla, type EntrenoDB, type Serie } from './db';
-import type { Fecha } from './fecha';
+import { sumarDias, type Fecha } from './fecha';
 import type { Futsal, Partido } from './programa';
 import type { Carga } from './reglas';
 
@@ -106,4 +106,51 @@ export function leerAjustes(filas: Ajuste[]): Ajustes {
 export async function guardarAjuste<K extends keyof Ajustes>(clave: K, valor: Ajustes[K], base: EntrenoDB = dbPorDefecto) {
   const previa = await base.ajustes.get(clave);
   await base.ajustes.put({ ...(previa ?? sello(clave)), actualizadoEn: Date.now(), valor });
+}
+
+// --- Días cambiados a mano --------------------------------------------------
+/** Fija las sesiones de un día (sustituyen a las del escenario). */
+export async function guardarDia(fecha: Fecha, sesiones: string[], base: EntrenoDB = dbPorDefecto) {
+  if (!sesiones.length) return quitarDia(fecha, base);
+  const previo = await base.dias.get(fecha);
+  await base.dias.put({ ...(previo ?? sello(fecha)), actualizadoEn: Date.now(), fecha, sesiones });
+}
+
+/** El día vuelve a lo que diga el escenario de la semana. */
+export async function quitarDia(fecha: Fecha, base: EntrenoDB = dbPorDefecto) {
+  await base.dias.delete(fecha);
+}
+
+/** Intercambia las sesiones de dos días (p. ej. pierna del lunes por Sup A del miércoles). */
+export async function intercambiarDias(a: { fecha: Fecha; ids: string[] }, b: { fecha: Fecha; ids: string[] }, base: EntrenoDB = dbPorDefecto) {
+  await base.transaction('rw', base.dias, async () => {
+    await guardarDia(a.fecha, b.ids, base);
+    await guardarDia(b.fecha, a.ids, base);
+  });
+}
+
+/**
+ * Cambia partido/futsal de una semana sin mover lo ya entrenado: los días
+ * pasados con algo registrado que cambiarían se fijan con lo que tenían (para
+ * cuando se aplaza un partido a mitad de semana). Los días sin registro siguen el escenario nuevo.
+ */
+export async function cambiarSemanaConservando(
+  lunes: Fecha,
+  antes: (fecha: Fecha) => { ids: string[]; cambiado: boolean },
+  despues: (fecha: Fecha) => string[],
+  conRegistro: (fecha: Fecha) => boolean,
+  hoy: Fecha,
+  partido: Partido,
+  futsal: Futsal,
+  base: EntrenoDB = dbPorDefecto,
+) {
+  await base.transaction('rw', base.dias, base.semanas, async () => {
+    for (let i = 0; i < 7; i++) {
+      const f = sumarDias(lunes, i);
+      if (f >= hoy) break;
+      const a = antes(f);
+      if (conRegistro(f) && !a.cambiado && a.ids.join() !== despues(f).join()) await guardarDia(f, a.ids, base);
+    }
+    await guardarSemana(lunes, partido, futsal, base);
+  });
 }
