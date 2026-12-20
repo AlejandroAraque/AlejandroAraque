@@ -66,6 +66,12 @@ export interface Programa {
   reglas: { titulo: string; lineas: string[] }[];
   /** Series efectivas por semana: [mínimo, máximo] por grupo muscular. */
   objetivosSeriesSemana: Record<string, [number, number]>;
+  /**
+   * Referencia (no objetivo) para grupos sin objetivo, según el escenario de la
+   * semana: una entrada para semanas con futsal o partido y otra («sin…») para
+   * semanas sin futsal ni partido. Opcional.
+   */
+  referenciaSeriesSemana?: Record<string, unknown>;
   tests: TestDef[];
 }
 

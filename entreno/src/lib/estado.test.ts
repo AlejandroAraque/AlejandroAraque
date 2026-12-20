@@ -52,3 +52,18 @@ describe('registro y lo que se deriva de él', () => {
     expect(notaParaHoy(d, '2026-12-16')).toBeNull();
   });
 });
+
+describe('recomendación de referencia', () => {
+  const conRef = { ...programa, referenciaSeriesSemana: { conFutsalOPartido: { pierna: [1, 2] }, sinFutsalNiPartido: { pierna: [12, 18] } } } as Programa;
+  it('avisa solo al pasarse del máximo de la semana', async () => {
+    // Semana del 14: hereda el escenario por defecto (sábado, martes y jueves) → con futsal o partido
+    for (const o of [0, 1, 2])
+      await guardarSerie({
+        fecha: '2026-12-14', sesionId: 'pierna', itemRef: 'pierna/2/2', ejercicioId: 'sentadilla-a-banco', orden: o,
+        campos: { kg: 60, reps: 5, segundos: null, metros: null, rir: 2, dolor: null, hecha: true },
+      });
+    const d = await leerDatos();
+    expect(recomendaciones(conRef, d, '2026-12-16').find((r) => r.titulo.startsWith('Por encima de la referencia'))?.texto).toContain('pierna 3 (referencia 1-2)');
+    expect(recomendaciones(programa, d, '2026-12-16').some((r) => r.titulo.startsWith('Por encima de la referencia'))).toBe(false);
+  });
+});

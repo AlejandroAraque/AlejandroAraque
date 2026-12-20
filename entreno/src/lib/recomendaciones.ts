@@ -1,7 +1,7 @@
 // Recomendaciones: solo aplican las reglas de programa.json a los datos
 // registrados. No hay consejo propio.
-import { bloqueDe, dolorPorSemana, estadoVolumen, historialEjercicio, proximoTest, TIPOS_TEST, volumenPorGrupo } from './analisis';
-import { conFecha, rodillaPeor, ultimoEntreno, type Datos } from './estado';
+import { bloqueDe, dolorPorSemana, estadoReferencia, estadoVolumen, historialEjercicio, proximoTest, referenciaDe, TIPOS_TEST, volumenPorGrupo } from './analisis';
+import { conFecha, rodillaPeor, semanaDe, ultimoEntreno, type Datos } from './estado';
 import { DIAS, diaDelMes, diaSemana, diasEntre, lunesDe, sumarDias, type Fecha } from './fecha';
 import type { Programa } from './programa';
 import { aplicarFactor, cargaPorDefecto, semaforo, tocaSubir } from './reglas';
@@ -103,6 +103,16 @@ export function recomendaciones(p: Programa, d: Datos, hoy: Fecha): Recomendacio
     });
   if (altos.length)
     out.push({ tono: 'info', titulo: 'Volumen por encima del objetivo', texto: altos.map(([g, o]) => `${g} ${vol[g]} (objetivo ${o[0]}-${o[1]})`).join(' · ') + '.' });
+  // Referencia (pierna, glúteo, isquio): solo aviso si se pasa del máximo
+  const sem = semanaDe(d, lunes);
+  const ref = Object.entries(referenciaDe(p, sem.partido, sem.futsal)).filter(([g]) => !(g in p.objetivosSeriesSemana));
+  const pasados = ref.filter(([g, r]) => estadoReferencia(vol[g] ?? 0, r) === 'alto');
+  if (pasados.length)
+    out.push({
+      tono: 'aviso',
+      titulo: 'Por encima de la referencia de esta semana',
+      texto: pasados.map(([g, r]) => `${g} ${vol[g]} (referencia ${r[0]}-${r[1]})`).join(' · ') + '.',
+    });
 
   // Tests
   for (const t of p.tests) {

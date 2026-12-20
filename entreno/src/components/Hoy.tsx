@@ -1,23 +1,12 @@
 import { useMemo, useState } from 'preact/hooks';
 import { itemRef } from '../lib/analisis';
-import { fechasEntrenadas, notaParaHoy, rodillaPeor, ultimoEntreno, type Datos } from '../lib/estado';
+import { fechasEntrenadas, notaParaHoy, rodillaPeor, semanaDe, ultimoEntreno, type Datos } from '../lib/estado';
 import { DIAS, DIAS_CORTOS, diaDelMes, diaSemana, horaMadrid, lunesDe, sumarDias, type Fecha } from '../lib/fecha';
 import { indice, sesionesDelDia, type Futsal, type Partido, type Programa, type Sesion } from '../lib/programa';
 import { esSesionDePierna, factorCarga } from '../lib/reglas';
 import { guardarCheck, guardarNotaSesion, guardarSemana, idSesion } from '../lib/registro';
-import { SEMANA_POR_DEFECTO } from '../lib/semanas';
 import { leerDosis } from '../lib/dosis';
 import { Item, TextoGuardado } from './Item';
-
-/** Elección de la semana: la suya o la de la última semana anterior guardada. */
-export function semanaDe(d: Datos, lunes: Fecha): { partido: Partido; futsal: Futsal; propia: boolean; heredada: boolean } {
-  const propia = d.semanas.find((s) => s.lunes === lunes);
-  if (propia) return { partido: propia.partido, futsal: propia.futsal, propia: true, heredada: false };
-  const previa = d.semanas.filter((s) => s.lunes < lunes).sort((a, b) => a.lunes.localeCompare(b.lunes)).at(-1);
-  return previa
-    ? { partido: previa.partido, futsal: previa.futsal, propia: false, heredada: true }
-    : { ...SEMANA_POR_DEFECTO, propia: false, heredada: false };
-}
 
 /** Ítems visibles de un día y cuántos están hechos (todas sus series marcadas). */
 export function progresoDia(p: Programa, d: Datos, fecha: Fecha) {

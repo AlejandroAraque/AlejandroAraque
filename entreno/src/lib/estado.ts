@@ -5,7 +5,9 @@ import { useEffect, useState } from 'preact/hooks';
 import type { SerieRegistro } from './analisis';
 import { db, type CheckRodilla, type Eleccion, type NotaEjercicio, type Semana, type Serie, type SesionHecha, type Test } from './db';
 import type { Fecha } from './fecha';
+import type { Futsal, Partido } from './programa';
 import { esSesionDePierna, rodillaPeorPendiente } from './reglas';
+import { SEMANA_POR_DEFECTO } from './semanas';
 import { fechaDeSesion, leerAjustes, type Ajustes } from './registro';
 
 export interface Datos {
@@ -96,3 +98,14 @@ export function notaParaHoy(d: Datos, fecha: Fecha): SesionHecha | null {
   const masReciente = d.sesiones.filter((s) => s.fecha < fecha).sort((a, b) => a.id.localeCompare(b.id)).at(-1);
   return masReciente && masReciente.fecha === ultima.fecha ? ultima : null;
 }
+
+/** Elección de la semana: la suya o la de la última semana anterior guardada. */
+export function semanaDe(d: Datos, lunes: Fecha): { partido: Partido; futsal: Futsal; propia: boolean; heredada: boolean } {
+  const propia = d.semanas.find((s) => s.lunes === lunes);
+  if (propia) return { partido: propia.partido, futsal: propia.futsal, propia: true, heredada: false };
+  const previa = d.semanas.filter((s) => s.lunes < lunes).sort((a, b) => a.lunes.localeCompare(b.lunes)).at(-1);
+  return previa
+    ? { partido: previa.partido, futsal: previa.futsal, propia: false, heredada: true }
+    : { ...SEMANA_POR_DEFECTO, propia: false, heredada: false };
+}
+

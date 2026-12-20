@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { diasCada, dolorPorSemana, e1rm, historialEjercicio, proximoTest, simetria, volumenPorGrupo, type SerieRegistro } from './analisis';
+import { diasCada, dolorPorSemana, e1rm, estadoReferencia, historialEjercicio, proximoTest, referenciaDe, simetria, volumenPorGrupo, type SerieRegistro } from './analisis';
 import type { Programa } from './programa';
 
 const programa: Programa = JSON.parse(readFileSync(new URL('../../public/programa.json', import.meta.url), 'utf8'));
@@ -66,5 +66,27 @@ describe('historial y dolor', () => {
       serie('x', 'a', { fecha: '2026-12-21', dolor: null }),
     ]);
     expect(d).toEqual([{ lunes: '2026-12-14', media: 3, n: 2 }, { lunes: '2026-12-21', media: 1, n: 1 }]);
+  });
+});
+
+describe('referencia de volumen según el escenario', () => {
+  const conRef = (ref: Record<string, unknown>) => ({ ...programa, referenciaSeriesSemana: ref }) as Programa;
+  const ref = conRef({
+    conFutsalOPartido: { pierna: [6, 9], gluteo: [3, 6], isquio: [3, 6] },
+    sinFutsalNiPartido: { pierna: [12, 18], gluteo: [6, 12], isquio: [6, 12] },
+  });
+  it('elige la tabla según partido y futsal', () => {
+    expect(referenciaDe(ref, 'no', 'ninguno').pierna).toEqual([12, 18]);
+    expect(referenciaDe(ref, 'no', 'martes').pierna).toEqual([6, 9]);
+    expect(referenciaDe(ref, 'sab', 'ninguno').pierna).toEqual([6, 9]);
+    expect(referenciaDe(programa, 'no', 'ninguno')).toEqual({}); // sin referencia en el plan
+  });
+  it('acepta también un mapa directo de rangos', () => {
+    expect(referenciaDe(conRef({ pierna: [6, 9] }), 'no', 'ninguno')).toEqual({ pierna: [6, 9] });
+  });
+  it('sin aviso por debajo, aviso solo por encima del máximo', () => {
+    expect(estadoReferencia(0, [6, 9])).toBe('referencia');
+    expect(estadoReferencia(9, [6, 9])).toBe('referencia');
+    expect(estadoReferencia(10, [6, 9])).toBe('alto');
   });
 });

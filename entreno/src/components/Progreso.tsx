@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'preact/hooks';
 import {
-  dolorPorSemana, estadoVolumen, historialEjercicio, proximoTest, simetria, TIPOS_TEST, tonelaje, UMBRAL_SIMETRIA, volumenPorGrupo,
+  dolorPorSemana, estadoReferencia, estadoVolumen, historialEjercicio, referenciaDe, proximoTest, simetria, TIPOS_TEST, tonelaje, UMBRAL_SIMETRIA, volumenPorGrupo,
 } from '../lib/analisis';
 import { db, sello } from '../lib/db';
-import { conFecha, type Datos } from '../lib/estado';
+import { conFecha, semanaDe, type Datos } from '../lib/estado';
 import { DIAS, diaDelMes, diaSemana, lunesDe, sumarDias, type Fecha } from '../lib/fecha';
 import type { Programa } from '../lib/programa';
 import { recomendaciones } from '../lib/recomendaciones';
@@ -89,7 +89,7 @@ export function Progreso({ programa, datos, hoy }: { programa: Programa; datos: 
         </div>
       </section>
 
-      <Volumen programa={programa} series={series} lunes={lunes} />
+      <Volumen programa={programa} datos={datos} series={series} lunes={lunes} />
 
       <section class="tarjeta">
         <h3>Series por semana</h3>
@@ -119,13 +119,20 @@ export function Progreso({ programa, datos, hoy }: { programa: Programa; datos: 
   );
 }
 
-function Volumen({ programa, series, lunes }: { programa: Programa; series: ReturnType<typeof conFecha>; lunes: Fecha }) {
+function Volumen({ programa, datos, series, lunes }: { programa: Programa; datos: Datos; series: ReturnType<typeof conFecha>; lunes: Fecha }) {
   const [desplaz, setDesplaz] = useState(0);
   const l = sumarDias(lunes, desplaz * 7);
   const vol = volumenPorGrupo(programa, series.filter((s) => s.fecha >= l && s.fecha <= sumarDias(l, 6)));
   const obj = programa.objetivosSeriesSemana;
-  const grupos = [...Object.keys(obj), ...Object.keys(vol).filter((g) => !(g in obj)).sort()];
-  const max = Math.max(...grupos.map((g) => Math.max(vol[g] ?? 0, obj[g]?.[1] ?? 0)), 1);
+  const sem = semanaDe(datos, l);
+  const ref = referenciaDe(programa, sem.partido, sem.futsal);
+  const conRango = (g: string) => obj[g] ?? ref[g];
+  const grupos = [
+    ...Object.keys(obj),
+    ...Object.keys(ref).filter((g) => !(g in obj)),
+    ...Object.keys(vol).filter((g) => !(g in obj) && !(g in ref)).sort(),
+  ];
+  const max = Math.max(...grupos.map((g) => Math.max(vol[g] ?? 0, conRango(g)?.[1] ?? 0)), 1);
   return (
     <section class="tarjeta">
       <div class="tarjeta-cab">
@@ -140,22 +147,31 @@ function Volumen({ programa, series, lunes }: { programa: Programa; series: Retu
           </button>
         </div>
       </div>
-      <p class="hint">Series hechas por grupo. Cada serie cuenta para todos sus grupos; no cuentan activación ni cierre. La franja es el objetivo.</p>
+      <p class="hint">
+        Series hechas por grupo. Cada serie cuenta para todos sus grupos; no cuentan activación ni cierre. Franja verde: objetivo. Franja gris: referencia
+        {Object.keys(ref).length ? ` (${semanaLibreTexto(sem.partido, sem.futsal)})` : ''}, solo avisa si te pasas.
+      </p>
       <div class="vol">
         {grupos.map((g) => {
           const n = vol[g] ?? 0;
           const o = obj[g];
-          const est = estadoVolumen(n, o);
+          const r = !o ? ref[g] : undefined;
+          const rango = o ?? r;
+          const est = o ? estadoVolumen(n, o) : r ? estadoReferencia(n, r) : 'sin-objetivo';
           return (
             <div class="vol-fila" key={g}>
               <span class="vol-g">{nombreGrupo(g)}</span>
-              <div class="vol-pista" role="img" aria-label={`${nombreGrupo(g)}: ${n} series${o ? `, objetivo ${o[0]} a ${o[1]}` : ''}`}>
-                {o && <span class="vol-obj" style={{ left: `${(o[0] / max) * 100}%`, width: `${((o[1] - o[0]) / max) * 100}%` }} />}
+              <div
+                class="vol-pista"
+                role="img"
+                aria-label={`${nombreGrupo(g)}: ${n} series${o ? `, objetivo ${o[0]} a ${o[1]}` : r ? `, referencia ${r[0]} a ${r[1]}` : ''}`}
+              >
+                {rango && <span class={`vol-obj${r ? ' ref' : ''}`} style={{ left: `${(rango[0] / max) * 100}%`, width: `${((rango[1] - rango[0]) / max) * 100}%` }} />}
                 <span class={`vol-barra ${est}`} style={{ width: `${(n / max) * 100}%` }} />
               </div>
               <span class="vol-n">
                 {n}
-                {o ? <small>/{o[0]}-{o[1]}</small> : null}
+                {rango ? <small>/{rango[0]}-{rango[1]}</small> : null}
                 {est === 'ok' ? ' ✓' : est === 'bajo' ? ' ↓' : est === 'alto' ? ' ↑' : ''}
               </span>
             </div>
@@ -165,6 +181,9 @@ function Volumen({ programa, series, lunes }: { programa: Programa; series: Retu
     </section>
   );
 }
+
+const semanaLibreTexto = (partido: string, futsal: string) =>
+  partido === 'no' && futsal === 'ninguno' ? 'semana sin futsal ni partido' : 'semana con futsal o partido';
 
 function Historial({ programa, datos, series }: { programa: Programa; datos: Datos; series: ReturnType<typeof conFecha> }) {
   const conDatos = useMemo(() => {
