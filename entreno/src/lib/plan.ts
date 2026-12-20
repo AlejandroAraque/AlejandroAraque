@@ -9,7 +9,7 @@ export interface Original {
   firma: string;
 }
 
-export async function leerProgramaOriginal(url = '/programa.json'): Promise<Original> {
+export async function leerProgramaOriginal(url = `${import.meta.env.BASE_URL}programa.json`): Promise<Original> {
   const r = await fetch(url, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`No se pudo leer programa.json (${r.status})`);
   const texto = await r.text();
