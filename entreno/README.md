@@ -1,6 +1,14 @@
 # Semana de entreno (PWA)
 
-App personal de entrenamiento: qué sesión toca cada día según la semana (partido y futsal), cómo se hace cada ejercicio y, en las siguientes fases, registro de series, reglas de dolor y progresión, y evolución. Funciona sin conexión y se instala en la pantalla de inicio.
+App personal de entrenamiento: qué sesión toca cada día según la semana (partido y futsal), cómo se hace cada ejercicio, registro de cada serie (kg, repeticiones o segundos o metros, RIR y dolor de rodilla) con temporizador de descanso, avisos del semáforo de dolor y de las reglas de 24 h, 7 días y progresión, y una pestaña de progreso con recomendaciones, volumen por grupo, dolor medio, historial por ejercicio y tests de simetría. Funciona sin conexión y se instala en la pantalla de inicio.
+
+## Cómo se usa
+
+- **Hoy**: abre en el día de hoy. «Cambiar semana» elige partido y futsal de esta semana (cada lunes hereda la anterior). Toca un día para ver su sesión.
+- **Registrar una serie**: los campos vienen precargados con lo de la última vez (y con la subida de peso o el 70-80 % ya aplicados si toca). Corrige lo que haga falta y toca el círculo de la serie: queda hecha y arranca el descanso. El círculo grande del ejercicio marca todas sus series.
+- **Notas**: «Nota» en cada ejercicio (la verás junto al ejercicio la próxima vez) y, al final de cada sesión, notas de la sesión y «Para el próximo día», que aparece arriba el siguiente día de entreno.
+- **Progreso**: recomendaciones (solo tus reglas aplicadas a tus datos), resumen de la semana, volumen por grupo frente a objetivos, series por semana, dolor medio, historial con e1RM y carga máxima, escalón de subida por ejercicio, y tests de rodilla.
+- **Datos**: descanso por defecto y tema.
 
 El encargo completo está en [`docs/CONTRATO.md`](docs/CONTRATO.md). El contenido del plan sale de [`public/programa.json`](public/programa.json) (fuente de verdad) y los dibujos de [`src/lib/figuras.js`](src/lib/figuras.js).
 
@@ -64,7 +72,13 @@ src/lib/programa.ts       tipos del plan, validación y escenario → sesión de
 src/lib/fecha.ts          fechas YYYY-MM-DD en hora de Madrid
 src/lib/db.ts             esquema IndexedDB (Dexie), versionado
 src/lib/plan.ts           primera carga de programa.json a IndexedDB
-src/lib/semanas.ts        elección de semana con herencia de la anterior
-src/app.tsx               interfaz (Preact)
+src/lib/dosis.ts          lectura de dosis («3 × 8-10», «2 × 20″ por lado»…)
+src/lib/reglas.ts         semáforo, reglas de 24 h y 7 días, progresión, redondeos
+src/lib/analisis.ts       volumen por grupo, dolor medio, e1RM, simetría
+src/lib/recomendaciones.ts  recomendaciones a partir de las reglas
+src/lib/registro.ts       escrituras (series, notas, elecciones, semana, ajustes)
+src/lib/estado.ts         lectura viva del registro y derivados
+src/lib/temporizador.ts   descanso (guarda la hora de fin; sobrevive a cerrar la app)
+src/app.tsx, src/components/  interfaz (Preact)
 tests/                    recorrido de Playwright
 ```

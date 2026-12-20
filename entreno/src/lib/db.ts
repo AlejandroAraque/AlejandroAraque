@@ -23,6 +23,16 @@ export interface SesionHecha extends Registro {
   inicio: number | null;
   fin: number | null;
   nota: string;
+  /** Desde v2: se muestra el siguiente día de entreno. */
+  notaSiguiente: string;
+}
+
+/** Nota de un ejercicio en una sesión, para verla la próxima vez (v2). id = sesionHechaId|ejercicioId */
+export interface NotaEjercicio extends Registro {
+  sesionHechaId: string;
+  ejercicioId: string;
+  fecha: Fecha;
+  texto: string;
 }
 
 export interface Serie extends Registro {
@@ -79,6 +89,7 @@ export class EntrenoDB extends Dexie {
   tests!: Table<Test, string>;
   ajustes!: Table<Ajuste, string>;
   contenido!: Table<Contenido, string>;
+  notasEjercicio!: Table<NotaEjercicio, string>;
 
   constructor(nombre = 'entreno') {
     super(nombre);
@@ -92,6 +103,16 @@ export class EntrenoDB extends Dexie {
       ajustes: 'id',
       contenido: 'id',
     });
+    this.version(2)
+      .stores({ notasEjercicio: 'id, ejercicioId, fecha' })
+      .upgrade((tx) =>
+        tx
+          .table('sesionesHechas')
+          .toCollection()
+          .modify((s: SesionHecha) => {
+            s.notaSiguiente ??= '';
+          }),
+      );
   }
 }
 
@@ -106,6 +127,7 @@ export const TABLAS = [
   'tests',
   'ajustes',
   'contenido',
+  'notasEjercicio',
 ] as const;
 
 export const nuevoId = (): string =>

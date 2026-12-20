@@ -1,27 +1,61 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { db, pedirPersistencia } from './lib/db';
+import { pedirPersistencia } from './lib/db';
+import { useDatos, type Datos as DatosRegistro } from './lib/estado';
+import { hoy as hoyMadrid } from './lib/fecha';
 import { cargarPlan } from './lib/plan';
-import { indice, sesionesDelDia, type Programa, type Futsal, type Partido } from './lib/programa';
-import { DIAS, DIAS_CORTOS, diaDelMes, diaSemana, hoy, lunesDe, sumarDias } from './lib/fecha';
-import { semanaVigente } from './lib/semanas';
+import type { Programa } from './lib/programa';
+import { guardarAjuste } from './lib/registro';
 import { ComoSeHace } from './components/ComoSeHace';
+import { Descanso } from './components/Descanso';
+import { Hoy } from './components/Hoy';
+import { Progreso } from './components/Progreso';
 
-type Vista = 'hoy' | 'ejercicios' | 'datos';
+type Vista = 'hoy' | 'ejercicios' | 'progreso' | 'datos';
+const VISTAS: [Vista, string][] = [
+  ['hoy', 'Hoy'],
+  ['ejercicios', 'Ejercicios'],
+  ['progreso', 'Progreso'],
+  ['datos', 'Datos'],
+];
+
+/** Fecha de hoy que cambia sola a medianoche (por si la app se queda abierta). */
+function useHoy() {
+  const [f, setF] = useState(hoyMadrid());
+  useEffect(() => {
+    const iv = setInterval(() => setF(hoyMadrid()), 30_000);
+    const vis = () => setF(hoyMadrid());
+    document.addEventListener('visibilitychange', vis);
+    return () => {
+      clearInterval(iv);
+      document.removeEventListener('visibilitychange', vis);
+    };
+  }, []);
+  return f;
+}
 
 export function App() {
   const [programa, setPrograma] = useState<Programa | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [vista, setVista] = useState<Vista>('hoy');
   const [persistente, setPersistente] = useState<boolean | null>(null);
-  const [semana, setSemana] = useState<{ partido: Partido; futsal: Futsal } | null>(null);
-  const fecha = hoy();
-  const lunes = lunesDe(fecha);
+  const datos = useDatos();
+  const hoy = useHoy();
 
   useEffect(() => {
     cargarPlan().then(setPrograma, (e) => setError(String(e?.message ?? e)));
-    semanaVigente(db, lunes).then(setSemana);
     pedirPersistencia().then(setPersistente, () => setPersistente(false));
-  }, [lunes]);
+  }, []);
+
+  const tema = datos?.ajustes.tema ?? 'auto';
+  useEffect(() => {
+    if (tema === 'auto') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = tema;
+  }, [tema]);
+
+  const cambiarVista = (v: Vista) => {
+    setVista(v);
+    window.scrollTo(0, 0);
+  };
 
   if (error)
     return (
@@ -32,27 +66,25 @@ export function App() {
         </div>
       </main>
     );
-  if (!programa || !semana) return <main class="band cargando">Cargando…</main>;
+  if (!programa || !datos) return <main class="band cargando">Cargando…</main>;
 
   return (
     <>
-      <Cabecera programa={programa} fecha={fecha} semana={semana} />
-      <main class="band">
-        <div class="wrap">
-          {vista === 'hoy' && <Hoy programa={programa} fecha={fecha} semana={semana} />}
-          {vista === 'ejercicios' && <Catalogo programa={programa} />}
-          {vista === 'datos' && <Datos programa={programa} persistente={persistente} />}
-        </div>
-      </main>
+      {vista === 'hoy' ? (
+        <Hoy programa={programa} datos={datos} hoy={hoy} />
+      ) : (
+        <main class="band pagina">
+          <div class="wrap">
+            {vista === 'ejercicios' && <Catalogo programa={programa} />}
+            {vista === 'progreso' && <Progreso programa={programa} datos={datos} hoy={hoy} />}
+            {vista === 'datos' && <Datos programa={programa} datos={datos} persistente={persistente} />}
+          </div>
+        </main>
+      )}
+      <Descanso />
       <nav class="tabs" aria-label="Secciones">
-        {(
-          [
-            ['hoy', 'Hoy'],
-            ['ejercicios', 'Ejercicios'],
-            ['datos', 'Datos'],
-          ] as [Vista, string][]
-        ).map(([v, l]) => (
-          <button key={v} type="button" aria-current={vista === v ? 'page' : undefined} onClick={() => setVista(v)}>
+        {VISTAS.map(([v, l]) => (
+          <button key={v} type="button" aria-current={vista === v ? 'page' : undefined} onClick={() => cambiarVista(v)}>
             {l}
           </button>
         ))}
@@ -61,97 +93,23 @@ export function App() {
   );
 }
 
-function Cabecera({ programa, fecha, semana }: { programa: Programa; fecha: string; semana: { partido: Partido; futsal: Futsal } }) {
-  const { sesion } = useMemo(() => indice(programa), [programa]);
-  const lunes = lunesDe(fecha);
-  const hoyI = diaSemana(fecha);
-  return (
-    <header class="band">
-      <div class="wrap">
-        <h1>Semana de entreno</h1>
-        <p class="sub">
-          Partido: {programa.escenarios.partido[semana.partido]} · Futsal:{' '}
-          {programa.escenarios.futsal[semana.futsal]}
-        </p>
-        <div class="week">
-          {DIAS.map((n, i) => {
-            const ids = sesionesDelDia(programa, semana.partido, semana.futsal, i);
-            const ses = ids.map((id) => sesion.get(id)!);
-            return (
-              <div key={i} class={`day${i === hoyI ? ' today sel' : ''}`} aria-label={`${n}: ${ses.map((s) => s.corto).join(' ')}`}>
-                <small>{DIAS_CORTOS[i]}</small>
-                <b>{diaDelMes(sumarDias(lunes, i))}</b>
-                <span class="dot" style={{ background: `var(--${ses[0].color})` }} />
-                <span class="tag">{ses.map((s) => s.corto).join(' ')}</span>
-              </div>
-            );
-          })}
-        </div>
-        <p class="legend">{programa.escenarios.notas[semana.partido]}</p>
-      </div>
-    </header>
-  );
-}
-
-function Hoy({ programa, fecha, semana }: { programa: Programa; fecha: string; semana: { partido: Partido; futsal: Futsal } }) {
-  const { sesion } = useMemo(() => indice(programa), [programa]);
-  const d = diaSemana(fecha);
-  const ses = sesionesDelDia(programa, semana.partido, semana.futsal, d).map((id) => sesion.get(id)!);
-  return (
-    <>
-      <div class="head">
-        <div>
-          <p class="when">
-            Hoy · {DIAS[d]} {diaDelMes(fecha)}
-          </p>
-          <h2>{ses.map((s) => s.titulo).join(' + ')}</h2>
-        </div>
-      </div>
-      {ses.map((s) => (
-        <article key={s.id} class="ses" style={{ '--c': `var(--${s.color})` }}>
-          <div class="top">
-            <h3>{s.titulo}</h3>
-            {s.duracion && <div class="meta">{s.duracion}</div>}
-            <div class="focus">{s.foco}</div>
-          </div>
-          {s.info && (
-            <div class="info">
-              <ul>
-                {s.info.map((x, i) => (
-                  <li key={i}>{x}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </article>
-      ))}
-      <p class="hint">Fase 1: esqueleto. El registro de la sesión llega en la fase 2.</p>
-    </>
-  );
-}
-
 function Catalogo({ programa }: { programa: Programa }) {
   const [q, setQ] = useState('');
   const [abierto, setAbierto] = useState<string | null>(null);
   const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const lista = programa.ejercicios.filter((e) => norm(e.nombre).includes(norm(q)));
+  const lista = useMemo(() => programa.ejercicios.filter((e) => norm(e.nombre).includes(norm(q))), [programa, q]);
   return (
     <>
       <div class="head">
         <h2>Ejercicios</h2>
         <span class="when">{programa.ejercicios.length} en el plan</span>
       </div>
-      <input class="buscar" type="search" placeholder="Buscar ejercicio" value={q} onInput={(e) => setQ(e.currentTarget.value)} />
+      <input class="buscar" type="search" aria-label="Buscar ejercicio" placeholder="Buscar ejercicio" value={q} onInput={(e) => setQ(e.currentTarget.value)} />
       <div class="ses" style={{ '--c': 'var(--ball)' }}>
         <div class="blk">
           {lista.map((e) => (
             <div key={e.id} class="ex ex-cat">
-              <button
-                type="button"
-                class="exbtn"
-                aria-expanded={abierto === e.id}
-                onClick={() => setAbierto(abierto === e.id ? null : e.id)}
-              >
+              <button type="button" class="exbtn" aria-expanded={abierto === e.id} onClick={() => setAbierto(abierto === e.id ? null : e.id)}>
                 <span class="n">{e.nombre}</span>
                 <span class="d">{abierto === e.id ? '−' : '+'}</span>
               </button>
@@ -164,41 +122,71 @@ function Catalogo({ programa }: { programa: Programa }) {
   );
 }
 
-function Datos({ programa, persistente }: { programa: Programa; persistente: boolean | null }) {
-  const bloques = programa.sesiones.flatMap((s) => s.bloques ?? []);
-  const items = bloques.flatMap((b) => b.items);
+function Datos({ programa, datos, persistente }: { programa: Programa; datos: DatosRegistro; persistente: boolean | null }) {
+  const items = programa.sesiones.flatMap((s) => s.bloques ?? []).flatMap((b) => b.items);
+  const [descanso, setDescanso] = useState(String(datos.ajustes.descanso));
   return (
     <>
       <div class="head">
         <h2>Datos</h2>
       </div>
-      <div class="rule">
-        <h3>Plan cargado</h3>
+      <section class="tarjeta">
+        <h3>Ajustes</h3>
+        <label class="campo">
+          <span>Descanso por defecto (segundos)</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={descanso}
+            onInput={(e) => setDescanso(e.currentTarget.value)}
+            onChange={() => {
+              const n = Math.round(Number(descanso));
+              if (n >= 10 && n <= 900) guardarAjuste('descanso', n);
+              else setDescanso(String(datos.ajustes.descanso));
+            }}
+          />
+        </label>
+        <div class="campo">
+          <span id="lbl-tema">Tema</span>
+          <div class="seg claro" role="group" aria-labelledby="lbl-tema">
+            {(
+              [
+                ['auto', 'Automático'],
+                ['light', 'Claro'],
+                ['dark', 'Oscuro'],
+              ] as const
+            ).map(([v, l]) => (
+              <button key={v} type="button" aria-pressed={datos.ajustes.tema === v} onClick={() => guardarAjuste('tema', v)}>
+                {l}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="tarjeta">
+        <h3>Registro</h3>
         <ul>
-          <li>{programa.ejercicios.length} ejercicios</li>
+          <li>{datos.sesiones.length} sesiones con datos</li>
+          <li>{datos.series.filter((s) => s.hecha).length} series hechas</li>
+          <li>{datos.tests.length} tests</li>
           <li>
-            {programa.sesiones.length} sesiones, {bloques.length} bloques, {items.length} ítems
+            Almacenamiento persistente:{' '}
+            {persistente === null ? 'el navegador no lo permite' : persistente ? 'sí' : 'no concedido (el navegador puede borrar los datos)'}
           </li>
-          <li>{Object.values(programa.escenarios.semana).flatMap((x) => Object.keys(x)).length} escenarios de semana</li>
-          <li>{programa.reglas.length} grupos de reglas, {programa.tests.length} tests</li>
+          <li>Todo se guarda en este dispositivo. Exportar e importar llega en la fase 5.</li>
+        </ul>
+      </section>
+      <section class="tarjeta">
+        <h3>Plan</h3>
+        <ul>
           <li>
-            Objetivos de volumen: {Object.keys(programa.objetivosSeriesSemana).join(', ')}
+            {programa.ejercicios.length} ejercicios, {programa.sesiones.length} sesiones, {items.length} ítems
           </li>
           <li>
             programa.json versión {programa.version}, generado el {programa.generado}
           </li>
         </ul>
-      </div>
-      <div class="rule">
-        <h3>Almacenamiento</h3>
-        <ul>
-          <li>
-            Persistente:{' '}
-            {persistente === null ? 'el navegador no lo permite' : persistente ? 'sí' : 'no concedido (el navegador puede borrar los datos)'}
-          </li>
-          <li>Todo se guarda en este dispositivo (IndexedDB).</li>
-        </ul>
-      </div>
+      </section>
     </>
   );
 }
