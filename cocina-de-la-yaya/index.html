@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La cocina de la yaya</title>
+<meta name="claude:search" content="Juego de cocina en español con minijuegos de pelar, cortar, batir, freír y emplatar, al estilo de Cooking Mama. Se eligen recetas españolas, se buscan los ingredientes en una cocina ilustrada y casi todo se puede tocar: nevera, grifo, radio, gato, ventana y una olla para inventar platos. Dibujo de colores vivos, para ratón, dedo o teclado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="escena">
+  <canvas id="lienzo" aria-label="Cocina de la yaya"></canvas>
+  <div id="teclas"></div>
+  <div id="hud" hidden><strong id="titulo"></strong><div class="reloj" aria-hidden="true"><i id="tiempo"></i></div></div>
+  <nav id="acciones" aria-label="Controles"></nav>
+  <div id="dice" role="status" hidden><p></p></div>
+  <div id="abajo" hidden></div>
+  <div id="velo" hidden><section id="panel" role="dialog" aria-label="La cocina de la yaya"></section></div>
+</main>
+<script src="js/base.js"></script>
+<script src="js/dibujos.js"></script>
+<script src="js/cocina.js"></script>
+<script src="js/minijuegos.js"></script>
+<script src="js/juego.js"></script>
+</body>
+</html>
